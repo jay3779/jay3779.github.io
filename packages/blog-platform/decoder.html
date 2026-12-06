@@ -3,142 +3,290 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Itty-Bitty Decoder</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 20px;
-    }
-    .decoder-container {
-      background: white;
-      border-radius: 12px;
-      padding: 30px;
-      max-width: 900px;
-      width: 100%;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-      margin-top: 20px;
-    }
-    .back-link {
-      display: inline-block;
-      margin-bottom: 20px;
-      color: #667eea;
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .back-link:hover { text-decoration: underline; }
-    h1 { color: #333; margin-bottom: 20px; font-size: 1.8em; }
-    #content {
-      line-height: 1.6;
-      color: #333;
-    }
-    .error-box {
-      background: #fff5f5;
-      border-left: 4px solid #f56565;
-      padding: 15px;
-      border-radius: 4px;
-      color: #c53030;
-    }
-    #iframe-container {
-      width: 100%;
-      height: 70vh;
-      border-radius: 8px;
-      border: 1px solid #eee;
-      overflow: hidden;
-    }
-    iframe { width: 100%; height: 100%; border: none; }
-    .loading { text-align: center; padding: 40px; color: #666; }
-  </style>
+  <meta name="color-scheme" content="light dark">
+  <title>Portable Decoder | The Triviality Register</title>
+  <meta name="description" content="Zero-CDN client-side DEFLATE decoder for The Triviality Register portable blog links.">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="decoder-container">
-    <a href="index.html" class="back-link">← Back to Blog</a>
-    <h1 id="postTitle">Decoding...</h1>
-    
-    <div id="content">
-      <div class="loading">
-        <p>Loading post content...</p>
-      </div>
-    </div>
+  <a class="skip-link" href="#main-content">Skip to decoded essay</a>
+  <header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>The Triviality Register
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Essays</a>
+      <a href="decoder.html" aria-current="page">Portable decoder</a>
+      <a href="https://www.psychologytoday.com/us/blog/ataraxia/202611/the-psychology-of-triviality" target="_blank" rel="noopener noreferrer">Burton source essay</a>
+      
+    </nav>
   </div>
+</header>
 
-  <script src="https://cdn.jsdelivr.net/npm/pako@2/dist/pako.min.js"></script>
+  <main id="main-content" class="shell">
+    <article class="reading-sheet">
+      <header class="article-header">
+        <span class="essay-theme">Portable URL decoder</span>
+        <h1 id="postTitle">Waiting for portable link</h1>
+        <p class="article-subtitle" id="decodeMeta">Decodes DEFLATE-compressed base64url fragments natively in your browser with zero external CDN requests.</p>
+      </header>
+      <div id="decodedContent" class="prose"></div>
+      <nav class="article-pager" aria-label="Decoder navigation">
+        <a href="index.html">Back to The Triviality Register</a>
+        <button type="button" class="btn copy-current-btn" id="copyCurrentBtn">Copy current URL</button>
+      </nav>
+    </article>
+  </main>
+
+  <div class="toast-region" role="region" aria-label="Notifications">
+  <div id="statusToast" class="toast-popover" popover="manual">
+    <span id="statusToastText"></span>
+    <button type="button" class="btn" popovertarget="statusToast" popovertargetaction="hide">Close</button>
+  </div>
+</div>
+<p class="visually-hidden">Screen reader announcements</p>
+<div id="liveAnnouncer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  <footer class="site-footer">
+  <div class="shell footer-inner">
+    <p>Inspired by <cite>The Psychology of Triviality</cite> by Neel Burton, M.A., M.D. (Psychology Today (Ataraxia), December 2026). Generalised structural commentary on regulatory complaint handling.</p>
+    <p>Dual-delivery static site &amp; DEFLATE portable links compatible with <a href="decoder.html">itty-bitty URLs</a>.</p>
+  </div>
+</footer>
+
   <script>
-    function base64ToUint8Array(base64) {
-      if (!base64) return new Uint8Array(0);
-      const b64 = base64.replace(/-/g, '+').replace(/_/g, '/');
-      const binary = atob(b64);
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) {
-        bytes[i] = binary.charCodeAt(i);
+    
+    let toastTimer = null;
+    let lastTriggerEl = null;
+
+    function announceStatus(message) {
+      if (typeof document.ariaNotify === 'function') {
+        document.ariaNotify(message);
+      } else {
+        const live = document.getElementById('liveAnnouncer');
+        if (live) {
+          live.textContent = '';
+          requestAnimationFrame(() => { live.textContent = message; });
+        }
       }
-      return bytes;
     }
 
-    async function decode() {
-      const hash = window.location.hash.substring(1);
-      const contentDiv = document.getElementById('content');
+    function showToast(message, triggerEl) {
+      const toast = document.getElementById('statusToast');
+      const text = document.getElementById('statusToastText');
+      if (!toast || !text) return;
+      lastTriggerEl = triggerEl || document.activeElement;
+      text.textContent = message;
+      announceStatus(message);
+      if (typeof toast.showPopover === 'function') {
+        if (!toast.matches(':popover-open')) toast.showPopover();
+      } else {
+        toast.classList.add(':popover-open');
+      }
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        if (toast.contains(document.activeElement)) return;
+        hideToast(false);
+      }, 4000);
+    }
+
+    function hideToast(restoreFocus) {
+      const toast = document.getElementById('statusToast');
+      if (!toast) return;
+      if (typeof toast.hidePopover === 'function') {
+        if (toast.matches(':popover-open')) toast.hidePopover();
+      } else {
+        toast.classList.remove(':popover-open');
+      }
+      if (restoreFocus && lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+        lastTriggerEl.focus();
+      }
+    }
+
+    const toastEl = document.getElementById('statusToast');
+    if (toastEl) {
+      toastEl.addEventListener('toggle', (ev) => {
+        if (ev.newState === 'closed' && lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+          lastTriggerEl.focus();
+        }
+      });
+    }
+  
+
+    function base64UrlToUint8Array(base64url) {
+      if (!base64url) return new Uint8Array(0);
+      const b64 = base64url.replace(/-/g, '+').replace(/_/g, '/');
+      const pad = (4 - (b64.length % 4)) % 4;
+      const bin = atob(b64 + '='.repeat(pad));
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i += 1) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    async function decompressNative(bytes) {
+      if (typeof DecompressionStream === 'undefined') {
+        throw new Error('This browser does not support native DecompressionStream.');
+      }
+      const formats = ['deflate', 'deflate-raw', 'gzip'];
+      for (const fmt of formats) {
+        try {
+          const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream(fmt));
+          return await new Response(stream).text();
+        } catch {
+          // try next format
+        }
+      }
+      throw new Error('Compressed payload could not be inflated (corrupted or unsupported stream).');
+    }
+
+    function escapeHtmlClient(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeUrlClient(url) {
+      const t = String(url || '').trim();
+      return /^(https?:|mailto:|\/|#|\.\.?\/)/i.test(t) ? escapeHtmlClient(t) : '#blocked-unsafe-url';
+    }
+
+    function renderInlineSafe(raw) {
+      let out = escapeHtmlClient(raw);
+      out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
+      out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
+        const safe = safeUrlClient(url);
+        const ext = /^https?:/i.test(url.trim()) ? ' target="_blank" rel="noopener noreferrer"' : '';
+        return '<a href="' + safe + '"' + ext + '>' + label + '</a>';
+      });
+      out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      out = out.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      return out;
+    }
+
+    function markdownToSafeHtml(md) {
+      const lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
+      const parts = [];
+      let i = 0;
+      while (i < lines.length) {
+        const t = lines[i].trim();
+        if (!t) { i += 1; continue; }
+        const hm = t.match(/^(#{1,6})\s+(.*)$/);
+        if (hm) {
+          const lvl = Math.min(6, Math.max(2, hm[1].length));
+          parts.push('<h' + lvl + '>' + renderInlineSafe(hm[2]) + '</h' + lvl + '>');
+          i += 1; continue;
+        }
+        if (t.startsWith('>')) {
+          const q = [];
+          while (i < lines.length && lines[i].trim().startsWith('>')) {
+            q.push(lines[i].trim().replace(/^>\s?/, ''));
+            i += 1;
+          }
+          parts.push('<blockquote><p>' + renderInlineSafe(q.join(' ')) + '</p></blockquote>');
+          continue;
+        }
+        if (/^[-*+]\s+/.test(t)) {
+          const items = [];
+          while (i < lines.length && /^[-*+]\s+/.test(lines[i].trim())) {
+            items.push('<li>' + renderInlineSafe(lines[i].trim().replace(/^[-*+]\s+/, '')) + '</li>');
+            i += 1;
+          }
+          parts.push('<ul>' + items.join('') + '</ul>');
+          continue;
+        }
+        if (/^\d+\.\s+/.test(t)) {
+          const items = [];
+          while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+            items.push('<li>' + renderInlineSafe(lines[i].trim().replace(/^\d+\.\s+/, '')) + '</li>');
+            i += 1;
+          }
+          parts.push('<ol>' + items.join('') + '</ol>');
+          continue;
+        }
+        const p = [];
+        while (i < lines.length && lines[i].trim() && !/^(#{1,6}\s|>|[-*+]\s|\d+\.\s)/.test(lines[i].trim())) {
+          p.push(lines[i].trim());
+          i += 1;
+        }
+        parts.push('<p>' + renderInlineSafe(p.join(' ')) + '</p>');
+      }
+      return parts.join('\n');
+    }
+
+    function showError(container, titleEl, message) {
+      titleEl.textContent = 'Unable to decode portable link';
+      container.replaceChildren();
+      const box = document.createElement('div');
+      box.className = 'error-banner';
+      const strong = document.createElement('strong');
+      strong.textContent = 'Decode notice: ';
+      const msg = document.createTextNode(message + ' ');
+      const link = document.createElement('a');
+      link.href = 'index.html';
+      link.textContent = 'Return to the essay index to pick or compose a valid portable link.';
+      box.append(strong, msg, link);
+      container.appendChild(box);
+    }
+
+    async function decodeFragment() {
+      const container = document.getElementById('decodedContent');
       const titleEl = document.getElementById('postTitle');
-      
+      const metaEl = document.getElementById('decodeMeta');
+      const hash = window.location.hash.slice(1);
+
       if (!hash) {
-        contentDiv.innerHTML = '<div class="error-box">No post data found in URL.</div>';
-        titleEl.textContent = 'Error';
+        showError(container, titleEl, 'No compressed payload was found in the URL hash.');
         return;
       }
 
       try {
-        const parts = hash.split('/');
-        let title = 'Untitled Post';
-        let payload = hash;
+        const slash = hash.indexOf('/');
+        const title = slash >= 0 ? decodeURIComponent(hash.slice(0, slash)) : 'Untitled Dispatch';
+        const payload = slash >= 0 ? hash.slice(slash + 1) : hash;
+        const bytes = base64UrlToUint8Array(payload);
+        if (bytes.length === 0) throw new Error('Invalid or empty base64url payload.');
 
-        if (parts.length > 1) {
-          title = decodeURIComponent(parts[0]);
-          payload = parts.slice(1).join('/');
-        }
-
+        const text = await decompressNative(bytes);
         titleEl.textContent = title;
-        const bytes = base64ToUint8Array(payload);
-        
-        if (bytes.length === 0) {
-          throw new Error('Failed to decode post data (invalid base64).');
-        }
-        
-        let decompressed;
-        try {
-          decompressed = pako.inflate(bytes, { to: 'string' });
-        } catch (e) {
-          try {
-            decompressed = pako.ungzip(bytes, { to: 'string' });
-          } catch (e2) {
-            throw new Error('Could not decompress data. It may be corrupted.');
+        document.title = title + ' | Portable Decoder';
+        metaEl.textContent = 'Decoded ' + bytes.length + ' compressed bytes into ' + text.length + ' characters locally in your browser.';
+
+        container.replaceChildren();
+        if (text.trim().startsWith('<')) {
+          const frame = document.createElement('iframe');
+          frame.className = 'sandbox-frame';
+          frame.setAttribute('sandbox', '');
+          frame.setAttribute('title', title);
+          frame.srcdoc = text;
+          container.appendChild(frame);
+        } else {
+          const safeHtml = markdownToSafeHtml(text);
+          if ('setHTML' in Element.prototype) {
+            container.setHTML(safeHtml);
+          } else {
+            const parsed = new DOMParser().parseFromString(safeHtml, 'text/html');
+            container.replaceChildren(...parsed.body.childNodes);
           }
         }
-
-        if (decompressed.trim().startsWith('<')) {
-          contentDiv.innerHTML = '<div id="iframe-container"></div>';
-          const iframe = document.createElement('iframe');
-          document.getElementById('iframe-container').appendChild(iframe);
-          const doc = iframe.contentDocument || iframe.contentWindow.document;
-          doc.open();
-          doc.write(decompressed);
-          doc.close();
-        } else {
-          contentDiv.innerHTML = '<div style="white-space: pre-wrap; font-family: inherit;">' + 
-            decompressed.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</div>';
-        }
       } catch (err) {
-        contentDiv.innerHTML = '<div class="error-box"><strong>Decode Error:</strong> ' + err.message + '</div>';
-        titleEl.textContent = 'Error';
+        showError(container, titleEl, err && err.message ? err.message : 'Malformed URL fragment.');
       }
     }
 
-    window.onload = decode;
-    window.onhashchange = decode;
+    document.getElementById('copyCurrentBtn').addEventListener('click', async (ev) => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast('Current portable URL copied to clipboard.', ev.currentTarget);
+      } catch {
+        showToast('Copy from your browser address bar.', ev.currentTarget);
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', decodeFragment);
+    window.addEventListener('hashchange', decodeFragment);
   </script>
 </body>
 </html>

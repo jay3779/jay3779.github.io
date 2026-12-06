@@ -3,272 +3,446 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Itty-Bitty Blog</title>
-  <meta property="og:title" content="Itty-Bitty Blog">
-  <meta property="og:description" content="Blog platform using shareable compressed URLs">
-  <meta property="og:image" content="og-images/index.svg">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      min-height: 100vh;
-      padding: 40px 20px;
-    }
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-    }
-    header {
-      text-align: center;
-      color: white;
-      margin-bottom: 50px;
-    }
-    header h1 {
-      font-size: 2.5em;
-      margin-bottom: 10px;
-    }
-    header p {
-      font-size: 1.1em;
-      opacity: 0.9;
-    }
-    .posts {
-      display: grid;
-      gap: 30px;
-    }
-    .post-card {
-      background: white;
-      border-radius: 12px;
-      padding: 30px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .post-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
-    }
-    .post-card h2 {
-      margin-bottom: 15px;
-    }
-    .post-card h2 a {
-      color: #667eea;
-      text-decoration: none;
-    }
-    .post-card h2 a:hover {
-      text-decoration: underline;
-    }
-    .description {
-      color: #555;
-      margin-bottom: 15px;
-      line-height: 1.6;
-    }
-    .meta {
-      font-size: 0.9em;
-      color: #888;
-      margin-bottom: 20px;
-    }
-    .meta time {
-      margin-right: 20px;
-    }
-    .compression {
-      background: #f0f0f0;
-      padding: 2px 8px;
-      border-radius: 4px;
-    }
-    .share-buttons {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .share-btn {
-      flex: 1;
-      min-width: 120px;
-      padding: 10px 15px;
-      border: none;
-      border-radius: 6px;
-      font-size: 0.9em;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-block;
-      text-align: center;
-      transition: all 0.2s;
-    }
-    .share-btn.twitter {
-      background: #1DA1F2;
-      color: white;
-    }
-    .share-btn.twitter:hover {
-      background: #1a8cd8;
-    }
-    .share-btn.linkedin {
-      background: #0A66C2;
-      color: white;
-    }
-    .share-btn.linkedin:hover {
-      background: #084399;
-    }
-    .share-btn.copy {
-      background: #667eea;
-      color: white;
-    }
-    .share-btn.copy:hover {
-      background: #5568d3;
-    }
-    .empty-state {
-      text-align: center;
-      color: white;
-      padding: 60px 20px;
-    }
-    .empty-state h2 {
-      font-size: 1.8em;
-      margin-bottom: 10px;
-    }
-    
-    /* Toast Notifications */
-    .toast-container {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-width: 350px;
-    }
-    .toast {
-      background: white;
-      border-radius: 8px;
-      padding: 16px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      animation: slideIn 0.3s ease-out;
-      min-height: 50px;
-    }
-    @keyframes slideIn {
-      from { transform: translateX(120%); opacity: 0; }
-      to { transform: translateX(0); opacity: 1; }
-    }
-    .toast-icon { font-size: 20px; }
-    .toast-message { color: #333; font-weight: 500; font-size: 0.95em; }
-    .toast.fade-out {
-      animation: slideOut 0.3s ease-out forwards;
-    }
-    @keyframes slideOut {
-      from { transform: translateX(0); opacity: 1; }
-      to { transform: translateX(120%); opacity: 0; }
-    }
-  </style>
+  <meta name="color-scheme" content="light dark">
+  <title>The Triviality Register — Regulatory Complaint Handling &amp; The Psychology of Triviality</title>
+  <meta name="description" content="Essays taking aim at the trivialities of regulatory and ombudsman complaint handling, grounded in Neel Burton's The Psychology of Triviality: How to get away with insolence.">
+  <meta property="og:title" content="The Triviality Register">
+  <meta property="og:description" content="Notes on regulatory complaint handling, polite evasion, and the art of insolence.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>🔗 Itty-Bitty Blog</h1>
-      <p>Shareable posts in URLs</p>
-    </header>
-    
-    <div class="posts">
-      
-    <article class="post-card">
-      <h2><a href="decoder.html#Lorem%20Ipsum%20Test/eJxTVvDJL0rNVfAsKC7NVQhJLS7h4grJyCxWyCxWSFQoSS0uUSjILy5RKM8syVDIASvNBCtNzs8rSc0r0QMA0oEW0g">Lorem Ipsum Test</a></h2>
-      <p class="description">Test post with lorem ipsum content</p>
-      <p class="meta">
-        <time>2026-05-12</time>
-        <span class="compression">67 bytes</span>
-      </p>
-      <div class="share-buttons">
-        <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fjay3779.github.io%2Fdecoder.html%23Lorem%2520Ipsum%2520Test%2FeJxTVvDJL0rNVfAsKC7NVQhJLS7h4grJyCxWyCxWSFQoSS0uUSjILy5RKM8syVDIASvNBCtNzs8rSc0r0QMA0oEW0g&text=Lorem%20Ipsum%20Test" 
-           class="share-btn twitter" target="_blank">
-          Twitter
-        </a>
-        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fjay3779.github.io%2Fdecoder.html%23Lorem%2520Ipsum%2520Test%2FeJxTVvDJL0rNVfAsKC7NVQhJLS7h4grJyCxWyCxWSFQoSS0uUSjILy5RKM8syVDIASvNBCtNzs8rSc0r0QMA0oEW0g" 
-           class="share-btn linkedin" target="_blank">
-          LinkedIn
-        </a>
-        <button class="share-btn copy" data-url="https://jay3779.github.io/decoder.html#Lorem%20Ipsum%20Test/eJxTVvDJL0rNVfAsKC7NVQhJLS7h4grJyCxWyCxWSFQoSS0uUSjILy5RKM8syVDIASvNBCtNzs8rSc0r0QMA0oEW0g">
-          Copy Link
-        </button>
-      </div>
-    </article>
-    
-
-    <article class="post-card">
-      <h2><a href="decoder.html#Longer%20Lorem%20Ipsum/eJw1xrENgDAMBMDeU7xEDVtQIGUL8gIK2yh5FMan4qqbUDIONpRsdGx3f9xsfcWorBC7MC6d8GzEniGGFrMZm-jI4F-N_AD4OhnH">Longer Lorem Ipsum</a></h2>
-      <p class="description">Extended test with more content</p>
-      <p class="meta">
-        <time>2026-05-12</time>
-        <span class="compression">75 bytes</span>
-      </p>
-      <div class="share-buttons">
-        <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fjay3779.github.io%2Fdecoder.html%23Longer%2520Lorem%2520Ipsum%2FeJw1xrENgDAMBMDeU7xEDVtQIGUL8gIK2yh5FMan4qqbUDIONpRsdGx3f9xsfcWorBC7MC6d8GzEniGGFrMZm-jI4F-N_AD4OhnH&text=Longer%20Lorem%20Ipsum" 
-           class="share-btn twitter" target="_blank">
-          Twitter
-        </a>
-        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fjay3779.github.io%2Fdecoder.html%23Longer%2520Lorem%2520Ipsum%2FeJw1xrENgDAMBMDeU7xEDVtQIGUL8gIK2yh5FMan4qqbUDIONpRsdGx3f9xsfcWorBC7MC6d8GzEniGGFrMZm-jI4F-N_AD4OhnH" 
-           class="share-btn linkedin" target="_blank">
-          LinkedIn
-        </a>
-        <button class="share-btn copy" data-url="https://jay3779.github.io/decoder.html#Longer%20Lorem%20Ipsum/eJw1xrENgDAMBMDeU7xEDVtQIGUL8gIK2yh5FMan4qqbUDIONpRsdGx3f9xsfcWorBC7MC6d8GzEniGGFrMZm-jI4F-N_AD4OhnH">
-          Copy Link
-        </button>
-      </div>
-    </article>
-    
-
-    <article class="post-card">
-      <h2><a href="decoder.html#Decoder%20Fix%20Verification/eJwtyzEKgDAQBMA-r1iw9xXiE-xDspoDyUnuNPp7QSynmAETk2Y2zHJjYZNVUnTRGsKnR-oGL0Sj6X4xI_9BzE6iixdEVHY4zXGo-fgCKwMe6g">Decoder Fix Verification</a></h2>
-      <p class="description">Verifying the resolved decoder issue with a new test post.</p>
-      <p class="meta">
-        <time>2026-05-12</time>
-        <span class="compression">82 bytes</span>
-      </p>
-      <div class="share-buttons">
-        <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fjay3779.github.io%2Fdecoder.html%23Decoder%2520Fix%2520Verification%2FeJwtyzEKgDAQBMA-r1iw9xXiE-xDspoDyUnuNPp7QSynmAETk2Y2zHJjYZNVUnTRGsKnR-oGL0Sj6X4xI_9BzE6iixdEVHY4zXGo-fgCKwMe6g&text=Decoder%20Fix%20Verification" 
-           class="share-btn twitter" target="_blank">
-          Twitter
-        </a>
-        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fjay3779.github.io%2Fdecoder.html%23Decoder%2520Fix%2520Verification%2FeJwtyzEKgDAQBMA-r1iw9xXiE-xDspoDyUnuNPp7QSynmAETk2Y2zHJjYZNVUnTRGsKnR-oGL0Sj6X4xI_9BzE6iixdEVHY4zXGo-fgCKwMe6g" 
-           class="share-btn linkedin" target="_blank">
-          LinkedIn
-        </a>
-        <button class="share-btn copy" data-url="https://jay3779.github.io/decoder.html#Decoder%20Fix%20Verification/eJwtyzEKgDAQBMA-r1iw9xXiE-xDspoDyUnuNPp7QSynmAETk2Y2zHJjYZNVUnTRGsKnR-oGL0Sj6X4xI_9BzE6iixdEVHY4zXGo-fgCKwMe6g">
-          Copy Link
-        </button>
-      </div>
-    </article>
-    
-    </div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>The Triviality Register
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html" aria-current="page">Essays</a>
+      <a href="decoder.html">Portable decoder</a>
+      <a href="https://www.psychologytoday.com/us/blog/ataraxia/202611/the-psychology-of-triviality" target="_blank" rel="noopener noreferrer">Burton source essay</a>
+      <button type="button" class="btn btn-primary" id="openComposerBtn">Compose portable note</button>
+    </nav>
   </div>
+</header>
 
-  <div class="toast-container" id="toastContainer"></div>
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-grid">
+        <div class="hero-thesis">
+          <h1 id="hero-title">The Psychology of Triviality</h1>
+          <p class="hero-deck">A field guide to the trivialities of regulatory complaint handling: how institutions treat formatting like treason, statutory duties like trifles, and persistence like misconduct.</p>
+          <p class="hero-source">Grounded in <cite>The Psychology of Triviality: How to get away with insolence.</cite> by Neel Burton, M.A., M.D. (Psychology Today (Ataraxia), December 2026). Every essay publishes as both a static page and a self-contained compressed URL.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="posts/lady-bracknell-at-the-triage-desk/index.html">Start with Essay 1</a>
+            <a class="btn" href="#essays">Browse all 5 essays</a>
+          </div>
+        </div>
+
+        <aside class="specimen-panel" aria-labelledby="specimen-heading">
+          <div class="specimen-header">
+            <h2 id="specimen-heading">Anatomy of a brush-off</h2>
+            <p>Select one of Neel Burton's four mechanisms to decode standard regulatory closure boilerplate.</p>
+          </div>
+          <div class="lens-tabs" role="tablist" aria-label="Burton triviality lenses">
+          <button type="button" role="tab" class="lens-tab" id="tab-priority-inversion" aria-selected="true" aria-controls="specimen-stage" data-lens="priority-inversion">Priority inversion</button>
+          <button type="button" role="tab" class="lens-tab" id="tab-uncomfortable-laugh" aria-selected="false" aria-controls="specimen-stage" data-lens="uncomfortable-laugh">The uncomfortable laugh</button>
+          <button type="button" role="tab" class="lens-tab" id="tab-delayed-sting" aria-selected="false" aria-controls="specimen-stage" data-lens="delayed-sting">The delayed sting</button>
+          <button type="button" role="tab" class="lens-tab" id="tab-vulnerability-stop-rule" aria-selected="false" aria-controls="specimen-stage" data-lens="vulnerability-stop-rule">Vulnerability stop-rule</button>
+          </div>
+          <div id="specimen-stage" role="tabpanel" aria-labelledby="tab-priority-inversion">
+            <blockquote class="specimen-letter" id="specimenQuote">While we note your concerns regarding statutory non-compliance, your correspondence exceeded our preferred three-page guidance and adopted an unduly insistent tone; accordingly, this file is now closed.</blockquote>
+            <dl class="specimen-breakdown">
+              <div>
+                <dt>Burton lens: <span id="specimenSection">Lady Bracknell &amp; signs of triviality</span></dt>
+                <dd id="specimenMechanism">Treats formatting and tone with high Victorian solemnity while treating a substantive statutory duty as an incidental trifle—mirroring Lady Bracknell diagnosing &quot;signs of triviality&quot; to defend hollow institutional status.</dd>
+              </div>
+              <div class="specimen-counter">
+                <dt>Disciplined counter-move</dt>
+                <dd id="specimenCounter">Refuse the tone argument completely. Reply in six numbered sentences pairing the exact statutory duty, the dated primary exhibit, and the single unanswered question.</dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="essays" aria-labelledby="catalog-heading">
+      <div class="shell">
+        <div class="catalog-toolbar">
+          <div class="catalog-heading-row">
+            <h2 id="catalog-heading">Dispatches from the complaint desk</h2>
+            <p class="result-count" id="resultCount">Showing 5 of 5 essays</p>
+          </div>
+          <search>
+            <div class="search-row">
+              <label class="visually-hidden" for="essaySearch">Filter essays by keyword</label>
+              <input type="search" id="essaySearch" class="search-input" placeholder="Search essays (e.g. Bracknell, Wilde, backlash, fruit juice)...">
+              <div class="theme-filters" role="group" aria-label="Filter by Burton theme">
+          <button type="button" class="filter-chip" data-theme-filter="All themes" aria-pressed="true">All themes</button>
+          <button type="button" class="filter-chip" data-theme-filter="Priority Inversion" aria-pressed="false">Priority Inversion</button>
+          <button type="button" class="filter-chip" data-theme-filter="Subversion &amp; Ambiguity" aria-pressed="false">Subversion &amp; Ambiguity</button>
+          <button type="button" class="filter-chip" data-theme-filter="Gritted-Teeth Deflection" aria-pressed="false">Gritted-Teeth Deflection</button>
+          <button type="button" class="filter-chip" data-theme-filter="Delayed Backlash" aria-pressed="false">Delayed Backlash</button>
+          <button type="button" class="filter-chip" data-theme-filter="Disciplined Insolence" aria-pressed="false">Disciplined Insolence</button>
+              </div>
+            </div>
+          </search>
+        </div>
+
+        <div class="essay-ledger" id="essayLedger">
+      <article class="essay-entry" data-theme="Priority Inversion" data-search="lady bracknell at the triage desk how regulatory complaint handlers turn serious statutory failures into footnotes while elevating formatting and tone into moral crises. neel burton opens the psychology of triviality with lady bracknell scolding jack for triviality while clinging to handbag-level values. modern regulatory triage runs the exact same inversion. priority inversion lady bracknell pathologising &quot;signs of triviality&quot; while defending shallow victorian status">
+        <div>
+          <span class="essay-theme">Priority Inversion</span>
+          <h3><a href="posts/lady-bracknell-at-the-triage-desk/index.html">Lady Bracknell at the Triage Desk</a></h3>
+          <p class="essay-summary">Neel Burton opens The Psychology of Triviality with Lady Bracknell scolding Jack for triviality while clinging to handbag-level values. Modern regulatory triage runs the exact same inversion.</p>
+          <p class="essay-premise"><strong>Burton premise:</strong> Lady Bracknell pathologising &quot;signs of triviality&quot; while defending shallow Victorian status</p>
+        </div>
+        <div class="essay-actions">
+          <p class="essay-meta"><time datetime="2026-12-06">2026-12-06</time><br>4 min read (1576 bytes portable)</p>
+          <a class="btn btn-primary" href="posts/lady-bracknell-at-the-triage-desk/index.html">Read essay</a>
+          <a class="btn" href="decoder.html#Lady%20Bracknell%20at%20the%20Triage%20Desk/eNqFVs2OHMcNvvdTEOODpMHsbCQgQbIHA1IcwwJsR3AECEaQA6eK3VWZ6mK7yJrevukh9IR6koDVM7MjQ0lOi52qZpH8fsifiRK8qUU5A0-UBbbvA8E7WVzgxMMC3MP7Ek8RU9RlC3PUAAgzlhzzABpQAfMCExXhDHNgCChAJyrQx0QeEAoNNaFyWcDxOCWMWWGOKUEhx0OOQhDHkXxEpbQ8wHbzPc0wEU-JIPOMHhcBhxmw77l4UIYDga557TfbrvuVFGSi7EEpwxhzVRIohN7SdImlFoJEqlQE-sIjTPWQorsTcsrlJjNPcpQdTIV7EomcMT2VIDvgAjweqpcRs-WAA0HNUWUHmD0sXIGy45qVCiC4WiJXgQkLen7cw1_PL2HWVlRm_Wpdnz9-4kwwRpkSOvLgUclelxSHoGkBCVgmQH-icmjtkZiPgK3xnz9-mkNMBBoIYhaNWjVyFkD_7-qjQ10BpBEo0cli6xVoiFkZMANljYVg4BOtiE8hJhaewrLvum_hpwUyTYHmXStciMZzFb7lvdg3EocsxqSnB_bdt_D54yf4Ef0Cbwq6Y6aUIGb4uzgs8CEmT8_OdHw7TlwUsyML8oYs5t-wZBLdwvOXf_7LH1_swEUlD4cFfr7h9PNXf3j1pxdd91ouv2RWkt3v39VCqHLbgO0GBWIPUWGmQoBgBHWYQJZxUh4NiZELJquUUGhnrM-ggesQIFABnjOcMFUScFyTt8etNRIwJZ6pwHPTyhSVxyhr9gZXj6MxJmD2BxwgxUwv9pvt2hQ41JgUQrSgY3RAeYiZgDPEfKKiV10KJxpzVFPUtlXYjtYaQUPMg4BQo2daGnnP_10Oz3fTst3uu-6bb8DQeFMLYXUFNTr4KZbCpet--ZrGrYDUSEOl5zJKq44e0SkIjrQmbBLbAee0NHfhqlf056j7rnu5h-32_f_L_2G7vUpL7866vAi-cNWYKS3g6cRG9VCIwGGhvqamzaHgFMTIOwfSsGr3SaqAquhCM7R3333fJEXojZAIH0y8nl0dKesO6NER-XY1cBWCmYu_a5YAU6GeCmVHO3A8RbuVgR61IMR84MdmMNXYMIWCYiV7opE8bGoOlKa-pv2me_VFU_4bbtaUt7m13TxwvZqVzlKy309UlhWNtVk7wGspRslC6IJdFkWtDeGYf6uxLOCrRmq2BzxGtesjZr_SoEQ5AoqQyNoVLnaxGuSxt7pdirkpylOiAc2dIArMeLKmzLgACmywTabSjjHBiC3JDWyMKNxDoTHqbmPhNyZuD715JJVTdDZXpsInsgz2m657m6_c8gVn60dhHn_vB88EAhuxARU2X7GvjSXa15wXOJBDw9h6idXH1ttmxrT-eFZ7JmlBjFmtlQKlJpI9vNYvh-SZuzaHdmsEQ2dCPY_kvuBomUdZeYICCAMqHYmmBrErRPnB7MRHHPIKvEXajpgzle0F_CetooCnnpzGE62vNvVSgdyGuU11ZVCuLqyhpB6kmfI12sqV1Sl-4Nnuf0f9pTk_nO3sH2ocKb7rzpZsCGZvxcAclitAV3MAMY7Lg3kxPU4sZPDM1ofBJtzE42Tkx6qBi5l3ISN_I1OgDFGlefGCxYtGd7STQMlDnVpRgaDN1D38yhU8N6O2dth288WYuCJjzR1RXWhIqKxZSNRlB5lLO2Z3XE_PcdeAUe3QjGeFhQHLUAnwYIy-dP6Aw0PX3cHrLDYoqMl0KuzIVxs6v9V4OCSzULAtwZuIL8o2Jx_5RCBa0OqCA7rjpVJbI_yNmvmQ4qq-fXcH78453KwMmG6xiDaClvUvZ0BbOgZDAQd6aJ9eHNosH7X508TGsVtWWURRe5i8eZDUdTo85eWrLl98kqhXqBlbR8hbtj-SnnmctaC0HRCP1pRGawt8kD18CLSaoC2cxYMEnuW8vD4pDyZO0RatqWandTWkdYmKQ-ZiheBNgivdV7HgQWrxK_eGKG3oXKbZtUWCxaERsA2EdQu9VSFmG3e_2Fi5WWKeCQjX4ghIBJcH-Of_WtH_9TyoTvJwfz_P83663lL2uOwdj_dV7g-Jh3tULPgY8d52pJcv7zXQ3dP9O-7vnvzuxf4_r2RqTQ">Open portable view</a>
+          <button type="button" class="btn copy-portable-btn" data-url="https://b.jaysha.ws/decoder.html#Lady%20Bracknell%20at%20the%20Triage%20Desk/eNqFVs2OHMcNvvdTEOODpMHsbCQgQbIHA1IcwwJsR3AECEaQA6eK3VWZ6mK7yJrevukh9IR6koDVM7MjQ0lOi52qZpH8fsifiRK8qUU5A0-UBbbvA8E7WVzgxMMC3MP7Ek8RU9RlC3PUAAgzlhzzABpQAfMCExXhDHNgCChAJyrQx0QeEAoNNaFyWcDxOCWMWWGOKUEhx0OOQhDHkXxEpbQ8wHbzPc0wEU-JIPOMHhcBhxmw77l4UIYDga557TfbrvuVFGSi7EEpwxhzVRIohN7SdImlFoJEqlQE-sIjTPWQorsTcsrlJjNPcpQdTIV7EomcMT2VIDvgAjweqpcRs-WAA0HNUWUHmD0sXIGy45qVCiC4WiJXgQkLen7cw1_PL2HWVlRm_Wpdnz9-4kwwRpkSOvLgUclelxSHoGkBCVgmQH-icmjtkZiPgK3xnz9-mkNMBBoIYhaNWjVyFkD_7-qjQ10BpBEo0cli6xVoiFkZMANljYVg4BOtiE8hJhaewrLvum_hpwUyTYHmXStciMZzFb7lvdg3EocsxqSnB_bdt_D54yf4Ef0Cbwq6Y6aUIGb4uzgs8CEmT8_OdHw7TlwUsyML8oYs5t-wZBLdwvOXf_7LH1_swEUlD4cFfr7h9PNXf3j1pxdd91ouv2RWkt3v39VCqHLbgO0GBWIPUWGmQoBgBHWYQJZxUh4NiZELJquUUGhnrM-ggesQIFABnjOcMFUScFyTt8etNRIwJZ6pwHPTyhSVxyhr9gZXj6MxJmD2BxwgxUwv9pvt2hQ41JgUQrSgY3RAeYiZgDPEfKKiV10KJxpzVFPUtlXYjtYaQUPMg4BQo2daGnnP_10Oz3fTst3uu-6bb8DQeFMLYXUFNTr4KZbCpet--ZrGrYDUSEOl5zJKq44e0SkIjrQmbBLbAee0NHfhqlf056j7rnu5h-32_f_L_2G7vUpL7866vAi-cNWYKS3g6cRG9VCIwGGhvqamzaHgFMTIOwfSsGr3SaqAquhCM7R3333fJEXojZAIH0y8nl0dKesO6NER-XY1cBWCmYu_a5YAU6GeCmVHO3A8RbuVgR61IMR84MdmMNXYMIWCYiV7opE8bGoOlKa-pv2me_VFU_4bbtaUt7m13TxwvZqVzlKy309UlhWNtVk7wGspRslC6IJdFkWtDeGYf6uxLOCrRmq2BzxGtesjZr_SoEQ5AoqQyNoVLnaxGuSxt7pdirkpylOiAc2dIArMeLKmzLgACmywTabSjjHBiC3JDWyMKNxDoTHqbmPhNyZuD715JJVTdDZXpsInsgz2m657m6_c8gVn60dhHn_vB88EAhuxARU2X7GvjSXa15wXOJBDw9h6idXH1ttmxrT-eFZ7JmlBjFmtlQKlJpI9vNYvh-SZuzaHdmsEQ2dCPY_kvuBomUdZeYICCAMqHYmmBrErRPnB7MRHHPIKvEXajpgzle0F_CetooCnnpzGE62vNvVSgdyGuU11ZVCuLqyhpB6kmfI12sqV1Sl-4Nnuf0f9pTk_nO3sH2ocKb7rzpZsCGZvxcAclitAV3MAMY7Lg3kxPU4sZPDM1ofBJtzE42Tkx6qBi5l3ISN_I1OgDFGlefGCxYtGd7STQMlDnVpRgaDN1D38yhU8N6O2dth288WYuCJjzR1RXWhIqKxZSNRlB5lLO2Z3XE_PcdeAUe3QjGeFhQHLUAnwYIy-dP6Aw0PX3cHrLDYoqMl0KuzIVxs6v9V4OCSzULAtwZuIL8o2Jx_5RCBa0OqCA7rjpVJbI_yNmvmQ4qq-fXcH78453KwMmG6xiDaClvUvZ0BbOgZDAQd6aJ9eHNosH7X508TGsVtWWURRe5i8eZDUdTo85eWrLl98kqhXqBlbR8hbtj-SnnmctaC0HRCP1pRGawt8kD18CLSaoC2cxYMEnuW8vD4pDyZO0RatqWandTWkdYmKQ-ZiheBNgivdV7HgQWrxK_eGKG3oXKbZtUWCxaERsA2EdQu9VSFmG3e_2Fi5WWKeCQjX4ghIBJcH-Of_WtH_9TyoTvJwfz_P83663lL2uOwdj_dV7g-Jh3tULPgY8d52pJcv7zXQ3dP9O-7vnvzuxf4_r2RqTQ">Copy portable link</button>
+        </div>
+      </article>
+      <article class="essay-entry" data-theme="Subversion &amp; Ambiguity" data-search="the three weapons of institutional subversion burton identifies three reasons triviality unsettles authority—and complaint departments quietly use the exact same trio in reverse. why regulatory boilerplate feels impossible to argue with: it disrupts gravity, shrinks the complainant&#39;s standing, and blurs refusal into polite ambiguity. subversion &amp; ambiguity triviality disrupts expectations, strips away authority, and creates uncertainty that denies a clear target">
+        <div>
+          <span class="essay-theme">Subversion &amp; Ambiguity</span>
+          <h3><a href="posts/three-weapons-of-subversion/index.html">The Three Weapons of Institutional Subversion</a></h3>
+          <p class="essay-summary">Why regulatory boilerplate feels impossible to argue with: it disrupts gravity, shrinks the complainant&#39;s standing, and blurs refusal into polite ambiguity.</p>
+          <p class="essay-premise"><strong>Burton premise:</strong> Triviality disrupts expectations, strips away authority, and creates uncertainty that denies a clear target</p>
+        </div>
+        <div class="essay-actions">
+          <p class="essay-meta"><time datetime="2026-12-06">2026-12-06</time><br>4 min read (1481 bytes portable)</p>
+          <a class="btn btn-primary" href="posts/three-weapons-of-subversion/index.html">Read essay</a>
+          <a class="btn" href="decoder.html#The%20Three%20Weapons%20of%20Institutional%20Subversion/eNqFls2u40YOhfd-CuJmkxiOMekAs-hFgpv0INPAINNIX0zWVBUlsV2qUpMsOcoqD5EnzJMMWPLf9ATIzrDLKvKcj4d6m2H_MhK80zWMJZVhhdLDi_DCmNjW_QF-JErwXRUrGeiXOSFnhfO4gt1OAStkWkhgIiHQhLMah9MR3pr_piY1WBVMaQWt3UKivBD0RcBGIYLIapyDgRBqyfoa9ns2_1rqbOoXUzA0LlkP_jyeFfCMK2C1sQjbegDMEYIQGinUHEgMOdt63O93u2_g3zNlGIsat5IHXkhhpjInAoSQCAUMZSADNDiPHEawAjqWYtChd3PX5QAlg40ExUYSGDHHAyRCf6aNNMG55EjCeYDzSO3MWiqgEHwoJ87DAaYS_EM7foAioDzNaYWO_NuIvR3hOUcYyxliufx9qARnthG0TFQywXksINRX9YsLGJ6oHVUSLlXT-u3uG_jjt98fbTz8hefw-cNPLyXieoA3FGjqSODV3179_Yvd7gIEZkxru3tkdSIwAipgBs7u-kTZoCpF6FZAyDx1iaBUU44kgIPTZPAfDlaEMQOhZFLLpHqEf5VygpCKUlrdlKlEkgxCQ01oRVYIZWpEWrMgNWHHcnYWNx5ci8gaitNpIxok9xi6KoQ1CAYmhREXAs4LiVEETOmC5URhxMw6KXC2ApF6yg1dlKlUOe52n30GXx3hzQaqO_ePB1Rd2B8EF7Z1t3uGwMa_UnazzyOrJepSObsOIg1HNMB7exfq_aEInRCG0R-ohlZb97Ha6q53XqltYExoYWzcEQ-jHeFtViOMh4arkM4lK91vVEBIfvLgV9CvK2CcOLOaoHmnRi6x0WvYP72MmE9NUx_dzvneEOZGX6kCaEbZmz_Cz7QJm8owULNC3DBnQrdhdWvj9nfKHyvLenzaw4vbZCVjgom1NdTaP7XZgpp1LifKEHjhAKFkEwwGH6qa96NVGi_eWZ94njEbRMEz5-FLKWWCj5XnP377PVyl8qdeSfLDpe-hw4Q5EHTUF_GEUM5DIuj9Km-X1ChuALw6wnuPpNkf9uyp9N4wR87DbVBKpyRbOnhznlKbr5dB9TaWTbhrsKbVASg-XWwKveDQosst_VPwvY3I4sgUnxKPWdLXPnpCveB0ufHOD6tbUL0_haeZRJvqkVXRWL1XLvnJgX0KVa1MJNATRc_Dw1O7cUCjE9FMcs3l_5cT5tolDl9yNhJS8xqaPg0DHYXzye0afExz071HTl5Ym7uWJ0Zyq3AQnmkT_-sjfH-V83nqeKge742hN5R9uhFeWq7vdi9OGm8V6ogyey23IfdCMSWP3bbpOLBt4Yqpze4n8oWEVemySTADDoMwLRRvg77tlXzdKz40rQ9vQWhhOh-gTF2NOnn2acDUgqPtg4tmCc8QRkyJ8kBH-G69EK92AIQFfSWgapUmW8Nr_9Rm7WoUnDkl4NwXmaCv5rL61kHjAFPJ7Nmbh6f9tse5rSv0aqdW54cLUbnI5sRCajzgNuX_fNhP80yYACFSYG0oezmcldWc4nZB2UKuyfpts_An0q0EQPi-LeKrYT-Pm4o32rsSV2jbbi6JjQBvllsBWjDSTdltHjTwnDhTvIffllaN1u0lwk_2ZWgJWqqBIPu4b5G1FA70erf76gj7_Y84NfGg44zOwNh-3e_hWU83atJ6W_t-NpEZefZlNbZqjcmLvHepfL0Er_QBsf_RettoQh-rY9u6Q1cgx_tbkDPcRL8-97h75XW_pxnFT9-g6KVMDzd9qMIauTnt7bxLGAhajoQi8ZJbPje1m1hbyfzQx92iIo8b-iFjqr8SXdZQosWj4X6_hpEmOjQ8yuxV-EM_zZzj7mvv5ifyZUHXt8XtykuZxALYKeXNlnefYqJVljaxJW825cewUhDytzDOcOIcjxuPB-iKVx-had9We18kENymZSuFIkQykolzs8wrQ4gltDehxuAWJ5vbHOn4X3GBM8Y">Open portable view</a>
+          <button type="button" class="btn copy-portable-btn" data-url="https://b.jaysha.ws/decoder.html#The%20Three%20Weapons%20of%20Institutional%20Subversion/eNqFls2u40YOhfd-CuJmkxiOMekAs-hFgpv0INPAINNIX0zWVBUlsV2qUpMsOcoqD5EnzJMMWPLf9ATIzrDLKvKcj4d6m2H_MhK80zWMJZVhhdLDi_DCmNjW_QF-JErwXRUrGeiXOSFnhfO4gt1OAStkWkhgIiHQhLMah9MR3pr_piY1WBVMaQWt3UKivBD0RcBGIYLIapyDgRBqyfoa9ns2_1rqbOoXUzA0LlkP_jyeFfCMK2C1sQjbegDMEYIQGinUHEgMOdt63O93u2_g3zNlGIsat5IHXkhhpjInAoSQCAUMZSADNDiPHEawAjqWYtChd3PX5QAlg40ExUYSGDHHAyRCf6aNNMG55EjCeYDzSO3MWiqgEHwoJ87DAaYS_EM7foAioDzNaYWO_NuIvR3hOUcYyxliufx9qARnthG0TFQywXksINRX9YsLGJ6oHVUSLlXT-u3uG_jjt98fbTz8hefw-cNPLyXieoA3FGjqSODV3179_Yvd7gIEZkxru3tkdSIwAipgBs7u-kTZoCpF6FZAyDx1iaBUU44kgIPTZPAfDlaEMQOhZFLLpHqEf5VygpCKUlrdlKlEkgxCQ01oRVYIZWpEWrMgNWHHcnYWNx5ci8gaitNpIxok9xi6KoQ1CAYmhREXAs4LiVEETOmC5URhxMw6KXC2ApF6yg1dlKlUOe52n30GXx3hzQaqO_ePB1Rd2B8EF7Z1t3uGwMa_UnazzyOrJepSObsOIg1HNMB7exfq_aEInRCG0R-ohlZb97Ha6q53XqltYExoYWzcEQ-jHeFtViOMh4arkM4lK91vVEBIfvLgV9CvK2CcOLOaoHmnRi6x0WvYP72MmE9NUx_dzvneEOZGX6kCaEbZmz_Cz7QJm8owULNC3DBnQrdhdWvj9nfKHyvLenzaw4vbZCVjgom1NdTaP7XZgpp1LifKEHjhAKFkEwwGH6qa96NVGi_eWZ94njEbRMEz5-FLKWWCj5XnP377PVyl8qdeSfLDpe-hw4Q5EHTUF_GEUM5DIuj9Km-X1ChuALw6wnuPpNkf9uyp9N4wR87DbVBKpyRbOnhznlKbr5dB9TaWTbhrsKbVASg-XWwKveDQosst_VPwvY3I4sgUnxKPWdLXPnpCveB0ufHOD6tbUL0_haeZRJvqkVXRWL1XLvnJgX0KVa1MJNATRc_Dw1O7cUCjE9FMcs3l_5cT5tolDl9yNhJS8xqaPg0DHYXzye0afExz071HTl5Ym7uWJ0Zyq3AQnmkT_-sjfH-V83nqeKge742hN5R9uhFeWq7vdi9OGm8V6ogyey23IfdCMSWP3bbpOLBt4Yqpze4n8oWEVemySTADDoMwLRRvg77tlXzdKz40rQ9vQWhhOh-gTF2NOnn2acDUgqPtg4tmCc8QRkyJ8kBH-G69EK92AIQFfSWgapUmW8Nr_9Rm7WoUnDkl4NwXmaCv5rL61kHjAFPJ7Nmbh6f9tse5rSv0aqdW54cLUbnI5sRCajzgNuX_fNhP80yYACFSYG0oezmcldWc4nZB2UKuyfpts_An0q0EQPi-LeKrYT-Pm4o32rsSV2jbbi6JjQBvllsBWjDSTdltHjTwnDhTvIffllaN1u0lwk_2ZWgJWqqBIPu4b5G1FA70erf76gj7_Y84NfGg44zOwNh-3e_hWU83atJ6W_t-NpEZefZlNbZqjcmLvHepfL0Er_QBsf_RettoQh-rY9u6Q1cgx_tbkDPcRL8-97h75XW_pxnFT9-g6KVMDzd9qMIauTnt7bxLGAhajoQi8ZJbPje1m1hbyfzQx92iIo8b-iFjqr8SXdZQosWj4X6_hpEmOjQ8yuxV-EM_zZzj7mvv5ifyZUHXt8XtykuZxALYKeXNlnefYqJVljaxJW825cewUhDytzDOcOIcjxuPB-iKVx-had9We18kENymZSuFIkQykolzs8wrQ4gltDehxuAWJ5vbHOn4X3GBM8Y">Copy portable link</button>
+        </div>
+      </article>
+      <article class="essay-entry" data-theme="Gritted-Teeth Deflection" data-search="gritted-teeth laughter and the fruit-juice pivot what burton&#39;s supermarket anecdote reveals about polite regulatory nods that edge steadily toward the exit. in complaint handling, institutions rarely slam the door loudly. they offer warm acknowledgement, laugh through gritted teeth, and turn politely toward the fruit juice. gritted-teeth deflection the uncomfortable laugh (rire jaune) and turning half away to inspect fruit juice">
+        <div>
+          <span class="essay-theme">Gritted-Teeth Deflection</span>
+          <h3><a href="posts/gritted-teeth-laughter-fruit-juice-pivot/index.html">Gritted-Teeth Laughter and the Fruit-Juice Pivot</a></h3>
+          <p class="essay-summary">In complaint handling, institutions rarely slam the door loudly. They offer warm acknowledgement, laugh through gritted teeth, and turn politely toward the fruit juice.</p>
+          <p class="essay-premise"><strong>Burton premise:</strong> The Uncomfortable Laugh (rire jaune) and turning half away to inspect fruit juice</p>
+        </div>
+        <div class="essay-actions">
+          <p class="essay-meta"><time datetime="2026-12-06">2026-12-06</time><br>4 min read (1461 bytes portable)</p>
+          <a class="btn btn-primary" href="posts/gritted-teeth-laughter-fruit-juice-pivot/index.html">Read essay</a>
+          <a class="btn" href="decoder.html#Gritted-Teeth%20Laughter%20and%20the%20Fruit-Juice%20Pivot/eNqFVs2OHLcRvvdTFNYHJ4PZRiwbOehgwI4tRIEhLywle64hq7tLw65qkcUZdU77EHrCfZKg2LOzG8dATotZNsmq76_4qxDoADYRlAnzQsXgxKOQGRVggXdECX6s2VS-LrD7MBHclTVMmnRcfeuHzCfGxLbuwPBIBZaEgUDUfD_CvziYZkbxW9Ay7eFQL2ulLpRnzEcyQC6JevixzgvLCCymgAKaIgyZSSLgYJTBziS2wkqYC6BE0IXEd5zZJkg8TgZ2LWp_KR7OaGGisrWqgTFBpiHRZzhyOALL6677Hn5oH6yQsI7THmZcDwSrVggoUIh8dQaWMPmNeMZ1D5phyWQk0f9nClGh6EzWvqFUqIffKJBYWveAtpXw3Pke3sKhzgvFP2r6POkMb2HCKF-blyAO3UsQerifSOAtFMNsFOFArZANgz1MtLVDfhgnAqu5ATZhGloPDcb_7iGpHr3WIVc2-Fg5UN99D48PX15KYv__FPGnF0sfNDpcP1Gg-UAZXv3l1V__3HUXfgKm5ODzRWX_lKDzoNnwkAh-8QZ2jw9fWOBNJgnTHnaZM8FHrEK7_dai62PQHCiCTVnrOMGY2RwUI7KphzvSJRFgflJBWiGoRDZW8c8UyuwgoQFe1JTJifIlPCnHho3DlHnk6PRPddaaE5WyBzqRABYIOgobnwgil6KC4qaocdw0OPtxFEfaCBiyzk48SdAqTeYuw4DiPhJC8zoTlsLD2nfdV1-Bg_QbjTWhaV7hjRN1-w8nCu74pNZ1L1ad4KB50YxGEHReErIYTCgxUS6wUB40z02b9BmDG7QYW3VcMAF9qnzCRGItL_5HQaZnzLFtfykZuHfbbYqnT5UcBAxZSwFMsxYDlBWoBEzoLA2c6HXX3cKuieBC3m0jbyPm9W4Hu5t7ghOmSs38QmVLAptQjs2ug2YoC2HjqS49_HyivKpQM4-LTPOIwgW9v5Z9VHxndnBmttk7NYWJx8mNJRFzLP3N7lqb937rQGwV_V3PdKK8hwMFrIW2W2a0RqbWFj51UYGkARPMKDhSuyZyCZm8kD2wAZcWns8R0qoisYwJjHBuYUSfcWZxdWUKltan0t4b5pZN9nsyrshNeCJHyBmjuHVNM3Lyhn3TSEJ-GctBPzcsh2o1kycm5Y3EJigpHJtWn1sNKiHVSNEL6t6puSDP0_r0kSjVUybvsijQMFBwl_TwTg8aVyiTVqN4_c2lVIotFBeStMKkxdygkcvMpWDq4dfrLBm4JfuYmt2ahwvLmGhrcN_aC5ozlUUltlbczgV4XigEPLQ8qNlIa-mbyZ7cgtK4STQYTJpaUiIcqjvITbFoYnN5H0XPyb3t7Jan0J0IqkTKafWNxdBqs-aAnDZsZ2Qp23VklFaosgknbo6_n1Z437q5_bnR9UONbAXeIKeuezs05bOUhcLmq0vrN00Et00ENxemWYCLJryqbkNhwjx7jj0-fPlY3Z3lGUE8H5vHt3z84_kNS9YTNQE36R5WYCuUhg3KpWlE3CM6ux9k5mJ4bBmvzu7ZR1kTbk0JYguFa3I4-uiRu70f3M5hyiptvrzuum962O1-8oT7xsV-l3nGvAKdeGO61MO8TYP2VkCPiMADhxd0fKpUHJS-e3U97ZWfdo95_j25sGRkhwduXqTNzYVyHkWbF7dQnfjA1nffXo_91o99z6MsLult7iIU8nkEOgzuHJvQNtttTxcPSCiWsU2mA4bjk2kHzsX67rvr8d_58X9LWlxdgdsNN6IgdAYWT_vG_g1EKosr99-UFZYLaAO3t0DxgZY9Mhqd_vyYMVLfdXeb3OmExSM0U2IqoAJDxtHBaaf38AuuVwzEfGRf-fT0cIn438eHL862T9ANqQKFxPYtaZ5IubivCko5U6b4-PDFI9hVmvXsLryad9NpeX5THT5uUQOZgmZHGETlluVT5bz2_wEHmvtp">Open portable view</a>
+          <button type="button" class="btn copy-portable-btn" data-url="https://b.jaysha.ws/decoder.html#Gritted-Teeth%20Laughter%20and%20the%20Fruit-Juice%20Pivot/eNqFVs2OHLcRvvdTFNYHJ4PZRiwbOehgwI4tRIEhLywle64hq7tLw65qkcUZdU77EHrCfZKg2LOzG8dATotZNsmq76_4qxDoADYRlAnzQsXgxKOQGRVggXdECX6s2VS-LrD7MBHclTVMmnRcfeuHzCfGxLbuwPBIBZaEgUDUfD_CvziYZkbxW9Ay7eFQL2ulLpRnzEcyQC6JevixzgvLCCymgAKaIgyZSSLgYJTBziS2wkqYC6BE0IXEd5zZJkg8TgZ2LWp_KR7OaGGisrWqgTFBpiHRZzhyOALL6677Hn5oH6yQsI7THmZcDwSrVggoUIh8dQaWMPmNeMZ1D5phyWQk0f9nClGh6EzWvqFUqIffKJBYWveAtpXw3Pke3sKhzgvFP2r6POkMb2HCKF-blyAO3UsQerifSOAtFMNsFOFArZANgz1MtLVDfhgnAqu5ATZhGloPDcb_7iGpHr3WIVc2-Fg5UN99D48PX15KYv__FPGnF0sfNDpcP1Gg-UAZXv3l1V__3HUXfgKm5ODzRWX_lKDzoNnwkAh-8QZ2jw9fWOBNJgnTHnaZM8FHrEK7_dai62PQHCiCTVnrOMGY2RwUI7KphzvSJRFgflJBWiGoRDZW8c8UyuwgoQFe1JTJifIlPCnHho3DlHnk6PRPddaaE5WyBzqRABYIOgobnwgil6KC4qaocdw0OPtxFEfaCBiyzk48SdAqTeYuw4DiPhJC8zoTlsLD2nfdV1-Bg_QbjTWhaV7hjRN1-w8nCu74pNZ1L1ad4KB50YxGEHReErIYTCgxUS6wUB40z02b9BmDG7QYW3VcMAF9qnzCRGItL_5HQaZnzLFtfykZuHfbbYqnT5UcBAxZSwFMsxYDlBWoBEzoLA2c6HXX3cKuieBC3m0jbyPm9W4Hu5t7ghOmSs38QmVLAptQjs2ug2YoC2HjqS49_HyivKpQM4-LTPOIwgW9v5Z9VHxndnBmttk7NYWJx8mNJRFzLP3N7lqb937rQGwV_V3PdKK8hwMFrIW2W2a0RqbWFj51UYGkARPMKDhSuyZyCZm8kD2wAZcWns8R0qoisYwJjHBuYUSfcWZxdWUKltan0t4b5pZN9nsyrshNeCJHyBmjuHVNM3Lyhn3TSEJ-GctBPzcsh2o1kycm5Y3EJigpHJtWn1sNKiHVSNEL6t6puSDP0_r0kSjVUybvsijQMFBwl_TwTg8aVyiTVqN4_c2lVIotFBeStMKkxdygkcvMpWDq4dfrLBm4JfuYmt2ahwvLmGhrcN_aC5ozlUUltlbczgV4XigEPLQ8qNlIa-mbyZ7cgtK4STQYTJpaUiIcqjvITbFoYnN5H0XPyb3t7Jan0J0IqkTKafWNxdBqs-aAnDZsZ2Qp23VklFaosgknbo6_n1Z437q5_bnR9UONbAXeIKeuezs05bOUhcLmq0vrN00Et00ENxemWYCLJryqbkNhwjx7jj0-fPlY3Z3lGUE8H5vHt3z84_kNS9YTNQE36R5WYCuUhg3KpWlE3CM6ux9k5mJ4bBmvzu7ZR1kTbk0JYguFa3I4-uiRu70f3M5hyiptvrzuum962O1-8oT7xsV-l3nGvAKdeGO61MO8TYP2VkCPiMADhxd0fKpUHJS-e3U97ZWfdo95_j25sGRkhwduXqTNzYVyHkWbF7dQnfjA1nffXo_91o99z6MsLult7iIU8nkEOgzuHJvQNtttTxcPSCiWsU2mA4bjk2kHzsX67rvr8d_58X9LWlxdgdsNN6IgdAYWT_vG_g1EKosr99-UFZYLaAO3t0DxgZY9Mhqd_vyYMVLfdXeb3OmExSM0U2IqoAJDxtHBaaf38AuuVwzEfGRf-fT0cIn438eHL862T9ANqQKFxPYtaZ5IubivCko5U6b4-PDFI9hVmvXsLryad9NpeX5THT5uUQOZgmZHGETlluVT5bz2_wEHmvtp">Copy portable link</button>
+        </div>
+      </article>
+      <article class="essay-entry" data-theme="Delayed Backlash" data-search="the delayed sting why institutional politeness before escalation often flips into punitive labelling the moment a complainant becomes vulnerable. burton&#39;s most sobering conclusion is historical: applause turns to lethal backlash the moment vulnerability appears. regulatory complaint files follow the exact same temporal cliff. delayed backlash the delayed sting — london society applauding wilde until the instant he became vulnerable">
+        <div>
+          <span class="essay-theme">Delayed Backlash</span>
+          <h3><a href="posts/delayed-sting-vulnerable-backlash/index.html">The Delayed Sting</a></h3>
+          <p class="essay-summary">Burton&#39;s most sobering conclusion is historical: applause turns to lethal backlash the moment vulnerability appears. Regulatory complaint files follow the exact same temporal cliff.</p>
+          <p class="essay-premise"><strong>Burton premise:</strong> The Delayed Sting — London society applauding Wilde until the instant he became vulnerable</p>
+        </div>
+        <div class="essay-actions">
+          <p class="essay-meta"><time datetime="2026-12-06">2026-12-06</time><br>4 min read (1480 bytes portable)</p>
+          <a class="btn btn-primary" href="posts/delayed-sting-vulnerable-backlash/index.html">Read essay</a>
+          <a class="btn" href="decoder.html#The%20Delayed%20Sting/eNqFVs2OG8cRvs9TFNYHJQQ5SBQgBx0MWI4NG3ACxdhEyLHYXTNTYU_XuKqb3MlJD6En1JMY1TMrcR0EOZEgq6vr5_vpHzANN1yhTCp1nODwOBG8szVMkmRcQQZ4VL4yJi7r4Qh_I0rwtmqR_MqAzPxs1WyAZ61LSStE1EsP7yRxIUhYx6mQAmcoE8EsM-UCikpphZkwW_udcpCaW6CBXEl7-AkL6RFuE21HTQJjgkXJrCpB4qHYERblSGCF82ifPnzEHFt0ZJvZDBMkziOpwYAKSfw7lAkzYAZZKAPqWFtRdCWFIDXFvuu-hvecIsHEs1EagJ4WUqYcyPOzwRnDJaFNIBmshgkQLGAiT16AC1w4JYqeoIefJEePk8BUVpgwAi5LwhpbhMGNCwyisBKqHbexcR5hpZTkBlha1L_xbD28rQXQwESyf04EZwo4E1xryqR4TnQETGmrZKFcTnUBJaNcWqM3tLY0ioAjcrbSquy-hk8fPt6v-Ph_8AC_u_vrUSKuR_gLBZrPpPD6D6___Puue_TCeduycR6Tg8AK8LyIFvS5zwsrB0xwQ83eNeffYsxng3mVTBAmTIny6IEISz0nDoC1TKJc1qOnS7I6dERBaawJi2jfdV99Ba0bpdM_90mxtwE_plSNJXfd-4kTAcJtYiuJzklupJ4nyLwk5Oz1WuGUYJIUDXx4XGphyZjACubIefz04eNeRTw2oFCE8woINbNkUFq2bWDhKx09SVUPFYVzHQbSLX4QnTFBUIqUC2NygIuOmNnQrzQYlH6plJ13M3IuyBl4njF41wRWdcBAsDQ2ZjLr4bsZORmgEgTRyJh6-GZZFNkwGSh5IvALbMBQRNce_l4d_NuhmYrDdXKqaCGpBuiMxBzINswFyYGaKCjBw5l8VUpXphvF_qHrvv0yTQMZCmWY2ZRw59aidCqTkvmQ74p3uI-UK2eCUSTeOKXel7q2EuadfE6HatQIvQKhJiaHgrcLScTXEUQW0n0Bjs27TYLnfR7EXSB4W4DPe7GCpfp8PqOjwJkL2ResPZKjHBN8m3gYnAy7mF1fAPBLr6jKV7I3YBwukAi9vJliowc9TVjNKzy2DUTFGybn5H_jymMw79DSVwbqeAi4tKS-kK3pyFeO1buhNJw-Z9jRGGlBLa62g8q8U8s1pIdvUqOxa3XmcSrHXccLK_2GFotYy8H5SlrsTded4Lt9K79Usg3KbXVR6bYvHDBcstwSxZH8yg1NSkUFg68jrb5TtKaGDwupsRXXt0mcolzWB-_h4ayElyi33ExIq5X-oTvBz1KLA2kQl9hTXQyK8uj-gBkOh39kJTTJrqdwh1h4SxNeWaoeDq6qRTk01LhE7RJ3WoRzOclwCpILhgJJwqXvTvBOrJzoiZ0kqmSL5OiuAja5n21zvqHOzaQuBkWe8baro1utuAXEK6n5RFwwGvmaUFnZAfhO5fOiv0-8wHsuk5_8K-d4-pnQparr_iUVcvO-TG5uArbQrh_bTRPHSPneQTibuy7eIX_CHFND2tR4LG6ZYh70AuynfcgucbuF9vBjBteaI4yVzJqyF3f2qxcxi2_b4EZ4oWywSlUIaNSoD4uKDGBcbEdfWt2TvevdHCIWirDg4tavyOlN1_2xh8PheyX6D22hLyTnjEaJM705HNwvjPT6LCeZanFG47NkHu-F8CVknYIRbsrFJS5IHljnRs69psOZBlE6PD9ZQpL2thH9XwrRd6-98necG8Q20j05wha-Sml5W9XJdd__Tc6QnVIvu9wVkWcXGCw-uDO1xfq5gdUP1sxN-5zEd2cTlULad3_yan7gcUouAu0gnq0hWgZgf9JdqZn6zBYkxxqK1_felTBLaa-cMGEeKT4_Eu_M9pU1YLhA7YeBngItZS_RH3d-EToMCoXSpP0Zk6LbBMRsq-ZelRx9nMdNt8Kkkv0d04Q2tlIL5-qzt4XwYu0JwsVlsv8VnFkfsQ">Open portable view</a>
+          <button type="button" class="btn copy-portable-btn" data-url="https://b.jaysha.ws/decoder.html#The%20Delayed%20Sting/eNqFVs2OG8cRvs9TFNYHJQQ5SBQgBx0MWI4NG3ACxdhEyLHYXTNTYU_XuKqb3MlJD6En1JMY1TMrcR0EOZEgq6vr5_vpHzANN1yhTCp1nODwOBG8szVMkmRcQQZ4VL4yJi7r4Qh_I0rwtmqR_MqAzPxs1WyAZ61LSStE1EsP7yRxIUhYx6mQAmcoE8EsM-UCikpphZkwW_udcpCaW6CBXEl7-AkL6RFuE21HTQJjgkXJrCpB4qHYERblSGCF82ifPnzEHFt0ZJvZDBMkziOpwYAKSfw7lAkzYAZZKAPqWFtRdCWFIDXFvuu-hvecIsHEs1EagJ4WUqYcyPOzwRnDJaFNIBmshgkQLGAiT16AC1w4JYqeoIefJEePk8BUVpgwAi5LwhpbhMGNCwyisBKqHbexcR5hpZTkBlha1L_xbD28rQXQwESyf04EZwo4E1xryqR4TnQETGmrZKFcTnUBJaNcWqM3tLY0ioAjcrbSquy-hk8fPt6v-Ph_8AC_u_vrUSKuR_gLBZrPpPD6D6___Puue_TCeduycR6Tg8AK8LyIFvS5zwsrB0xwQ83eNeffYsxng3mVTBAmTIny6IEISz0nDoC1TKJc1qOnS7I6dERBaawJi2jfdV99Ba0bpdM_90mxtwE_plSNJXfd-4kTAcJtYiuJzklupJ4nyLwk5Oz1WuGUYJIUDXx4XGphyZjACubIefz04eNeRTw2oFCE8woINbNkUFq2bWDhKx09SVUPFYVzHQbSLX4QnTFBUIqUC2NygIuOmNnQrzQYlH6plJ13M3IuyBl4njF41wRWdcBAsDQ2ZjLr4bsZORmgEgTRyJh6-GZZFNkwGSh5IvALbMBQRNce_l4d_NuhmYrDdXKqaCGpBuiMxBzINswFyYGaKCjBw5l8VUpXphvF_qHrvv0yTQMZCmWY2ZRw59aidCqTkvmQ74p3uI-UK2eCUSTeOKXel7q2EuadfE6HatQIvQKhJiaHgrcLScTXEUQW0n0Bjs27TYLnfR7EXSB4W4DPe7GCpfp8PqOjwJkL2ResPZKjHBN8m3gYnAy7mF1fAPBLr6jKV7I3YBwukAi9vJliowc9TVjNKzy2DUTFGybn5H_jymMw79DSVwbqeAi4tKS-kK3pyFeO1buhNJw-Z9jRGGlBLa62g8q8U8s1pIdvUqOxa3XmcSrHXccLK_2GFotYy8H5SlrsTded4Lt9K79Usg3KbXVR6bYvHDBcstwSxZH8yg1NSkUFg68jrb5TtKaGDwupsRXXt0mcolzWB-_h4ayElyi33ExIq5X-oTvBz1KLA2kQl9hTXQyK8uj-gBkOh39kJTTJrqdwh1h4SxNeWaoeDq6qRTk01LhE7RJ3WoRzOclwCpILhgJJwqXvTvBOrJzoiZ0kqmSL5OiuAja5n21zvqHOzaQuBkWe8baro1utuAXEK6n5RFwwGvmaUFnZAfhO5fOiv0-8wHsuk5_8K-d4-pnQparr_iUVcvO-TG5uArbQrh_bTRPHSPneQTibuy7eIX_CHFND2tR4LG6ZYh70AuynfcgucbuF9vBjBteaI4yVzJqyF3f2qxcxi2_b4EZ4oWywSlUIaNSoD4uKDGBcbEdfWt2TvevdHCIWirDg4tavyOlN1_2xh8PheyX6D22hLyTnjEaJM705HNwvjPT6LCeZanFG47NkHu-F8CVknYIRbsrFJS5IHljnRs69psOZBlE6PD9ZQpL2thH9XwrRd6-98necG8Q20j05wha-Sml5W9XJdd__Tc6QnVIvu9wVkWcXGCw-uDO1xfq5gdUP1sxN-5zEd2cTlULad3_yan7gcUouAu0gnq0hWgZgf9JdqZn6zBYkxxqK1_felTBLaa-cMGEeKT4_Eu_M9pU1YLhA7YeBngItZS_RH3d-EToMCoXSpP0Zk6LbBMRsq-ZelRx9nMdNt8Kkkv0d04Q2tlIL5-qzt4XwYu0JwsVlsv8VnFkfsQ">Copy portable link</button>
+        </div>
+      </article>
+      <article class="essay-entry" data-theme="Disciplined Insolence" data-search="the art of disciplined insolence burton&#39;s closing rules—the vulnerability stop-rule, shock therapy, and laughing at yourself—recast as survival discipline for complainants. burton warns that insolence is cruel against the vulnerable and dangerous without judgement. for self-represented complainants, the real art lies in calm precision and ruthless self-triage. disciplined insolence combining wit with judgement, the vulnerability stop-rule, kindness, and turning humour onto oneself">
+        <div>
+          <span class="essay-theme">Disciplined Insolence</span>
+          <h3><a href="posts/art-of-disciplined-insolence/index.html">The Art of Disciplined Insolence</a></h3>
+          <p class="essay-summary">Burton warns that insolence is cruel against the vulnerable and dangerous without judgement. For self-represented complainants, the real art lies in calm precision and ruthless self-triage.</p>
+          <p class="essay-premise"><strong>Burton premise:</strong> Combining wit with judgement, the vulnerability stop-rule, kindness, and turning humour onto oneself</p>
+        </div>
+        <div class="essay-actions">
+          <p class="essay-meta"><time datetime="2026-12-06">2026-12-06</time><br>5 min read (1564 bytes portable)</p>
+          <a class="btn btn-primary" href="posts/art-of-disciplined-insolence/index.html">Read essay</a>
+          <a class="btn" href="decoder.html#The%20Art%20of%20Disciplined%20Insolence/eNptVs2OI7cRvvdTFMaH2A1JSDZADnsw4NgOskhgG95BFjlWk9XdXLFZ7SpS2s5pHmKecJ4kKLI1owQ-jUYii_Xz_dSHBHNQGEPCCEouB04H6B9ngu8kA4_wISlHSo76A_xEFOGvRTInEBqLkkJmmCJLGDdwM-EKC7szyXaCX4Qv7NBCwjXkmUuGz8VPtFDKEBQWEoobOCkU8_by9IzJw_o7t5TieMQrCiVShZAuIdvTM8GFZIMB3TmizpBnzOBJs_BGHn5WhwKfQvR06rpv4UOGjGfSuzQywznxFa4zJUDQmd0ZljDNGShF-0sJBPNMYtFTy-9MIKSUssU4wSd7tl0aCJTkEhzhEAlCghoElF3ACAOmTAIOk52slbenlRfiRNaWiVIJyTpzKTGR1EAs4INmIVXyB_s3cbbwCCtrqO3KDHkO6QwD5Vzz5TLNWU9g8zzTdoAP7cTB3skMC54JtAi1zuWZNsjMgEJA6TNvIU327aIUL6QHsAnVoxsXuVUTtCYz0Mb1ZwpW4YouZAsHjleqKXveUzt138LL0_M9oHbU_aKbmznytBn4HiVcAsaQtx6-vvvpkT1uB_iBHC0DCbz747u_fNN1vxJ6wMhp0uBpD_wHBV4pWSU2MYPyy9Nz__A3usJKvEaCxFf0uGmdC44ji7e8B4LcEnjoX56ejSgusrZIlSqwBYrekChEMKN4kBJJYbQB4SVMmO240FQiZpYNHC9rxJAyzJh8DGk6dd1XX8GfTvBjGlkcVVz_ax99sOLhY-b1-GuJBN9NGJJmo2UOuVgS2nWvlVKeg8MIMTQsOdk0YwQXCeU9DFJ0rvnvcONxrCwDh1rqvWnOjWTGM08jJQ0GwIrSChADxxtG31BpE47ozjX__5__CT6k-zZUIEkYignPKuhycHRo2LoVMXBJHmWzXIzi5GHYQDPmUmPQb6ViowYbMchxJhQrz5ccSI2YldW3nmPK4NkVY62C4ymFHC4EI-YwlUoydCXTa1EHkDAFD1gyL5ip5owTgSe02ZHWtyNqPi4h2dWhJB8JfFlWra0yaiQqWTAC-iUki1317eXp-bWhq7AjX-zQiCEWoQaLdyf4iS4k8D0nE1z4mFDObWb_tB9woq77O0kd93W2D3flKixFM4gRYxfuelVKnqONeeZEmrc6HryplBqHDtA_YAKKNFnfcNAi3rrtdhU0iiGcQ_JG1aacppO4bg99m-RKiaxY0qbhnhytTdprpt6QIFMdSK1bLRFtkR2nTGpNf-MMyxtqxhDpADNfrQ0H6PsxhnW1XBXFoS4wCi9WlT0ttDbJvouHzYcQpjDmJp8EXLXecjj1fdf9WB3mGnLe4DMOVXIT0IIhwhQuhgCYWXOI1RNWTp5aolcy7PIyFK8LVvIAfUGXgb44G2UwYJCvSqy0ojWqCWu_YEokfaugfaVl0IxmxC9Pzz7oErRKkdUngYveMcNFDAugQklCqJyqhzhOvrjc7IBT3P53aG1kV5azNmO5o6tn1dCkvu-9bAcoyZPYi-RfOWX1fi5fMt4sqe_fw2-F824jbxFNlK8J1jLEoDN5y9247sEHIZfjBgMlwjz_7j2DhqAPbq-Wq4fF6i2HhvD_kDCQD5nFID0T5saoP5_gsUi68xb4OWWGf3MRQwp8_T0mHzx8NNg8Vr5_c5NYULSRmxXMYZpJs4lXUKqK3z9YsjfRNjwJ7V5ZI-9uErfTQw-Pgklj7Z_tOEYho93NVE1XQqrqeQN_1Q2aNpPJuj5hsnGUZLAOdQCxgb2pVN-_77oj_CC8GhjPFdTHG98UBhq5Wj-ZjMdyQ5-tT2my2t4QNQihm0_dET5hPANecaumYiiqIJ15pVglk0s-8ni0jO5lzZV49HRUdAYvzSZJPEK1GG8Aocq0FTXv9EIFRSfk7dl_EK0tPcfySjRHhmGxZc12nQZhTNW6VmpUNPHbd64L1UW1GpSVvkutwX00I2garqeuq86xcbFmhLXVO3CeYShCWJwpuANbjZd0s6CancFzt80LAU18aFSzN32dtpCzBUOsyKT72ou7r2Pr6n7ocIMM0AXVdHNGW7aaekZqqjWbVv0XSD5R8Q">Open portable view</a>
+          <button type="button" class="btn copy-portable-btn" data-url="https://b.jaysha.ws/decoder.html#The%20Art%20of%20Disciplined%20Insolence/eNptVs2OI7cRvvdTFMaH2A1JSDZADnsw4NgOskhgG95BFjlWk9XdXLFZ7SpS2s5pHmKecJ4kKLI1owQ-jUYii_Xz_dSHBHNQGEPCCEouB04H6B9ngu8kA4_wISlHSo76A_xEFOGvRTInEBqLkkJmmCJLGDdwM-EKC7szyXaCX4Qv7NBCwjXkmUuGz8VPtFDKEBQWEoobOCkU8_by9IzJw_o7t5TieMQrCiVShZAuIdvTM8GFZIMB3TmizpBnzOBJs_BGHn5WhwKfQvR06rpv4UOGjGfSuzQywznxFa4zJUDQmd0ZljDNGShF-0sJBPNMYtFTy-9MIKSUssU4wSd7tl0aCJTkEhzhEAlCghoElF3ACAOmTAIOk52slbenlRfiRNaWiVIJyTpzKTGR1EAs4INmIVXyB_s3cbbwCCtrqO3KDHkO6QwD5Vzz5TLNWU9g8zzTdoAP7cTB3skMC54JtAi1zuWZNsjMgEJA6TNvIU327aIUL6QHsAnVoxsXuVUTtCYz0Mb1ZwpW4YouZAsHjleqKXveUzt138LL0_M9oHbU_aKbmznytBn4HiVcAsaQtx6-vvvpkT1uB_iBHC0DCbz747u_fNN1vxJ6wMhp0uBpD_wHBV4pWSU2MYPyy9Nz__A3usJKvEaCxFf0uGmdC44ji7e8B4LcEnjoX56ejSgusrZIlSqwBYrekChEMKN4kBJJYbQB4SVMmO240FQiZpYNHC9rxJAyzJh8DGk6dd1XX8GfTvBjGlkcVVz_ax99sOLhY-b1-GuJBN9NGJJmo2UOuVgS2nWvlVKeg8MIMTQsOdk0YwQXCeU9DFJ0rvnvcONxrCwDh1rqvWnOjWTGM08jJQ0GwIrSChADxxtG31BpE47ozjX__5__CT6k-zZUIEkYignPKuhycHRo2LoVMXBJHmWzXIzi5GHYQDPmUmPQb6ViowYbMchxJhQrz5ccSI2YldW3nmPK4NkVY62C4ymFHC4EI-YwlUoydCXTa1EHkDAFD1gyL5ip5owTgSe02ZHWtyNqPi4h2dWhJB8JfFlWra0yaiQqWTAC-iUki1317eXp-bWhq7AjX-zQiCEWoQaLdyf4iS4k8D0nE1z4mFDObWb_tB9woq77O0kd93W2D3flKixFM4gRYxfuelVKnqONeeZEmrc6HryplBqHDtA_YAKKNFnfcNAi3rrtdhU0iiGcQ_JG1aacppO4bg99m-RKiaxY0qbhnhytTdprpt6QIFMdSK1bLRFtkR2nTGpNf-MMyxtqxhDpADNfrQ0H6PsxhnW1XBXFoS4wCi9WlT0ttDbJvouHzYcQpjDmJp8EXLXecjj1fdf9WB3mGnLe4DMOVXIT0IIhwhQuhgCYWXOI1RNWTp5aolcy7PIyFK8LVvIAfUGXgb44G2UwYJCvSqy0ojWqCWu_YEokfaugfaVl0IxmxC9Pzz7oErRKkdUngYveMcNFDAugQklCqJyqhzhOvrjc7IBT3P53aG1kV5azNmO5o6tn1dCkvu-9bAcoyZPYi-RfOWX1fi5fMt4sqe_fw2-F824jbxFNlK8J1jLEoDN5y9247sEHIZfjBgMlwjz_7j2DhqAPbq-Wq4fF6i2HhvD_kDCQD5nFID0T5saoP5_gsUi68xb4OWWGf3MRQwp8_T0mHzx8NNg8Vr5_c5NYULSRmxXMYZpJs4lXUKqK3z9YsjfRNjwJ7V5ZI-9uErfTQw-Pgklj7Z_tOEYho93NVE1XQqrqeQN_1Q2aNpPJuj5hsnGUZLAOdQCxgb2pVN-_77oj_CC8GhjPFdTHG98UBhq5Wj-ZjMdyQ5-tT2my2t4QNQihm0_dET5hPANecaumYiiqIJ15pVglk0s-8ni0jO5lzZV49HRUdAYvzSZJPEK1GG8Aocq0FTXv9EIFRSfk7dl_EK0tPcfySjRHhmGxZc12nQZhTNW6VmpUNPHbd64L1UW1GpSVvkutwX00I2garqeuq86xcbFmhLXVO3CeYShCWJwpuANbjZd0s6CancFzt80LAU18aFSzN32dtpCzBUOsyKT72ou7r2Pr6n7ocIMM0AXVdHNGW7aaekZqqjWbVv0XSD5R8Q">Copy portable link</button>
+        </div>
+      </article>
+        </div>
+
+        <div class="empty-results" id="emptyResults" hidden>
+          <p>No essays match that filter. Clear the search field or select <strong>All themes</strong> to view all 5 launch essays.</p>
+          <button type="button" class="btn" id="resetFiltersBtn" style="margin-block-start:0.75rem;">Reset filters</button>
+        </div>
+
+        <section class="premise-accordion" aria-label="Premise-to-essay index">
+          <h2>How Burton's premises map across the series</h2>
+      <details name="burton-map">
+        <summary>Priority Inversion: Lady Bracknell at the Triage Desk</summary>
+        <p>Lady Bracknell pathologising &quot;signs of triviality&quot; while defending shallow Victorian status. <a href="posts/lady-bracknell-at-the-triage-desk/index.html">Read the full essay</a> or <a href="decoder.html#Lady%20Bracknell%20at%20the%20Triage%20Desk/eNqFVs2OHMcNvvdTEOODpMHsbCQgQbIHA1IcwwJsR3AECEaQA6eK3VWZ6mK7yJrevukh9IR6koDVM7MjQ0lOi52qZpH8fsifiRK8qUU5A0-UBbbvA8E7WVzgxMMC3MP7Ek8RU9RlC3PUAAgzlhzzABpQAfMCExXhDHNgCChAJyrQx0QeEAoNNaFyWcDxOCWMWWGOKUEhx0OOQhDHkXxEpbQ8wHbzPc0wEU-JIPOMHhcBhxmw77l4UIYDga557TfbrvuVFGSi7EEpwxhzVRIohN7SdImlFoJEqlQE-sIjTPWQorsTcsrlJjNPcpQdTIV7EomcMT2VIDvgAjweqpcRs-WAA0HNUWUHmD0sXIGy45qVCiC4WiJXgQkLen7cw1_PL2HWVlRm_Wpdnz9-4kwwRpkSOvLgUclelxSHoGkBCVgmQH-icmjtkZiPgK3xnz9-mkNMBBoIYhaNWjVyFkD_7-qjQ10BpBEo0cli6xVoiFkZMANljYVg4BOtiE8hJhaewrLvum_hpwUyTYHmXStciMZzFb7lvdg3EocsxqSnB_bdt_D54yf4Ef0Cbwq6Y6aUIGb4uzgs8CEmT8_OdHw7TlwUsyML8oYs5t-wZBLdwvOXf_7LH1_swEUlD4cFfr7h9PNXf3j1pxdd91ouv2RWkt3v39VCqHLbgO0GBWIPUWGmQoBgBHWYQJZxUh4NiZELJquUUGhnrM-ggesQIFABnjOcMFUScFyTt8etNRIwJZ6pwHPTyhSVxyhr9gZXj6MxJmD2BxwgxUwv9pvt2hQ41JgUQrSgY3RAeYiZgDPEfKKiV10KJxpzVFPUtlXYjtYaQUPMg4BQo2daGnnP_10Oz3fTst3uu-6bb8DQeFMLYXUFNTr4KZbCpet--ZrGrYDUSEOl5zJKq44e0SkIjrQmbBLbAee0NHfhqlf056j7rnu5h-32_f_L_2G7vUpL7866vAi-cNWYKS3g6cRG9VCIwGGhvqamzaHgFMTIOwfSsGr3SaqAquhCM7R3333fJEXojZAIH0y8nl0dKesO6NER-XY1cBWCmYu_a5YAU6GeCmVHO3A8RbuVgR61IMR84MdmMNXYMIWCYiV7opE8bGoOlKa-pv2me_VFU_4bbtaUt7m13TxwvZqVzlKy309UlhWNtVk7wGspRslC6IJdFkWtDeGYf6uxLOCrRmq2BzxGtesjZr_SoEQ5AoqQyNoVLnaxGuSxt7pdirkpylOiAc2dIArMeLKmzLgACmywTabSjjHBiC3JDWyMKNxDoTHqbmPhNyZuD715JJVTdDZXpsInsgz2m657m6_c8gVn60dhHn_vB88EAhuxARU2X7GvjSXa15wXOJBDw9h6idXH1ttmxrT-eFZ7JmlBjFmtlQKlJpI9vNYvh-SZuzaHdmsEQ2dCPY_kvuBomUdZeYICCAMqHYmmBrErRPnB7MRHHPIKvEXajpgzle0F_CetooCnnpzGE62vNvVSgdyGuU11ZVCuLqyhpB6kmfI12sqV1Sl-4Nnuf0f9pTk_nO3sH2ocKb7rzpZsCGZvxcAclitAV3MAMY7Lg3kxPU4sZPDM1ofBJtzE42Tkx6qBi5l3ISN_I1OgDFGlefGCxYtGd7STQMlDnVpRgaDN1D38yhU8N6O2dth288WYuCJjzR1RXWhIqKxZSNRlB5lLO2Z3XE_PcdeAUe3QjGeFhQHLUAnwYIy-dP6Aw0PX3cHrLDYoqMl0KuzIVxs6v9V4OCSzULAtwZuIL8o2Jx_5RCBa0OqCA7rjpVJbI_yNmvmQ4qq-fXcH78453KwMmG6xiDaClvUvZ0BbOgZDAQd6aJ9eHNosH7X508TGsVtWWURRe5i8eZDUdTo85eWrLl98kqhXqBlbR8hbtj-SnnmctaC0HRCP1pRGawt8kD18CLSaoC2cxYMEnuW8vD4pDyZO0RatqWandTWkdYmKQ-ZiheBNgivdV7HgQWrxK_eGKG3oXKbZtUWCxaERsA2EdQu9VSFmG3e_2Fi5WWKeCQjX4ghIBJcH-Of_WtH_9TyoTvJwfz_P83663lL2uOwdj_dV7g-Jh3tULPgY8d52pJcv7zXQ3dP9O-7vnvzuxf4_r2RqTQ">inspect the 1576-byte compressed URL</a>.</p>
+      </details>
+      <details name="burton-map">
+        <summary>Subversion &amp; Ambiguity: The Three Weapons of Institutional Subversion</summary>
+        <p>Triviality disrupts expectations, strips away authority, and creates uncertainty that denies a clear target. <a href="posts/three-weapons-of-subversion/index.html">Read the full essay</a> or <a href="decoder.html#The%20Three%20Weapons%20of%20Institutional%20Subversion/eNqFls2u40YOhfd-CuJmkxiOMekAs-hFgpv0INPAINNIX0zWVBUlsV2qUpMsOcoqD5EnzJMMWPLf9ATIzrDLKvKcj4d6m2H_MhK80zWMJZVhhdLDi_DCmNjW_QF-JErwXRUrGeiXOSFnhfO4gt1OAStkWkhgIiHQhLMah9MR3pr_piY1WBVMaQWt3UKivBD0RcBGIYLIapyDgRBqyfoa9ns2_1rqbOoXUzA0LlkP_jyeFfCMK2C1sQjbegDMEYIQGinUHEgMOdt63O93u2_g3zNlGIsat5IHXkhhpjInAoSQCAUMZSADNDiPHEawAjqWYtChd3PX5QAlg40ExUYSGDHHAyRCf6aNNMG55EjCeYDzSO3MWiqgEHwoJ87DAaYS_EM7foAioDzNaYWO_NuIvR3hOUcYyxliufx9qARnthG0TFQywXksINRX9YsLGJ6oHVUSLlXT-u3uG_jjt98fbTz8hefw-cNPLyXieoA3FGjqSODV3179_Yvd7gIEZkxru3tkdSIwAipgBs7u-kTZoCpF6FZAyDx1iaBUU44kgIPTZPAfDlaEMQOhZFLLpHqEf5VygpCKUlrdlKlEkgxCQ01oRVYIZWpEWrMgNWHHcnYWNx5ci8gaitNpIxok9xi6KoQ1CAYmhREXAs4LiVEETOmC5URhxMw6KXC2ApF6yg1dlKlUOe52n30GXx3hzQaqO_ePB1Rd2B8EF7Z1t3uGwMa_UnazzyOrJepSObsOIg1HNMB7exfq_aEInRCG0R-ohlZb97Ha6q53XqltYExoYWzcEQ-jHeFtViOMh4arkM4lK91vVEBIfvLgV9CvK2CcOLOaoHmnRi6x0WvYP72MmE9NUx_dzvneEOZGX6kCaEbZmz_Cz7QJm8owULNC3DBnQrdhdWvj9nfKHyvLenzaw4vbZCVjgom1NdTaP7XZgpp1LifKEHjhAKFkEwwGH6qa96NVGi_eWZ94njEbRMEz5-FLKWWCj5XnP377PVyl8qdeSfLDpe-hw4Q5EHTUF_GEUM5DIuj9Km-X1ChuALw6wnuPpNkf9uyp9N4wR87DbVBKpyRbOnhznlKbr5dB9TaWTbhrsKbVASg-XWwKveDQosst_VPwvY3I4sgUnxKPWdLXPnpCveB0ufHOD6tbUL0_haeZRJvqkVXRWL1XLvnJgX0KVa1MJNATRc_Dw1O7cUCjE9FMcs3l_5cT5tolDl9yNhJS8xqaPg0DHYXzye0afExz071HTl5Ym7uWJ0Zyq3AQnmkT_-sjfH-V83nqeKge742hN5R9uhFeWq7vdi9OGm8V6ogyey23IfdCMSWP3bbpOLBt4Yqpze4n8oWEVemySTADDoMwLRRvg77tlXzdKz40rQ9vQWhhOh-gTF2NOnn2acDUgqPtg4tmCc8QRkyJ8kBH-G69EK92AIQFfSWgapUmW8Nr_9Rm7WoUnDkl4NwXmaCv5rL61kHjAFPJ7Nmbh6f9tse5rSv0aqdW54cLUbnI5sRCajzgNuX_fNhP80yYACFSYG0oezmcldWc4nZB2UKuyfpts_An0q0EQPi-LeKrYT-Pm4o32rsSV2jbbi6JjQBvllsBWjDSTdltHjTwnDhTvIffllaN1u0lwk_2ZWgJWqqBIPu4b5G1FA70erf76gj7_Y84NfGg44zOwNh-3e_hWU83atJ6W_t-NpEZefZlNbZqjcmLvHepfL0Er_QBsf_RettoQh-rY9u6Q1cgx_tbkDPcRL8-97h75XW_pxnFT9-g6KVMDzd9qMIauTnt7bxLGAhajoQi8ZJbPje1m1hbyfzQx92iIo8b-iFjqr8SXdZQosWj4X6_hpEmOjQ8yuxV-EM_zZzj7mvv5ifyZUHXt8XtykuZxALYKeXNlnefYqJVljaxJW825cewUhDytzDOcOIcjxuPB-iKVx-had9We18kENymZSuFIkQykolzs8wrQ4gltDehxuAWJ5vbHOn4X3GBM8Y">inspect the 1481-byte compressed URL</a>.</p>
+      </details>
+      <details name="burton-map">
+        <summary>Gritted-Teeth Deflection: Gritted-Teeth Laughter and the Fruit-Juice Pivot</summary>
+        <p>The Uncomfortable Laugh (rire jaune) and turning half away to inspect fruit juice. <a href="posts/gritted-teeth-laughter-fruit-juice-pivot/index.html">Read the full essay</a> or <a href="decoder.html#Gritted-Teeth%20Laughter%20and%20the%20Fruit-Juice%20Pivot/eNqFVs2OHLcRvvdTFNYHJ4PZRiwbOehgwI4tRIEhLywle64hq7tLw65qkcUZdU77EHrCfZKg2LOzG8dATotZNsmq76_4qxDoADYRlAnzQsXgxKOQGRVggXdECX6s2VS-LrD7MBHclTVMmnRcfeuHzCfGxLbuwPBIBZaEgUDUfD_CvziYZkbxW9Ay7eFQL2ulLpRnzEcyQC6JevixzgvLCCymgAKaIgyZSSLgYJTBziS2wkqYC6BE0IXEd5zZJkg8TgZ2LWp_KR7OaGGisrWqgTFBpiHRZzhyOALL6677Hn5oH6yQsI7THmZcDwSrVggoUIh8dQaWMPmNeMZ1D5phyWQk0f9nClGh6EzWvqFUqIffKJBYWveAtpXw3Pke3sKhzgvFP2r6POkMb2HCKF-blyAO3UsQerifSOAtFMNsFOFArZANgz1MtLVDfhgnAqu5ATZhGloPDcb_7iGpHr3WIVc2-Fg5UN99D48PX15KYv__FPGnF0sfNDpcP1Gg-UAZXv3l1V__3HUXfgKm5ODzRWX_lKDzoNnwkAh-8QZ2jw9fWOBNJgnTHnaZM8FHrEK7_dai62PQHCiCTVnrOMGY2RwUI7KphzvSJRFgflJBWiGoRDZW8c8UyuwgoQFe1JTJifIlPCnHho3DlHnk6PRPddaaE5WyBzqRABYIOgobnwgil6KC4qaocdw0OPtxFEfaCBiyzk48SdAqTeYuw4DiPhJC8zoTlsLD2nfdV1-Bg_QbjTWhaV7hjRN1-w8nCu74pNZ1L1ad4KB50YxGEHReErIYTCgxUS6wUB40z02b9BmDG7QYW3VcMAF9qnzCRGItL_5HQaZnzLFtfykZuHfbbYqnT5UcBAxZSwFMsxYDlBWoBEzoLA2c6HXX3cKuieBC3m0jbyPm9W4Hu5t7ghOmSs38QmVLAptQjs2ug2YoC2HjqS49_HyivKpQM4-LTPOIwgW9v5Z9VHxndnBmttk7NYWJx8mNJRFzLP3N7lqb937rQGwV_V3PdKK8hwMFrIW2W2a0RqbWFj51UYGkARPMKDhSuyZyCZm8kD2wAZcWns8R0qoisYwJjHBuYUSfcWZxdWUKltan0t4b5pZN9nsyrshNeCJHyBmjuHVNM3Lyhn3TSEJ-GctBPzcsh2o1kycm5Y3EJigpHJtWn1sNKiHVSNEL6t6puSDP0_r0kSjVUybvsijQMFBwl_TwTg8aVyiTVqN4_c2lVIotFBeStMKkxdygkcvMpWDq4dfrLBm4JfuYmt2ahwvLmGhrcN_aC5ozlUUltlbczgV4XigEPLQ8qNlIa-mbyZ7cgtK4STQYTJpaUiIcqjvITbFoYnN5H0XPyb3t7Jan0J0IqkTKafWNxdBqs-aAnDZsZ2Qp23VklFaosgknbo6_n1Z437q5_bnR9UONbAXeIKeuezs05bOUhcLmq0vrN00Et00ENxemWYCLJryqbkNhwjx7jj0-fPlY3Z3lGUE8H5vHt3z84_kNS9YTNQE36R5WYCuUhg3KpWlE3CM6ux9k5mJ4bBmvzu7ZR1kTbk0JYguFa3I4-uiRu70f3M5hyiptvrzuum962O1-8oT7xsV-l3nGvAKdeGO61MO8TYP2VkCPiMADhxd0fKpUHJS-e3U97ZWfdo95_j25sGRkhwduXqTNzYVyHkWbF7dQnfjA1nffXo_91o99z6MsLult7iIU8nkEOgzuHJvQNtttTxcPSCiWsU2mA4bjk2kHzsX67rvr8d_58X9LWlxdgdsNN6IgdAYWT_vG_g1EKosr99-UFZYLaAO3t0DxgZY9Mhqd_vyYMVLfdXeb3OmExSM0U2IqoAJDxtHBaaf38AuuVwzEfGRf-fT0cIn438eHL862T9ANqQKFxPYtaZ5IubivCko5U6b4-PDFI9hVmvXsLryad9NpeX5THT5uUQOZgmZHGETlluVT5bz2_wEHmvtp">inspect the 1461-byte compressed URL</a>.</p>
+      </details>
+      <details name="burton-map">
+        <summary>Delayed Backlash: The Delayed Sting</summary>
+        <p>The Delayed Sting — London society applauding Wilde until the instant he became vulnerable. <a href="posts/delayed-sting-vulnerable-backlash/index.html">Read the full essay</a> or <a href="decoder.html#The%20Delayed%20Sting/eNqFVs2OG8cRvs9TFNYHJQQ5SBQgBx0MWI4NG3ACxdhEyLHYXTNTYU_XuKqb3MlJD6En1JMY1TMrcR0EOZEgq6vr5_vpHzANN1yhTCp1nODwOBG8szVMkmRcQQZ4VL4yJi7r4Qh_I0rwtmqR_MqAzPxs1WyAZ61LSStE1EsP7yRxIUhYx6mQAmcoE8EsM-UCikpphZkwW_udcpCaW6CBXEl7-AkL6RFuE21HTQJjgkXJrCpB4qHYERblSGCF82ifPnzEHFt0ZJvZDBMkziOpwYAKSfw7lAkzYAZZKAPqWFtRdCWFIDXFvuu-hvecIsHEs1EagJ4WUqYcyPOzwRnDJaFNIBmshgkQLGAiT16AC1w4JYqeoIefJEePk8BUVpgwAi5LwhpbhMGNCwyisBKqHbexcR5hpZTkBlha1L_xbD28rQXQwESyf04EZwo4E1xryqR4TnQETGmrZKFcTnUBJaNcWqM3tLY0ioAjcrbSquy-hk8fPt6v-Ph_8AC_u_vrUSKuR_gLBZrPpPD6D6___Puue_TCeduycR6Tg8AK8LyIFvS5zwsrB0xwQ83eNeffYsxng3mVTBAmTIny6IEISz0nDoC1TKJc1qOnS7I6dERBaawJi2jfdV99Ba0bpdM_90mxtwE_plSNJXfd-4kTAcJtYiuJzklupJ4nyLwk5Oz1WuGUYJIUDXx4XGphyZjACubIefz04eNeRTw2oFCE8woINbNkUFq2bWDhKx09SVUPFYVzHQbSLX4QnTFBUIqUC2NygIuOmNnQrzQYlH6plJ13M3IuyBl4njF41wRWdcBAsDQ2ZjLr4bsZORmgEgTRyJh6-GZZFNkwGSh5IvALbMBQRNce_l4d_NuhmYrDdXKqaCGpBuiMxBzINswFyYGaKCjBw5l8VUpXphvF_qHrvv0yTQMZCmWY2ZRw59aidCqTkvmQ74p3uI-UK2eCUSTeOKXel7q2EuadfE6HatQIvQKhJiaHgrcLScTXEUQW0n0Bjs27TYLnfR7EXSB4W4DPe7GCpfp8PqOjwJkL2ResPZKjHBN8m3gYnAy7mF1fAPBLr6jKV7I3YBwukAi9vJliowc9TVjNKzy2DUTFGybn5H_jymMw79DSVwbqeAi4tKS-kK3pyFeO1buhNJw-Z9jRGGlBLa62g8q8U8s1pIdvUqOxa3XmcSrHXccLK_2GFotYy8H5SlrsTded4Lt9K79Usg3KbXVR6bYvHDBcstwSxZH8yg1NSkUFg68jrb5TtKaGDwupsRXXt0mcolzWB-_h4ayElyi33ExIq5X-oTvBz1KLA2kQl9hTXQyK8uj-gBkOh39kJTTJrqdwh1h4SxNeWaoeDq6qRTk01LhE7RJ3WoRzOclwCpILhgJJwqXvTvBOrJzoiZ0kqmSL5OiuAja5n21zvqHOzaQuBkWe8baro1utuAXEK6n5RFwwGvmaUFnZAfhO5fOiv0-8wHsuk5_8K-d4-pnQparr_iUVcvO-TG5uArbQrh_bTRPHSPneQTibuy7eIX_CHFND2tR4LG6ZYh70AuynfcgucbuF9vBjBteaI4yVzJqyF3f2qxcxi2_b4EZ4oWywSlUIaNSoD4uKDGBcbEdfWt2TvevdHCIWirDg4tavyOlN1_2xh8PheyX6D22hLyTnjEaJM705HNwvjPT6LCeZanFG47NkHu-F8CVknYIRbsrFJS5IHljnRs69psOZBlE6PD9ZQpL2thH9XwrRd6-98necG8Q20j05wha-Sml5W9XJdd__Tc6QnVIvu9wVkWcXGCw-uDO1xfq5gdUP1sxN-5zEd2cTlULad3_yan7gcUouAu0gnq0hWgZgf9JdqZn6zBYkxxqK1_felTBLaa-cMGEeKT4_Eu_M9pU1YLhA7YeBngItZS_RH3d-EToMCoXSpP0Zk6LbBMRsq-ZelRx9nMdNt8Kkkv0d04Q2tlIL5-qzt4XwYu0JwsVlsv8VnFkfsQ">inspect the 1480-byte compressed URL</a>.</p>
+      </details>
+      <details name="burton-map">
+        <summary>Disciplined Insolence: The Art of Disciplined Insolence</summary>
+        <p>Combining wit with judgement, the vulnerability stop-rule, kindness, and turning humour onto oneself. <a href="posts/art-of-disciplined-insolence/index.html">Read the full essay</a> or <a href="decoder.html#The%20Art%20of%20Disciplined%20Insolence/eNptVs2OI7cRvvdTFMaH2A1JSDZADnsw4NgOskhgG95BFjlWk9XdXLFZ7SpS2s5pHmKecJ4kKLI1owQ-jUYii_Xz_dSHBHNQGEPCCEouB04H6B9ngu8kA4_wISlHSo76A_xEFOGvRTInEBqLkkJmmCJLGDdwM-EKC7szyXaCX4Qv7NBCwjXkmUuGz8VPtFDKEBQWEoobOCkU8_by9IzJw_o7t5TieMQrCiVShZAuIdvTM8GFZIMB3TmizpBnzOBJs_BGHn5WhwKfQvR06rpv4UOGjGfSuzQywznxFa4zJUDQmd0ZljDNGShF-0sJBPNMYtFTy-9MIKSUssU4wSd7tl0aCJTkEhzhEAlCghoElF3ACAOmTAIOk52slbenlRfiRNaWiVIJyTpzKTGR1EAs4INmIVXyB_s3cbbwCCtrqO3KDHkO6QwD5Vzz5TLNWU9g8zzTdoAP7cTB3skMC54JtAi1zuWZNsjMgEJA6TNvIU327aIUL6QHsAnVoxsXuVUTtCYz0Mb1ZwpW4YouZAsHjleqKXveUzt138LL0_M9oHbU_aKbmznytBn4HiVcAsaQtx6-vvvpkT1uB_iBHC0DCbz747u_fNN1vxJ6wMhp0uBpD_wHBV4pWSU2MYPyy9Nz__A3usJKvEaCxFf0uGmdC44ji7e8B4LcEnjoX56ejSgusrZIlSqwBYrekChEMKN4kBJJYbQB4SVMmO240FQiZpYNHC9rxJAyzJh8DGk6dd1XX8GfTvBjGlkcVVz_ax99sOLhY-b1-GuJBN9NGJJmo2UOuVgS2nWvlVKeg8MIMTQsOdk0YwQXCeU9DFJ0rvnvcONxrCwDh1rqvWnOjWTGM08jJQ0GwIrSChADxxtG31BpE47ozjX__5__CT6k-zZUIEkYignPKuhycHRo2LoVMXBJHmWzXIzi5GHYQDPmUmPQb6ViowYbMchxJhQrz5ccSI2YldW3nmPK4NkVY62C4ymFHC4EI-YwlUoydCXTa1EHkDAFD1gyL5ip5owTgSe02ZHWtyNqPi4h2dWhJB8JfFlWra0yaiQqWTAC-iUki1317eXp-bWhq7AjX-zQiCEWoQaLdyf4iS4k8D0nE1z4mFDObWb_tB9woq77O0kd93W2D3flKixFM4gRYxfuelVKnqONeeZEmrc6HryplBqHDtA_YAKKNFnfcNAi3rrtdhU0iiGcQ_JG1aacppO4bg99m-RKiaxY0qbhnhytTdprpt6QIFMdSK1bLRFtkR2nTGpNf-MMyxtqxhDpADNfrQ0H6PsxhnW1XBXFoS4wCi9WlT0ttDbJvouHzYcQpjDmJp8EXLXecjj1fdf9WB3mGnLe4DMOVXIT0IIhwhQuhgCYWXOI1RNWTp5aolcy7PIyFK8LVvIAfUGXgb44G2UwYJCvSqy0ojWqCWu_YEokfaugfaVl0IxmxC9Pzz7oErRKkdUngYveMcNFDAugQklCqJyqhzhOvrjc7IBT3P53aG1kV5azNmO5o6tn1dCkvu-9bAcoyZPYi-RfOWX1fi5fMt4sqe_fw2-F824jbxFNlK8J1jLEoDN5y9247sEHIZfjBgMlwjz_7j2DhqAPbq-Wq4fF6i2HhvD_kDCQD5nFID0T5saoP5_gsUi68xb4OWWGf3MRQwp8_T0mHzx8NNg8Vr5_c5NYULSRmxXMYZpJs4lXUKqK3z9YsjfRNjwJ7V5ZI-9uErfTQw-Pgklj7Z_tOEYho93NVE1XQqrqeQN_1Q2aNpPJuj5hsnGUZLAOdQCxgb2pVN-_77oj_CC8GhjPFdTHG98UBhq5Wj-ZjMdyQ5-tT2my2t4QNQihm0_dET5hPANecaumYiiqIJ15pVglk0s-8ni0jO5lzZV49HRUdAYvzSZJPEK1GG8Aocq0FTXv9EIFRSfk7dl_EK0tPcfySjRHhmGxZc12nQZhTNW6VmpUNPHbd64L1UW1GpSVvkutwX00I2garqeuq86xcbFmhLXVO3CeYShCWJwpuANbjZd0s6CancFzt80LAU18aFSzN32dtpCzBUOsyKT72ou7r2Pr6n7ocIMM0AXVdHNGW7aaekZqqjWbVv0XSD5R8Q">inspect the 1564-byte compressed URL</a>.</p>
+      </details>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="composerDialog" class="composer-dialog" closedby="any" aria-labelledby="composerTitle">
+    <div class="dialog-header">
+      <h2 id="composerTitle">Compose a portable complaint dispatch</h2>
+      <form method="dialog">
+        <button type="submit" class="btn" value="close">Close</button>
+      </form>
+    </div>
+    <p style="font-family:var(--font-sans);font-size:0.88rem;color:var(--ink-muted);margin-block-end:1rem;">Compress short Markdown directly in your browser using native DEFLATE streams into a zero-backend <code>decoder.html#...</code> link.</p>
+    <form class="composer-form" id="composerForm">
+      <label>
+        Dispatch title
+        <input type="text" id="composeTitle" required maxlength="64" placeholder="e.g. The Out-of-Remit Reflex">
+      </label>
+      <label>
+        Markdown text
+        <textarea id="composeBody" rows="6" required placeholder="Write a short note on a regulatory triviality..."></textarea>
+      </label>
+      <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+        <button type="submit" class="btn btn-primary">Generate portable link</button>
+        <button type="button" class="btn" id="loadExampleNoteBtn">Load sample note</button>
+      </div>
+      <div class="composer-output" id="composerOutput" hidden>
+        <p id="composerStats" style="font-size:0.85rem;color:var(--ink-muted);"></p>
+        <div class="composer-url" id="composerUrlText"></div>
+        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+          <a class="btn btn-primary" id="composerPreviewLink" href="decoder.html">Preview in decoder</a>
+          <button type="button" class="btn" id="composerCopyBtn">Copy link</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast-region" role="region" aria-label="Notifications">
+  <div id="statusToast" class="toast-popover" popover="manual">
+    <span id="statusToastText"></span>
+    <button type="button" class="btn" popovertarget="statusToast" popovertargetaction="hide">Close</button>
+  </div>
+</div>
+<p class="visually-hidden">Screen reader announcements</p>
+<div id="liveAnnouncer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  <footer class="site-footer">
+  <div class="shell footer-inner">
+    <p>Inspired by <cite>The Psychology of Triviality</cite> by Neel Burton, M.A., M.D. (Psychology Today (Ataraxia), December 2026). Generalised structural commentary on regulatory complaint handling.</p>
+    <p>Dual-delivery static site &amp; DEFLATE portable links compatible with <a href="decoder.html">itty-bitty URLs</a>.</p>
+  </div>
+</footer>
 
   <script>
-    function showToast(message, icon = '✅') {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      toast.className = 'toast';
-      toast.innerHTML = '<span class="toast-icon">' + icon + '</span><span class="toast-message">' + message + '</span>';
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.classList.add('fade-out');
-        setTimeout(() => toast.remove(), 300);
-      }, 3000);
+    const SPECIMENS = [{"id":"priority-inversion","label":"Priority inversion","burtonSection":"Lady Bracknell & signs of triviality","quotedPhrase":"While we note your concerns regarding statutory non-compliance, your correspondence exceeded our preferred three-page guidance and adopted an unduly insistent tone; accordingly, this file is now closed.","mechanism":"Treats formatting and tone with high Victorian solemnity while treating a substantive statutory duty as an incidental trifle—mirroring Lady Bracknell diagnosing \"signs of triviality\" to defend hollow institutional status.","counterMove":"Refuse the tone argument completely. Reply in six numbered sentences pairing the exact statutory duty, the dated primary exhibit, and the single unanswered question."},{"id":"uncomfortable-laugh","label":"The uncomfortable laugh","burtonSection":"The Uncomfortable Laugh & fruit-juice deflection","quotedPhrase":"Thank you for taking the time to share your perspective. We take all feedback seriously and have shared your comments internally for learning, though we will not be taking regulatory action.","mechanism":"Polite institutional deflection: neither an explicit refusal to engage nor an actual investigation. Like Burton's supermarket friend turning half away to inspect fruit juice, it forces polite closure while denying the complainant a clean target to challenge.","counterMove":"Treat \"shared for learning\" as a non-decision on the record. Ask one bounded public-law question: which specific decision-maker reviewed the dated exhibit and under what statutory threshold was inquiry declined?"},{"id":"delayed-sting","label":"The delayed sting","burtonSection":"The Delayed Sting & Wilde's backlash","quotedPhrase":"Following your repeated follow-up inquiries regarding our earlier closure, we are placing your account under our Unreasonable Complainant Behaviour policy with restricted single-point contact.","mechanism":"Mirrors the backlash that destroyed Oscar Wilde once he became vulnerable: polite pre-escalation tolerance flips abruptly into punitive labelling the moment the complainant persists without institutional backing.","counterMove":"Keep every follow-up strictly tied to new dated facts or an explicit statutory review path. Never supply rhetorical sarcasm that a gatekeeper can repackage as misconduct."},{"id":"vulnerability-stop-rule","label":"Vulnerability stop-rule","burtonSection":"The Art of Insolence — capacity to cope","quotedPhrase":"Although you have supplied medical evidence of acute distress, our standard automated triage timelines apply equally to all service users and cannot be varied at initial assessment.","mechanism":"Violates Burton's explicit ethical stop-rule: casual dismissal that passes as routine bureaucracy becomes cruelty when directed at someone genuinely distressed or without the capacity to absorb procedural ambush.","counterMove":"Anchor every adjustment request in concrete functional impact on the record—written notice windows, single consolidated correspondence threads, and explicit statutory equality duties rather than appeals to sympathy."}];
+    
+    let toastTimer = null;
+    let lastTriggerEl = null;
+
+    function announceStatus(message) {
+      if (typeof document.ariaNotify === 'function') {
+        document.ariaNotify(message);
+      } else {
+        const live = document.getElementById('liveAnnouncer');
+        if (live) {
+          live.textContent = '';
+          requestAnimationFrame(() => { live.textContent = message; });
+        }
+      }
     }
 
-    document.addEventListener('click', (e) => {
-      if (e.target.classList.contains('copy')) {
-        const url = e.target.getAttribute('data-url');
-        navigator.clipboard.writeText(url).then(() => {
-          showToast('Link copied to clipboard!');
-        });
+    function showToast(message, triggerEl) {
+      const toast = document.getElementById('statusToast');
+      const text = document.getElementById('statusToastText');
+      if (!toast || !text) return;
+      lastTriggerEl = triggerEl || document.activeElement;
+      text.textContent = message;
+      announceStatus(message);
+      if (typeof toast.showPopover === 'function') {
+        if (!toast.matches(':popover-open')) toast.showPopover();
+      } else {
+        toast.classList.add(':popover-open');
+      }
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        if (toast.contains(document.activeElement)) return;
+        hideToast(false);
+      }, 4000);
+    }
+
+    function hideToast(restoreFocus) {
+      const toast = document.getElementById('statusToast');
+      if (!toast) return;
+      if (typeof toast.hidePopover === 'function') {
+        if (toast.matches(':popover-open')) toast.hidePopover();
+      } else {
+        toast.classList.remove(':popover-open');
+      }
+      if (restoreFocus && lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+        lastTriggerEl.focus();
+      }
+    }
+
+    const toastEl = document.getElementById('statusToast');
+    if (toastEl) {
+      toastEl.addEventListener('toggle', (ev) => {
+        if (ev.newState === 'closed' && lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+          lastTriggerEl.focus();
+        }
+      });
+    }
+  
+
+    // Interactive Anatomy of a Brush-Off tabs
+    const tabs = Array.from(document.querySelectorAll('.lens-tab'));
+    const stage = document.getElementById('specimen-stage');
+    const qEl = document.getElementById('specimenQuote');
+    const sEl = document.getElementById('specimenSection');
+    const mEl = document.getElementById('specimenMechanism');
+    const cEl = document.getElementById('specimenCounter');
+
+    function activateLens(lensId) {
+      const lens = SPECIMENS.find((item) => item.id === lensId);
+      if (!lens) return;
+      tabs.forEach((tab) => {
+        const active = tab.dataset.lens === lensId;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      stage.setAttribute('aria-labelledby', 'tab-' + lens.id);
+      qEl.textContent = lens.quotedPhrase;
+      sEl.textContent = lens.burtonSection;
+      mEl.textContent = lens.mechanism;
+      cEl.textContent = lens.counterMove;
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => activateLens(tab.dataset.lens));
+    });
+
+    // Live search & theme filtering
+    let activeTheme = 'All themes';
+    const searchInput = document.getElementById('essaySearch');
+    const filterButtons = Array.from(document.querySelectorAll('.filter-chip'));
+    const entries = Array.from(document.querySelectorAll('.essay-entry'));
+    const countEl = document.getElementById('resultCount');
+    const emptyEl = document.getElementById('emptyResults');
+
+    function applyFilters() {
+      const query = (searchInput.value || '').trim().toLowerCase();
+      let visible = 0;
+      entries.forEach((entry) => {
+        const matchesTheme = activeTheme === 'All themes' || entry.dataset.theme === activeTheme;
+        const matchesQuery = !query || (entry.dataset.search || '').includes(query);
+        const show = matchesTheme && matchesQuery;
+        entry.hidden = !show;
+        if (show) visible += 1;
+      });
+      countEl.textContent = 'Showing ' + visible + ' of ' + entries.length + ' essays';
+      emptyEl.hidden = visible > 0;
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTheme = btn.dataset.themeFilter;
+        filterButtons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener('input', applyFilters);
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      searchInput.value = '';
+      activeTheme = 'All themes';
+      filterButtons.forEach((b, idx) => b.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false'));
+      applyFilters();
+      searchInput.focus();
+    });
+
+    // Copy portable link buttons
+    document.addEventListener('click', async (ev) => {
+      const btn = ev.target.closest('.copy-portable-btn');
+      if (!btn) return;
+      const url = btn.getAttribute('data-url');
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast('Portable URL copied to clipboard.', btn);
+      } catch {
+        showToast('Clipboard blocked; open portable view to copy from address bar.', btn);
       }
     });
 
-    // Handle toast messages if redirected back from elsewhere
-    const params = new URLSearchParams(window.location.search);
-    if (params.has('shared')) showToast('Post shared successfully!');
+    // In-browser CompressionStream Composer (<dialog>)
+    const composerDialog = document.getElementById('composerDialog');
+    const openComposerBtn = document.getElementById('openComposerBtn');
+    const composerForm = document.getElementById('composerForm');
+    const composerOutput = document.getElementById('composerOutput');
+    const composerStats = document.getElementById('composerStats');
+    const composerUrlText = document.getElementById('composerUrlText');
+    const composerPreviewLink = document.getElementById('composerPreviewLink');
+    const composerCopyBtn = document.getElementById('composerCopyBtn');
+
+    openComposerBtn.addEventListener('click', () => composerDialog.showModal());
+
+    document.getElementById('loadExampleNoteBtn').addEventListener('click', () => {
+      document.getElementById('composeTitle').value = 'The Out-of-Remit Reflex';
+      document.getElementById('composeBody').value =
+        '## The Out-of-Remit Reflex\n\n> We take all concerns seriously, but this matter falls outside our triage remit.\n\nWhen a statutory regulator treats a core breach as customer feedback, ask one calm question: which statutory clause removes jurisdiction?';
+    });
+
+    function uint8ToBase64Url(bytes) {
+      let bin = '';
+      for (let i = 0; i < bytes.length; i += 1) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    composerForm.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const title = document.getElementById('composeTitle').value.trim();
+      const body = document.getElementById('composeBody').value.trim();
+      if (!title || !body) return;
+
+      if (typeof CompressionStream === 'undefined') {
+        composerStats.textContent = 'This browser does not support CompressionStream. Use node src/encoder.js on the command line.';
+        composerOutput.hidden = false;
+        return;
+      }
+
+      const rawBytes = new TextEncoder().encode(body);
+      const stream = new Blob([rawBytes]).stream().pipeThrough(new CompressionStream('deflate'));
+      const compressedBuf = new Uint8Array(await new Response(stream).arrayBuffer());
+      const hash = encodeURIComponent(title.slice(0, 64)) + '/' + uint8ToBase64Url(compressedBuf);
+      const relativeUrl = 'decoder.html#' + hash;
+      const fullUrl = new URL(relativeUrl, window.location.href).href;
+      const ratio = ((1 - compressedBuf.length / rawBytes.length) * 100).toFixed(1);
+
+      composerStats.textContent = 'Raw: ' + rawBytes.length + ' bytes | Compressed: ' + compressedBuf.length + ' bytes (' + ratio + '% saved)';
+      composerUrlText.textContent = fullUrl;
+      composerPreviewLink.href = relativeUrl;
+      composerCopyBtn.dataset.url = fullUrl;
+      composerOutput.hidden = false;
+    });
+
+    composerCopyBtn.addEventListener('click', async () => {
+      const url = composerCopyBtn.dataset.url;
+      if (!url) return;
+      try {
+        await navigator.clipboard.writeText(url);
+        composerCopyBtn.textContent = 'Copied';
+        setTimeout(() => { composerCopyBtn.textContent = 'Copy link'; }, 2000);
+      } catch {
+        composerCopyBtn.textContent = 'Select URL above';
+      }
+    });
   </script>
 </body>
 </html>
