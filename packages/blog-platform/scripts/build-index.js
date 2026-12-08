@@ -35,13 +35,15 @@ function loadPosts() {
     return {
       slug,
       title,
+      seoTitle: data.seoTitle || `${title} | The Triviality Register`,
       subtitle: data.subtitle || '',
       description: data.description || '',
       date: data.date || '2026-12-06',
+      dateModified: '2026-12-08',
       theme: data.theme || 'Priority Inversion',
       burtonPremise: data.burtonPremise || '',
       readingTime: data.readingTime || '4 min read',
-      staticPath: `posts/${slug}/index.html`,
+      staticPath: `posts/${slug}/`,
       url: encoded.url,
       hash: encoded.hash,
       rawSize: encoded.rawSize,
@@ -54,7 +56,7 @@ function loadPosts() {
 }
 
 function buildIndex() {
-  const siteOrigin = getSiteOrigin();
+  const siteOrigin = getSiteOrigin().replace(/\/$/, '');
   const posts = loadPosts();
 
   fs.mkdirSync(DOCS_DIR, { recursive: true });
@@ -65,6 +67,7 @@ function buildIndex() {
   const manifest = posts.map((p) => ({
     slug: p.slug,
     title: p.title,
+    seoTitle: p.seoTitle,
     subtitle: p.subtitle,
     description: p.description,
     date: p.date,
@@ -72,7 +75,7 @@ function buildIndex() {
     burtonPremise: p.burtonPremise,
     readingTime: p.readingTime,
     staticPath: p.staticPath,
-    url: `${siteOrigin.replace(/\/$/, '')}/${p.url}`,
+    url: `${siteOrigin}/${p.url}`,
     rawSize: p.rawSize,
     compressedSize: p.compressedSize,
     compressionRatio: p.compressionRatio,
@@ -80,7 +83,7 @@ function buildIndex() {
   fs.writeFileSync(path.join(POSTS_DIR, 'index.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
 
   fs.writeFileSync(path.join(DOCS_DIR, 'index.html'), renderIndexPage(posts, siteOrigin), 'utf8');
-  fs.writeFileSync(path.join(DOCS_DIR, 'decoder.html'), renderDecoderPage(), 'utf8');
+  fs.writeFileSync(path.join(DOCS_DIR, 'decoder.html'), renderDecoderPage(siteOrigin), 'utf8');
 
   posts.forEach((post, idx) => {
     const postDir = path.join(DOCS_DIR, 'posts', post.slug);
@@ -89,26 +92,33 @@ function buildIndex() {
     const nextPost = idx < posts.length - 1 ? posts[idx + 1] : null;
     fs.writeFileSync(
       path.join(postDir, 'index.html'),
-      renderPostPage(post, prevPost, nextPost, siteOrigin),
+      renderPostPage(post, prevPost, nextPost, siteOrigin, posts),
       'utf8'
     );
   });
 
-  const originClean = siteOrigin.replace(/\/$/, '');
+  // Clean canonical URLs only in sitemap.xml (no /index.html, no utility /decoder.html)
   const urls = [
-    `${originClean}/`,
-    `${originClean}/decoder.html`,
-    ...posts.map((p) => `${originClean}/${p.staticPath}`),
+    `${siteOrigin}/`,
+    ...posts.map((p) => `${siteOrigin}/${p.staticPath}`),
   ];
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-    .map((u) => `  <url><loc>${u}</loc></url>`)
+    .map((u) => `  <url><loc>${u}</loc><lastmod>2026-12-08</lastmod></url>`)
     .join('\n')}\n</urlset>\n`;
   fs.writeFileSync(path.join(DOCS_DIR, 'sitemap.xml'), sitemap, 'utf8');
-  fs.writeFileSync(
-    path.join(DOCS_DIR, 'robots.txt'),
-    `User-agent: *\nAllow: /\nSitemap: ${originClean}/sitemap.xml\n`,
-    'utf8'
-  );
+
+  // Focused robots.txt protecting utility/test endpoints and prioritising /posts/
+  const robots = [
+    'User-agent: *',
+    'Allow: /',
+    'Allow: /posts/',
+    'Disallow: /decoder.html',
+    'Disallow: /generate-test-url.html',
+    'Disallow: /test-index.html',
+    `Sitemap: ${siteOrigin}/sitemap.xml`,
+    '',
+  ].join('\n');
+  fs.writeFileSync(path.join(DOCS_DIR, 'robots.txt'), robots, 'utf8');
 
   console.log(`Built The Triviality Register for ${siteOrigin} -> ${DOCS_DIR} (${posts.length} posts)`);
 }

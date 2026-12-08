@@ -5,7 +5,8 @@ subtitle: Burton identifies three reasons triviality unsettles authority—and c
 date: 2026-12-06
 theme: Subversion & Ambiguity
 burtonPremise: Triviality disrupts expectations, strips away authority, and creates uncertainty that denies a clear target
-description: Why regulatory boilerplate feels impossible to argue with: it disrupts gravity, shrinks the complainant's standing, and blurs refusal into polite ambiguity.
+seoTitle: Three Weapons of Institutional Subversion | Triviality
+description: Why regulatory boilerplate feels impossible to challenge: it disrupts gravity, shrinks standing, and hides refusal behind polite ambiguity.
 readingTime: 4 min read
 ---
 
@@ -35,3 +36,5 @@ When a complaint body uses polite ambiguity to evade review, the disciplined res
 1. **Name the binary choice:** Ask explicitly whether the letter constitutes a formal decision to decline statutory investigation, and request the date and authority of that decision.
 2. **Separate feedback from statutory jurisdiction:** Place on record that the submission is a formal complaint or regulatory disclosure under the relevant statutory scheme, not optional customer feedback.
 3. **Require reasons or record their absence:** Polite ambiguity survives only when complainants reply in kind. Clear, bounded questions force either a reasoned determination or a documented refusal to decide.
+
+Explore how this boilerplate deflection plays out in practice in [Gritted-Teeth Laughter and the Fruit-Juice Pivot](/posts/gritted-teeth-laughter-fruit-juice-pivot/) and how priority inversion starts at triage in [Lady Bracknell at the Triage Desk](/posts/lady-bracknell-at-the-triage-desk/).

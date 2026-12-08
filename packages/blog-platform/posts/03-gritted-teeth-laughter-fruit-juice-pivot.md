@@ -5,7 +5,8 @@ subtitle: What Burton's supermarket anecdote reveals about polite regulatory nod
 date: 2026-12-06
 theme: Gritted-Teeth Deflection
 burtonPremise: The Uncomfortable Laugh (rire jaune) and turning half away to inspect fruit juice
-description: In complaint handling, institutions rarely slam the door loudly. They offer warm acknowledgement, laugh through gritted teeth, and turn politely toward the fruit juice.
+seoTitle: Gritted-Teeth Laughter & The Fruit-Juice Pivot
+description: Institutions rarely slam the door loudly. See how polite regulatory acknowledgements deflect complaints and how full chronologies expose evasion.
 readingTime: 4 min read
 ---
 
@@ -36,3 +37,5 @@ If you inspect any single "fruit-juice" email in isolation, it looks harmless—
 4. **Date 4:** Closure citing "no new information" despite zero primary findings ever having been made.
 
 Polite evasion relies on fragmentation. Laying the entire sequence side by side—dates, exhibits sent, and questions left unanswered—turns a row of courteous smiles into an objective record of non-inquiry.
+
+See what happens when polite deflection suddenly reverses into punitive labelling in [The Delayed Sting](/posts/delayed-sting-vulnerable-backlash/), or review the boilerplate mechanisms behind it in [The Three Weapons of Institutional Subversion](/posts/three-weapons-of-subversion/).

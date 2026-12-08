@@ -9,28 +9,87 @@ const { escapeHtml } = require('./markdown');
 const { BURTON_SOURCE, SPECIMEN_LENSES } = require('./specimens');
 
 function renderHeader(rootPrefix, activePage) {
-  return `<header class="site-header">
-  <div class="shell header-inner">
-    <a class="brand" href="${rootPrefix}index.html">
-      <span class="brand-mark" aria-hidden="true"></span>The Triviality Register
-    </a>
-    <nav class="site-nav" aria-label="Primary">
-      <a href="${rootPrefix}index.html"${activePage === 'index' ? ' aria-current="page"' : ''}>Essays</a>
-      <a href="${rootPrefix}decoder.html"${activePage === 'decoder' ? ' aria-current="page"' : ''}>Portable decoder</a>
-      <a href="${BURTON_SOURCE.url}" target="_blank" rel="noopener noreferrer">Burton source essay</a>
-      ${activePage === 'index' ? '<button type="button" class="btn btn-primary" id="openComposerBtn">Compose portable note</button>' : ''}
+  return `<header role="banner" class="site-header">
+  <div class="editor-container">
+    <div class="title-row">
+      <a class="brand" href="/">The Triviality Register</a>
+      <div class="ecosystem-nav" aria-label="Workspace and Companion Tools Navigation">
+        <a class="menu-item" href="https://w.jaysha.ws" rel="me">Library</a>
+        <a class="menu-item" href="https://f.jaysha.ws">Research</a>
+        <a class="menu-item" href="https://u.jaysha.ws/tools/">Calculators</a>
+        <a class="menu-item" href="https://d.jaysha.ws">Workbench</a>
+        <a class="menu-item is-active" href="/" aria-current="page">Essays</a>
+        <button type="button" id="theme-toggle" class="menu-item" aria-label="Toggle Light and Dark color scheme">Theme</button>
+      </div>
+    </div>
+    <p class="caption">
+      Regulatory complaint handling &amp; The Psychology of Triviality · Dual-delivery static &amp; DEFLATE portable URLs
+    </p>
+    <nav class="sub-nav" aria-label="Primary">
+      <a class="menu-item${activePage === 'index' ? ' is-active' : ''}" href="/"${activePage === 'index' ? ' aria-current="page"' : ''}>Essays</a>
+      <a class="menu-item${activePage === 'decoder' ? ' is-active' : ''}" href="/decoder.html"${activePage === 'decoder' ? ' aria-current="page"' : ''}>Portable decoder</a>
+      <a class="menu-item" href="${BURTON_SOURCE.url}" target="_blank" rel="noopener noreferrer">Burton source essay</a>
+      ${activePage === 'index' ? '<button type="button" class="menu-item btn-solid" id="openComposerBtn">Compose portable note</button>' : ''}
     </nav>
   </div>
 </header>`;
 }
 
 function renderFooter(rootPrefix) {
-  return `<footer class="site-footer">
-  <div class="shell footer-inner">
-    <p>Inspired by <cite>${escapeHtml(BURTON_SOURCE.title)}</cite> by ${escapeHtml(BURTON_SOURCE.author)} (${escapeHtml(BURTON_SOURCE.publication)}, ${escapeHtml(BURTON_SOURCE.date)}). Generalised structural commentary on regulatory complaint handling.</p>
-    <p>Dual-delivery static site &amp; DEFLATE portable links compatible with <a href="${rootPrefix}decoder.html">itty-bitty URLs</a>.</p>
+  return `<footer role="contentinfo" class="site-footer">
+  <div class="editor-container footer-inner">
+    <div class="footer-meta">
+      <span><strong>Controller:</strong> <a href="mailto:dc@jaysha.ws">dc@jaysha.ws</a></span>
+      <span class="sep" aria-hidden="true">·</span>
+      <span><strong>Erasure:</strong> <a href="mailto:erase@f.jaysha.ws">erase@f.jaysha.ws</a></span>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="https://w.jaysha.ws" rel="me">w.jaysha.ws</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="https://f.jaysha.ws">f.jaysha.ws</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="https://u.jaysha.ws/tools/">u.jaysha.ws</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="https://d.jaysha.ws">d.jaysha.ws</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <code>b.jaysha.ws</code>
+    </div>
+    <p>Inspired by <cite>${escapeHtml(BURTON_SOURCE.title)}</cite> by ${escapeHtml(BURTON_SOURCE.author)} (${escapeHtml(BURTON_SOURCE.publication)}, ${escapeHtml(BURTON_SOURCE.date)}). Dual-delivery static site &amp; DEFLATE portable links compatible with <a href="${rootPrefix}decoder.html">itty-bitty URLs</a>.</p>
   </div>
 </footer>`;
+}
+
+function renderThemeScript() {
+  return `
+    (function initThemeToggle() {
+      const btn = document.getElementById('theme-toggle');
+      const root = document.documentElement;
+      const STORAGE_KEY = 'jayshaws_theme';
+      function applyTheme(mode) {
+        if (mode === 'light' || mode === 'dark') {
+          root.setAttribute('data-theme', mode);
+          if (btn) btn.textContent = mode === 'light' ? 'Theme: Light' : 'Theme: Dark';
+        } else {
+          root.removeAttribute('data-theme');
+          if (btn) btn.textContent = 'Theme';
+        }
+      }
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === 'light' || saved === 'dark') applyTheme(saved);
+      } catch {}
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const current = root.getAttribute('data-theme');
+          const next = !current ? 'light' : current === 'light' ? 'dark' : 'auto';
+          applyTheme(next);
+          try {
+            if (next === 'auto') localStorage.removeItem(STORAGE_KEY);
+            else localStorage.setItem(STORAGE_KEY, next);
+          } catch {}
+        });
+      }
+    })();
+  `;
 }
 
 function renderToastMarkup() {
@@ -123,20 +182,20 @@ function renderIndexPage(posts, siteOrigin) {
   const postCards = posts
     .map((post) => {
       const portableAbs = `${siteOrigin.replace(/\/$/, '')}/${post.url}`;
-      return `<article class="essay-entry" data-theme="${escapeHtml(post.theme)}" data-search="${escapeHtml(
+      return `<article class="essay-entry node-card" data-theme="${escapeHtml(post.theme)}" data-search="${escapeHtml(
         `${post.title} ${post.subtitle} ${post.description} ${post.theme} ${post.burtonPremise}`.toLowerCase()
       )}">
-        <div>
+        <div class="node-top">
           <span class="essay-theme">${escapeHtml(post.theme)}</span>
-          <h3><a href="${escapeHtml(post.staticPath)}">${escapeHtml(post.title)}</a></h3>
-          <p class="essay-summary">${escapeHtml(post.description)}</p>
-          <p class="essay-premise"><strong>Burton premise:</strong> ${escapeHtml(post.burtonPremise)}</p>
+          <span class="node-code"><time datetime="${escapeHtml(post.date)}">${escapeHtml(post.date)}</time> · ${escapeHtml(post.readingTime)} · ${post.compressedSize}B portable</span>
         </div>
+        <h3><a href="${escapeHtml(post.staticPath)}">${escapeHtml(post.title)}</a></h3>
+        <p class="essay-summary">${escapeHtml(post.description)}</p>
+        <p class="essay-premise"><strong>Burton premise:</strong> ${escapeHtml(post.burtonPremise)}</p>
         <div class="essay-actions">
-          <p class="essay-meta"><time datetime="${escapeHtml(post.date)}">${escapeHtml(post.date)}</time><br>${escapeHtml(post.readingTime)} (${post.compressedSize} bytes portable)</p>
-          <a class="btn btn-primary" href="${escapeHtml(post.staticPath)}">Read essay</a>
-          <a class="btn" href="${escapeHtml(post.url)}">Open portable view</a>
-          <button type="button" class="btn copy-portable-btn" data-url="${escapeHtml(portableAbs)}">Copy portable link</button>
+          <a class="menu-item btn-solid" href="${escapeHtml(post.staticPath)}">Read essay</a>
+          <a class="menu-item" href="${escapeHtml(post.url)}">Open portable view</a>
+          <button type="button" class="menu-item copy-portable-btn" data-url="${escapeHtml(portableAbs)}">Copy portable link</button>
         </div>
       </article>`;
     })
@@ -151,18 +210,96 @@ function renderIndexPage(posts, siteOrigin) {
     )
     .join('\n      ');
 
+  const originClean = siteOrigin.replace(/\/$/, '');
+  const ogImage = `${originClean}/og-images/index.svg`;
+  const homeJsonLd = JSON.stringify(
+    {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebSite',
+          '@id': `${originClean}/#website`,
+          url: `${originClean}/`,
+          name: 'The Triviality Register',
+          description:
+            'Five essays examining regulatory complaint handling through Neel Burton’s Psychology of Triviality, with live brush-off decoding and portable URLs.',
+        },
+        {
+          '@type': 'Blog',
+          '@id': `${originClean}/#blog`,
+          url: `${originClean}/`,
+          name: 'The Triviality Register',
+          isPartOf: { '@id': `${originClean}/#website` },
+          blogPost: posts.map((p) => ({
+            '@type': 'BlogPosting',
+            headline: p.title,
+            url: `${originClean}/${p.staticPath}`,
+            datePublished: p.date,
+          })),
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'What is institutional priority inversion in regulatory complaint handling?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'It occurs when complaint handlers treat minor formatting or tone preferences as grave breaches while dismissing substantive statutory failures as out-of-remit trivia.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'How do bureaucracies use polite ambiguity to evade review?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Vague assurances that feedback is noted for learning avoid issuing an explicit refusal, denying complainants a clear target for internal review or ombudsman escalation.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'What is the delayed sting in regulatory complaint escalations?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Polite pre-escalation tolerance often flips abruptly into punitive labels such as unreasonable complainant behaviour once a complainant becomes isolated or vulnerable.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'What does Neel Burton’s vulnerability stop-rule mean for complaint handling?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Casual dismissal becomes indefensible when directed at someone genuinely distressed; fair procedure requires functional adjustments and calm documentary precision.',
+              },
+            },
+          ],
+        },
+      ],
+    },
+    null,
+    2
+  ).replace(/</g, '\\u003c');
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>The Triviality Register — Regulatory Complaint Handling &amp; The Psychology of Triviality</title>
-  <meta name="description" content="Essays taking aim at the trivialities of regulatory and ombudsman complaint handling, grounded in Neel Burton's The Psychology of Triviality: How to get away with insolence.">
-  <meta property="og:title" content="The Triviality Register">
-  <meta property="og:description" content="Notes on regulatory complaint handling, polite evasion, and the art of insolence.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <title>The Triviality Register | Regulatory Complaint Handling</title>
+  <link rel="canonical" href="${escapeHtml(originClean)}/">
+  <link rel="me" href="https://w.jaysha.ws">
+  <meta name="description" content="Five essays examining regulatory complaint handling through Neel Burton’s Psychology of Triviality, with live brush-off decoding and portable URLs.">
+  <meta property="og:title" content="The Triviality Register | Regulatory Complaint Handling">
+  <meta property="og:description" content="Five essays examining regulatory complaint handling through Neel Burton’s Psychology of Triviality, with live brush-off decoding and portable URLs.">
+  <meta property="og:url" content="${escapeHtml(originClean)}/">
+  <meta property="og:image" content="${escapeHtml(ogImage)}">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="styles.css">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">${homeJsonLd}</script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -213,13 +350,13 @@ function renderIndexPage(posts, siteOrigin) {
             <h2 id="catalog-heading">Dispatches from the complaint desk</h2>
             <p class="result-count" id="resultCount">Showing ${posts.length} of ${posts.length} essays</p>
           </div>
-          <search>
-            <div class="search-row">
-              <label class="visually-hidden" for="essaySearch">Filter essays by keyword</label>
-              <input type="search" id="essaySearch" class="search-input" placeholder="Search essays (e.g. Bracknell, Wilde, backlash, fruit juice)...">
-              <div class="theme-filters" role="group" aria-label="Filter by Burton theme">
+          <search aria-label="Filter essays">
+            <div class="inputrow">
+              <label for="essaySearch">Search</label>
+              <input type="search" id="essaySearch" placeholder="Keyword (e.g. Bracknell, Wilde, backlash, fruit juice)...">
+            </div>
+            <div class="theme-filters" role="group" aria-label="Filter by Burton theme">
           ${themeButtons}
-              </div>
             </div>
           </search>
         </div>
@@ -248,16 +385,16 @@ function renderIndexPage(posts, siteOrigin) {
         <button type="submit" class="btn" value="close">Close</button>
       </form>
     </div>
-    <p style="font-family:var(--font-sans);font-size:0.88rem;color:var(--ink-muted);margin-block-end:1rem;">Compress short Markdown directly in your browser using native DEFLATE streams into a zero-backend <code>decoder.html#...</code> link.</p>
+    <p class="caption" style="margin-block-end:0.85rem;">Compress short Markdown directly in your browser using native DEFLATE streams into a zero-backend <code>decoder.html#...</code> link.</p>
     <form class="composer-form" id="composerForm">
-      <label>
-        Dispatch title
+      <div class="inputrow">
+        <label for="composeTitle">Title</label>
         <input type="text" id="composeTitle" required maxlength="64" placeholder="e.g. The Out-of-Remit Reflex">
-      </label>
-      <label>
-        Markdown text
+      </div>
+      <div class="inputblock">
+        <label for="composeBody">Markdown text</label>
         <textarea id="composeBody" rows="6" required placeholder="Write a short note on a regulatory triviality..."></textarea>
-      </label>
+      </div>
       <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
         <button type="submit" class="btn btn-primary">Generate portable link</button>
         <button type="button" class="btn" id="loadExampleNoteBtn">Load sample note</button>
@@ -278,6 +415,7 @@ function renderIndexPage(posts, siteOrigin) {
 
   <script>
     const SPECIMENS = ${JSON.stringify(SPECIMEN_LENSES)};
+    ${renderThemeScript()}
     ${renderToastScript()}
 
     // Interactive Anatomy of a Brush-Off tabs
@@ -425,21 +563,57 @@ function renderIndexPage(posts, siteOrigin) {
 </html>`;
 }
 
-function renderPostPage(post, prevPost, nextPost, siteOrigin) {
-  const portableRel = `../../${post.url}`;
-  const portableAbs = `${siteOrigin.replace(/\/$/, '')}/${post.url}`;
-  const canonicalUrl = `${siteOrigin.replace(/\/$/, '')}/${post.staticPath}`;
+function renderPostPage(post, prevPost, nextPost, siteOrigin, allPosts = []) {
+  const originClean = siteOrigin.replace(/\/$/, '');
+  const portableRel = `/${post.url}`;
+  const portableAbs = `${originClean}/${post.url}`;
+  const canonicalUrl = `${originClean}/${post.staticPath}`;
+  const ogImage = `${originClean}/og-images/index.svg`;
+  const safeDesc = String(post.description || '').replace(/'/g, '’');
+  const pageTitle = post.seoTitle || `${post.title} | The Triviality Register`;
+
+  const related = (allPosts || []).filter((p) => p.slug !== post.slug).slice(0, 3);
+  const relatedHtml = related.length
+    ? `<section class="related-dispatches" aria-labelledby="related-heading" style="margin-block-start:2rem;padding-block-start:1.5rem;border-block-start:1px solid var(--border-hairline);">
+        <h2 id="related-heading" style="font-size:1.25rem;margin-block-end:0.75rem;">Related dispatches in this series</h2>
+        <ul style="padding-inline-start:1.25rem;display:grid;gap:0.5rem;font-family:var(--font-sans);font-size:0.92rem;">
+          ${related
+            .map(
+              (r) =>
+                `<li><a href="/${escapeHtml(r.staticPath)}">${escapeHtml(r.title)}</a> — <span style="color:var(--ink-muted);">${escapeHtml(r.theme)}</span></li>`
+            )
+            .join('\n          ')}
+        </ul>
+      </section>`
+    : '';
 
   const jsonLd = JSON.stringify(
     {
       '@context': 'https://schema.org',
-      '@type': 'Article',
-      headline: post.title,
-      description: post.description,
-      datePublished: post.date,
-      url: canonicalUrl,
-      about: BURTON_SOURCE.title,
-      citation: BURTON_SOURCE.url,
+      '@graph': [
+        {
+          '@type': 'Article',
+          headline: post.title,
+          description: safeDesc,
+          datePublished: post.date,
+          dateModified: post.dateModified || post.date,
+          url: canonicalUrl,
+          mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+          image: ogImage,
+          author: { '@type': 'Organization', name: 'The Triviality Register', url: `${originClean}/` },
+          publisher: { '@type': 'Organization', name: 'The Triviality Register', url: `${originClean}/` },
+          about: BURTON_SOURCE.title,
+          citation: BURTON_SOURCE.url,
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${originClean}/` },
+            { '@type': 'ListItem', position: 2, name: 'Essays', item: `${originClean}/#essays` },
+            { '@type': 'ListItem', position: 3, name: post.title, item: canonicalUrl },
+          ],
+        },
+      ],
     },
     null,
     2
@@ -451,13 +625,19 @@ function renderPostPage(post, prevPost, nextPost, siteOrigin) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>${escapeHtml(post.title)} | The Triviality Register</title>
-  <meta name="description" content="${escapeHtml(post.description)}">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <title>${escapeHtml(pageTitle)}</title>
+  <link rel="me" href="https://w.jaysha.ws">
+  <meta name="description" content="${escapeHtml(safeDesc)}">
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
-  <meta property="og:title" content="${escapeHtml(post.title)}">
-  <meta property="og:description" content="${escapeHtml(post.description)}">
+  <meta property="og:title" content="${escapeHtml(pageTitle)}">
+  <meta property="og:description" content="${escapeHtml(safeDesc)}">
+  <meta property="og:url" content="${escapeHtml(canonicalUrl)}">
+  <meta property="og:image" content="${escapeHtml(ogImage)}">
   <meta property="og:type" content="article">
-  <link rel="stylesheet" href="../../styles.css">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/styles.css">
   <script type="application/ld+json">${jsonLd}</script>
 </head>
 <body>
@@ -466,6 +646,9 @@ function renderPostPage(post, prevPost, nextPost, siteOrigin) {
 
   <main id="main-content" class="shell">
     <article class="reading-sheet">
+      <nav aria-label="Breadcrumb" style="font-family:var(--font-sans);font-size:0.84rem;color:var(--ink-muted);margin-block-end:1rem;">
+        <a href="/">Home</a> / <a href="/#essays">Essays</a> / <span aria-current="page">${escapeHtml(post.title)}</span>
+      </nav>
       <header class="article-header">
         <span class="essay-theme">${escapeHtml(post.theme)}</span>
         <h1>${escapeHtml(post.title)}</h1>
@@ -481,6 +664,8 @@ function renderPostPage(post, prevPost, nextPost, siteOrigin) {
         ${post.html}
       </div>
 
+      ${relatedHtml}
+
       <aside class="portable-box" aria-label="Portable URL edition">
         <div>
           <strong>Zero-backend portable edition</strong><br>
@@ -493,8 +678,8 @@ function renderPostPage(post, prevPost, nextPost, siteOrigin) {
       </aside>
 
       <nav class="article-pager" aria-label="Essay navigation">
-        <div>${prevPost ? `<a href="../${escapeHtml(prevPost.slug)}/index.html">Previous: ${escapeHtml(prevPost.title)}</a>` : `<a href="../../index.html">All essays</a>`}</div>
-        <div>${nextPost ? `<a href="../${escapeHtml(nextPost.slug)}/index.html">Next: ${escapeHtml(nextPost.title)}</a>` : `<a href="../../index.html">Return to index</a>`}</div>
+        <div>${prevPost ? `<a href="/${escapeHtml(prevPost.staticPath)}">Previous: ${escapeHtml(prevPost.title)}</a>` : `<a href="/">All essays</a>`}</div>
+        <div>${nextPost ? `<a href="/${escapeHtml(nextPost.staticPath)}">Next: ${escapeHtml(nextPost.title)}</a>` : `<a href="/">Return to index</a>`}</div>
       </nav>
     </article>
   </main>
@@ -503,6 +688,7 @@ function renderPostPage(post, prevPost, nextPost, siteOrigin) {
   ${renderFooter('../../')}
 
   <script>
+    ${renderThemeScript()}
     ${renderToastScript()}
     document.addEventListener('click', async (ev) => {
       const btn = ev.target.closest('.copy-portable-btn');
@@ -519,16 +705,26 @@ function renderPostPage(post, prevPost, nextPost, siteOrigin) {
 </html>`;
 }
 
-function renderDecoderPage() {
+function renderDecoderPage(siteOrigin = 'https://b.jaysha.ws') {
+  const originClean = siteOrigin.replace(/\/$/, '');
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <meta name="robots" content="noindex, follow">
   <title>Portable Decoder | The Triviality Register</title>
+  <link rel="canonical" href="${escapeHtml(originClean)}/decoder.html">
+  <link rel="me" href="https://w.jaysha.ws">
   <meta name="description" content="Zero-CDN client-side DEFLATE decoder for The Triviality Register portable blog links.">
-  <link rel="stylesheet" href="styles.css">
+  <meta property="og:title" content="Portable Decoder | The Triviality Register">
+  <meta property="og:description" content="Zero-CDN client-side DEFLATE decoder for The Triviality Register portable blog links.">
+  <meta property="og:image" content="${escapeHtml(originClean)}/og-images/index.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to decoded essay</a>
@@ -543,7 +739,7 @@ function renderDecoderPage() {
       </header>
       <div id="decodedContent" class="prose"></div>
       <nav class="article-pager" aria-label="Decoder navigation">
-        <a href="index.html">Back to The Triviality Register</a>
+        <a href="/">Back to The Triviality Register</a>
         <button type="button" class="btn copy-current-btn" id="copyCurrentBtn">Copy current URL</button>
       </nav>
     </article>
@@ -553,6 +749,7 @@ function renderDecoderPage() {
   ${renderFooter('')}
 
   <script>
+    ${renderThemeScript()}
     ${renderToastScript()}
 
     function base64UrlToUint8Array(base64url) {

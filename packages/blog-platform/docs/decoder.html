@@ -4,21 +4,41 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <meta name="robots" content="noindex, follow">
   <title>Portable Decoder | The Triviality Register</title>
+  <link rel="canonical" href="https://b.jaysha.ws/decoder.html">
+  <link rel="me" href="https://w.jaysha.ws">
   <meta name="description" content="Zero-CDN client-side DEFLATE decoder for The Triviality Register portable blog links.">
-  <link rel="stylesheet" href="styles.css">
+  <meta property="og:title" content="Portable Decoder | The Triviality Register">
+  <meta property="og:description" content="Zero-CDN client-side DEFLATE decoder for The Triviality Register portable blog links.">
+  <meta property="og:image" content="https://b.jaysha.ws/og-images/index.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to decoded essay</a>
-  <header class="site-header">
-  <div class="shell header-inner">
-    <a class="brand" href="index.html">
-      <span class="brand-mark" aria-hidden="true"></span>The Triviality Register
-    </a>
-    <nav class="site-nav" aria-label="Primary">
-      <a href="index.html">Essays</a>
-      <a href="decoder.html" aria-current="page">Portable decoder</a>
-      <a href="https://www.psychologytoday.com/us/blog/ataraxia/202611/the-psychology-of-triviality" target="_blank" rel="noopener noreferrer">Burton source essay</a>
+  <header role="banner" class="site-header">
+  <div class="editor-container">
+    <div class="title-row">
+      <a class="brand" href="/">The Triviality Register</a>
+      <div class="ecosystem-nav" aria-label="Workspace and Companion Tools Navigation">
+        <a class="menu-item" href="https://w.jaysha.ws" rel="me">Library</a>
+        <a class="menu-item" href="https://f.jaysha.ws">Research</a>
+        <a class="menu-item" href="https://u.jaysha.ws/tools/">Calculators</a>
+        <a class="menu-item" href="https://d.jaysha.ws">Workbench</a>
+        <a class="menu-item is-active" href="/" aria-current="page">Essays</a>
+        <button type="button" id="theme-toggle" class="menu-item" aria-label="Toggle Light and Dark color scheme">Theme</button>
+      </div>
+    </div>
+    <p class="caption">
+      Regulatory complaint handling &amp; The Psychology of Triviality · Dual-delivery static &amp; DEFLATE portable URLs
+    </p>
+    <nav class="sub-nav" aria-label="Primary">
+      <a class="menu-item" href="/">Essays</a>
+      <a class="menu-item is-active" href="/decoder.html" aria-current="page">Portable decoder</a>
+      <a class="menu-item" href="https://www.psychologytoday.com/us/blog/ataraxia/202611/the-psychology-of-triviality" target="_blank" rel="noopener noreferrer">Burton source essay</a>
       
     </nav>
   </div>
@@ -33,7 +53,7 @@
       </header>
       <div id="decodedContent" class="prose"></div>
       <nav class="article-pager" aria-label="Decoder navigation">
-        <a href="index.html">Back to The Triviality Register</a>
+        <a href="/">Back to The Triviality Register</a>
         <button type="button" class="btn copy-current-btn" id="copyCurrentBtn">Copy current URL</button>
       </nav>
     </article>
@@ -47,14 +67,59 @@
 </div>
 <p class="visually-hidden">Screen reader announcements</p>
 <div id="liveAnnouncer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
-  <footer class="site-footer">
-  <div class="shell footer-inner">
-    <p>Inspired by <cite>The Psychology of Triviality</cite> by Neel Burton, M.A., M.D. (Psychology Today (Ataraxia), December 2026). Generalised structural commentary on regulatory complaint handling.</p>
-    <p>Dual-delivery static site &amp; DEFLATE portable links compatible with <a href="decoder.html">itty-bitty URLs</a>.</p>
+  <footer role="contentinfo" class="site-footer">
+  <div class="editor-container footer-inner">
+    <div class="footer-meta">
+      <span><strong>Controller:</strong> <a href="mailto:dc@jaysha.ws">dc@jaysha.ws</a></span>
+      <span class="sep" aria-hidden="true">·</span>
+      <span><strong>Erasure:</strong> <a href="mailto:erase@f.jaysha.ws">erase@f.jaysha.ws</a></span>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="https://w.jaysha.ws" rel="me">w.jaysha.ws</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="https://f.jaysha.ws">f.jaysha.ws</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="https://u.jaysha.ws/tools/">u.jaysha.ws</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="https://d.jaysha.ws">d.jaysha.ws</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <code>b.jaysha.ws</code>
+    </div>
+    <p>Inspired by <cite>The Psychology of Triviality</cite> by Neel Burton, M.A., M.D. (Psychology Today (Ataraxia), December 2026). Dual-delivery static site &amp; DEFLATE portable links compatible with <a href="decoder.html">itty-bitty URLs</a>.</p>
   </div>
 </footer>
 
   <script>
+    
+    (function initThemeToggle() {
+      const btn = document.getElementById('theme-toggle');
+      const root = document.documentElement;
+      const STORAGE_KEY = 'jayshaws_theme';
+      function applyTheme(mode) {
+        if (mode === 'light' || mode === 'dark') {
+          root.setAttribute('data-theme', mode);
+          if (btn) btn.textContent = mode === 'light' ? 'Theme: Light' : 'Theme: Dark';
+        } else {
+          root.removeAttribute('data-theme');
+          if (btn) btn.textContent = 'Theme';
+        }
+      }
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === 'light' || saved === 'dark') applyTheme(saved);
+      } catch {}
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const current = root.getAttribute('data-theme');
+          const next = !current ? 'light' : current === 'light' ? 'dark' : 'auto';
+          applyTheme(next);
+          try {
+            if (next === 'auto') localStorage.removeItem(STORAGE_KEY);
+            else localStorage.setItem(STORAGE_KEY, next);
+          } catch {}
+        });
+      }
+    })();
+  
     
     let toastTimer = null;
     let lastTriggerEl = null;

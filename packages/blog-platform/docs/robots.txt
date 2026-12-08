@@ -1,3 +1,7 @@
 User-agent: *
 Allow: /
+Allow: /posts/
+Disallow: /decoder.html
+Disallow: /generate-test-url.html
+Disallow: /test-index.html
 Sitemap: https://b.jaysha.ws/sitemap.xml

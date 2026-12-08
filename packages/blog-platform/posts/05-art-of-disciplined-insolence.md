@@ -5,7 +5,7 @@ subtitle: Burton's closing rules—the vulnerability stop-rule, shock therapy, a
 date: 2026-12-06
 theme: Disciplined Insolence
 burtonPremise: Combining wit with judgement, the vulnerability stop-rule, kindness, and turning humour onto oneself
-description: Burton warns that insolence is cruel against the vulnerable and dangerous without judgement. For self-represented complainants, the real art lies in calm precision and ruthless self-triage.
+description: Applying Neel Burton's vulnerability stop-rule and candid self-triage to regulatory complaints: calm documentary precision without self-defeating snark.
 readingTime: 5 min read
 ---
 
@@ -35,3 +35,5 @@ Burton saves his highest praise for *"the ability to treat yourself trivially."*
 - Keep your correspondence short enough that an independent reader can verify the core failure in five minutes.
 
 When you strip away both bureaucratic solemnity and your own defensive ego, only the dated record remains—and against a clean record, trivial evasion has nowhere left to hide.
+
+Revisit the opening diagnosis in [Lady Bracknell at the Triage Desk](/posts/lady-bracknell-at-the-triage-desk/) or examine why vulnerability triggers punitive shifts in [The Delayed Sting](/posts/delayed-sting-vulnerable-backlash/).

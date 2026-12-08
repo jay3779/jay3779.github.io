@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://b.jaysha.ws/</loc></url>
-  <url><loc>https://b.jaysha.ws/decoder.html</loc></url>
-  <url><loc>https://b.jaysha.ws/posts/lady-bracknell-at-the-triage-desk/index.html</loc></url>
-  <url><loc>https://b.jaysha.ws/posts/three-weapons-of-subversion/index.html</loc></url>
-  <url><loc>https://b.jaysha.ws/posts/gritted-teeth-laughter-fruit-juice-pivot/index.html</loc></url>
-  <url><loc>https://b.jaysha.ws/posts/delayed-sting-vulnerable-backlash/index.html</loc></url>
-  <url><loc>https://b.jaysha.ws/posts/art-of-disciplined-insolence/index.html</loc></url>
+  <url><loc>https://b.jaysha.ws/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://b.jaysha.ws/posts/lady-bracknell-at-the-triage-desk/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://b.jaysha.ws/posts/three-weapons-of-subversion/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://b.jaysha.ws/posts/gritted-teeth-laughter-fruit-juice-pivot/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://b.jaysha.ws/posts/delayed-sting-vulnerable-backlash/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://b.jaysha.ws/posts/art-of-disciplined-insolence/</loc><lastmod>2026-12-08</lastmod></url>
 </urlset>

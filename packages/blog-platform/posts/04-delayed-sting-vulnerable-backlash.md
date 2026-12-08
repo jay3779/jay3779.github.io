@@ -5,7 +5,7 @@ subtitle: Why institutional politeness before escalation often flips into puniti
 date: 2026-12-06
 theme: Delayed Backlash
 burtonPremise: The Delayed Sting — London society applauding Wilde until the instant he became vulnerable
-description: Burton's most sobering conclusion is historical: applause turns to lethal backlash the moment vulnerability appears. Regulatory complaint files follow the exact same temporal cliff.
+description: Why polite pre-escalation tolerance flips into punitive labelling once a complainant becomes vulnerable—and how dated records prove the shift.
 readingTime: 4 min read
 ---
 
@@ -37,3 +37,5 @@ You never need to speculate about hidden resentment inside a complaint handler's
 1. **Freeze the pre-threshold baseline:** Preserve every neutral appraisal, courteous acknowledgement, and written confirmation dated *before* the disclosure or vulnerability threshold.
 2. **Pinpoint the exact pivot date:** Place the last polite pre-threshold record immediately beside the first punitive post-threshold letter.
 3. **Highlight the absence of intervening misconduct:** When nothing changed in the complainant's factual conduct except the filing of a protected complaint or the loss of institutional backing, the chronological discontinuity speaks for itself.
+
+Learn how to respond without triggering a separability or conduct trap in [The Art of Disciplined Insolence](/posts/art-of-disciplined-insolence/), and see how pre-threshold politeness operates in [Gritted-Teeth Laughter and the Fruit-Juice Pivot](/posts/gritted-teeth-laughter-fruit-juice-pivot/).

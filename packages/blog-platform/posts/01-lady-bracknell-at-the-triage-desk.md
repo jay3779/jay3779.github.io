@@ -5,7 +5,7 @@ subtitle: How regulatory complaint handlers turn serious statutory failures into
 date: 2026-12-06
 theme: Priority Inversion
 burtonPremise: Lady Bracknell pathologising "signs of triviality" while defending shallow Victorian status
-description: Neel Burton opens The Psychology of Triviality with Lady Bracknell scolding Jack for triviality while clinging to handbag-level values. Modern regulatory triage runs the exact same inversion.
+description: How regulatory triage desks mirror Lady Bracknell—policing formatting and tone while dismissing statutory breaches as out-of-remit trivia.
 readingTime: 4 min read
 ---
 
@@ -35,4 +35,4 @@ Burton reminds us why Wilde's inversion stings: it exposes how fragile pompous a
 - Put the institutional inversion side by side on a single page: the trivial formatting point the handler investigated versus the statutory duty the handler left unanswered.
 - Let the contrast speak in plain verbs. When the record shows that a regulator policed punctuation while ignoring a statutory breach, the absurdity registers without a single sarcastic word from the complainant.
 
-Read Neel Burton's source essay: [The Psychology of Triviality](https://www.psychologytoday.com/us/blog/ataraxia/202611/the-psychology-of-triviality).
+Read Neel Burton's source essay: [The Psychology of Triviality](https://www.psychologytoday.com/us/blog/ataraxia/202611/the-psychology-of-triviality). Continue the series in [The Three Weapons of Institutional Subversion](/posts/three-weapons-of-subversion/) and [The Delayed Sting](/posts/delayed-sting-vulnerable-backlash/).
