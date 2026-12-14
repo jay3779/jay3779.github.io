@@ -1059,23 +1059,17 @@ function renderDispatchPage(dispatch, prevDispatch, nextDispatch, siteOrigin) {
   <main id="main-content" class="shell">
     <article class="reading-sheet">
       <nav aria-label="Breadcrumb" style="font-family:var(--font-sans);font-size:0.84rem;color:var(--ink-muted);margin-block-end:1rem;">
-        <a href="/">Home</a> / <a href="/dispatches/">Field dispatches</a> / <a href="/dispatches/stage-${dispatch.stage}/">Stage ${dispatch.stage}: ${escapeHtml(dispatch.stageLabel)}</a> / <span aria-current="page">${escapeHtml(dispatch.title)}</span>
+        <a href="/">Home</a> / <a href="/dispatches/">Dispatches</a> / <a href="/dispatches/stage-${dispatch.stage}/">${escapeHtml(dispatch.stageLabel)}</a> / <span aria-current="page">${escapeHtml(dispatch.title)}</span>
       </nav>
       <header class="article-header">
-        <span class="essay-theme">Stage ${dispatch.stage} · ${escapeHtml(dispatch.stageLabel)} · ${escapeHtml(dispatch.theme)}</span>
+        <a class="essay-theme" href="${sanitizeUrl(dispatch.anchorEssayUrl)}">${escapeHtml(dispatch.stageLabel)}</a>
         <h1>${escapeHtml(dispatch.title)}</h1>
         ${dispatch.subtitle ? `<p class="article-subtitle">${escapeHtml(dispatch.subtitle)}</p>` : ''}
         <div class="article-meta-bar">
           <time datetime="${escapeHtml(dispatch.date)}">${escapeHtml(dispatch.date)}</time>
-          <span>Sector: ${escapeHtml(dispatch.sector)}</span>
-          <span>Portable payload: ${dispatch.compressedSize} bytes (${dispatch.compressionRatio}% compressed)</span>
+          <span>${dispatch.compressedSize}B portable</span>
         </div>
       </header>
-
-      <aside class="dispatch-anchor-banner" aria-label="Calibrated anchor essay">
-        <strong>Stage ${dispatch.stage} anchor essay:</strong>
-        <a href="${sanitizeUrl(dispatch.anchorEssayUrl)}">${escapeHtml(dispatch.anchorEssayTitle)}</a>
-      </aside>
 
       ${comicHtml}
 
@@ -1083,20 +1077,19 @@ function renderDispatchPage(dispatch, prevDispatch, nextDispatch, siteOrigin) {
         ${dispatch.html}
       </div>
 
-      <aside class="portable-box" aria-label="Portable URL edition">
+      <aside class="portable-box" aria-label="Companion essay and portable edition">
         <div>
-          <strong>Zero-backend portable edition</strong><br>
-          <span style="color:var(--ink-muted);">This dispatch fits inside a ${dispatch.compressedSize}-byte URL hash fragment.</span>
+          <a href="${sanitizeUrl(dispatch.anchorEssayUrl)}">${escapeHtml(dispatch.anchorEssayTitle)}</a>
         </div>
         <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
-          <a class="btn btn-primary" href="${escapeHtml(portableRel)}">Open in portable decoder</a>
-          <button type="button" class="btn copy-portable-btn" data-url="${escapeHtml(portableAbs)}">Copy portable link</button>
+          <a class="btn btn-primary" href="${escapeHtml(portableRel)}">Portable view</a>
+          <button type="button" class="btn copy-portable-btn" data-url="${escapeHtml(portableAbs)}">Copy link</button>
         </div>
       </aside>
 
       <nav class="article-pager" aria-label="Dispatch navigation">
-        <div>${prevDispatch ? `<a href="/${escapeHtml(prevDispatch.staticPath)}">Previous: ${escapeHtml(prevDispatch.title)}</a>` : `<a href="/dispatches/">All field dispatches</a>`}</div>
-        <div>${nextDispatch ? `<a href="/${escapeHtml(nextDispatch.staticPath)}">Next: ${escapeHtml(nextDispatch.title)}</a>` : `<a href="/dispatches/stage-${dispatch.stage}/">More Stage ${dispatch.stage} dispatches</a>`}</div>
+        <div>${prevDispatch ? `<a href="/${escapeHtml(prevDispatch.staticPath)}">Previous: ${escapeHtml(prevDispatch.title)}</a>` : `<a href="/dispatches/">All dispatches</a>`}</div>
+        <div>${nextDispatch ? `<a href="/${escapeHtml(nextDispatch.staticPath)}">Next: ${escapeHtml(nextDispatch.title)}</a>` : `<a href="/dispatches/stage-${dispatch.stage}/">More: ${escapeHtml(dispatch.stageLabel)}</a>`}</div>
       </nav>
     </article>
   </main>
@@ -1128,18 +1121,16 @@ function renderDispatchesIndexPage(
 ) {
   const originClean = siteOrigin.replace(/\/$/, '');
   const stageMeta = activeStage ? DISPATCH_STAGES.find((s) => s.stage === activeStage) : null;
-  const heading = stageMeta
-    ? `Stage ${stageMeta.stage}: ${stageMeta.label} Dispatches`
-    : 'Field Dispatches — Triviality vs. Earnestness';
+  const heading = stageMeta ? stageMeta.label : 'Dispatches';
   const basePath = stageMeta ? `/dispatches/stage-${stageMeta.stage}/` : '/dispatches/';
   const canonicalUrl =
     page === 1 ? `${originClean}${basePath}` : `${originClean}${basePath}page/${page}/`;
 
   const stageNav = [
-    `<a class="filter-chip${activeStage === 0 ? ' is-active' : ''}" href="/dispatches/"${activeStage === 0 ? ' aria-current="page"' : ''}>All stages (${allDispatchesCount})</a>`,
+    `<a class="filter-chip${activeStage === 0 ? ' is-active' : ''}" href="/dispatches/"${activeStage === 0 ? ' aria-current="page"' : ''}>All (${allDispatchesCount})</a>`,
     ...DISPATCH_STAGES.map(
       (s) =>
-        `<a class="filter-chip${activeStage === s.stage ? ' is-active' : ''}" href="/dispatches/stage-${s.stage}/"${activeStage === s.stage ? ' aria-current="page"' : ''}>${s.stage}. ${escapeHtml(s.label)} (${stageCounts[s.stage] || 0})</a>`
+        `<a class="filter-chip${activeStage === s.stage ? ' is-active' : ''}" href="/dispatches/stage-${s.stage}/"${activeStage === s.stage ? ' aria-current="page"' : ''}>${escapeHtml(s.label)} (${stageCounts[s.stage] || 0})</a>`
     ),
   ].join('\n          ');
 
@@ -1149,23 +1140,21 @@ function renderDispatchesIndexPage(
           const portableAbs = `${originClean}/${d.url}`;
           return `<article class="essay-entry node-card">
         <div class="node-top">
-          <span class="essay-theme">Stage ${d.stage} · ${escapeHtml(d.stageLabel)}</span>
-          <span class="node-code"><time datetime="${escapeHtml(d.date)}">${escapeHtml(d.date)}</time> · ${escapeHtml(d.sector)} · ${d.compressedSize}B</span>
+          <a class="essay-theme" href="${sanitizeUrl(d.anchorEssayUrl)}">${escapeHtml(d.stageLabel)}</a>
+          <span class="node-code"><time datetime="${escapeHtml(d.date)}">${escapeHtml(d.date)}</time> · ${d.compressedSize}B</span>
         </div>
         <h3><a href="/${escapeHtml(d.staticPath)}">${escapeHtml(d.title)}</a></h3>
-        <p class="essay-summary">${escapeHtml(d.subtitle || d.description)}</p>
-        <p class="essay-premise"><strong>Anchor essay:</strong> <a href="${sanitizeUrl(d.anchorEssayUrl)}">${escapeHtml(d.anchorEssayTitle)}</a></p>
+        ${d.subtitle ? `<p class="essay-summary">${escapeHtml(d.subtitle)}</p>` : ''}
         <div class="essay-actions">
-          <a class="menu-item btn-solid" href="/${escapeHtml(d.staticPath)}">Read dispatch</a>
-          <a class="menu-item" href="/${escapeHtml(d.url)}">Portable view</a>
-          <button type="button" class="menu-item copy-portable-btn" data-url="${escapeHtml(portableAbs)}">Copy portable link</button>
+          <a class="menu-item btn-solid" href="/${escapeHtml(d.staticPath)}">Read</a>
+          <a class="menu-item" href="/${escapeHtml(d.url)}">Portable</a>
+          <button type="button" class="menu-item copy-portable-btn" data-url="${escapeHtml(portableAbs)}">Copy link</button>
         </div>
       </article>`;
         })
         .join('\n      ')
     : `<div class="empty-results">
-        <p>No field dispatches are currently published in this stage. Dispatches enter this register only after pseudonymisation, safety-gate clearance, and human review.</p>
-        <p style="margin-block-start:0.65rem;"><a href="/">Read the five anchor essays</a> grounded in Neel Burton's <em>The Psychology of Triviality</em> (2026) and Oscar Wilde's <em>The Importance of Being Earnest</em> (1895).</p>
+        <p>Nothing on the desk just yet.</p>
       </div>`;
 
   const prevUrl = page > 1 ? (page === 2 ? basePath : `${basePath}page/${page - 1}/`) : null;
@@ -1198,13 +1187,11 @@ function renderDispatchesIndexPage(
 
   <main id="main-content" class="shell" style="padding-block:1.5rem 2.5rem;">
     <header class="article-header">
-      <span class="essay-theme">Lady Bracknall vs. Jack (Ernest) · Five-Stage Register</span>
       <h1>${escapeHtml(heading)}</h1>
-      <p class="article-subtitle">Pseudonymised field vignettes calibrated to the five essays of The Triviality Register—grounded in Neel Burton (2026) and Oscar Wilde (1895).</p>
       ${
         stageMeta
-          ? `<p style="margin-block-start:0.5rem;font-size:0.9rem;"><strong>Anchor essay:</strong> <a href="${sanitizeUrl(stageMeta.anchorUrl)}">${escapeHtml(stageMeta.anchorTitle)}</a></p>`
-          : ''
+          ? `<p class="article-subtitle"><a href="${sanitizeUrl(stageMeta.anchorUrl)}">${escapeHtml(stageMeta.anchorTitle)}</a></p>`
+          : `<p class="article-subtitle">Lady Bracknall and Jack (Ernest) at the complaint desk.</p>`
       }
     </header>
 
