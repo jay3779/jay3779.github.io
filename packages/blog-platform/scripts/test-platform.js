@@ -102,6 +102,8 @@ try {
   assert(sampleHtml.includes('/images/sample-strip.png'));
   assert(!sampleHtml.includes('sourceHash'));
   assert(builtCss.includes('data:image/svg+xml'));
+  assert(builtCss.includes('background-color: #122523;'));
+  assert(builtCss.includes('rgba(204, 162, 72, 0.48)'));
 
   console.log('✅ Platform markdown, XSS, 5-stage archive & pagination tests passed!');
 } finally {
