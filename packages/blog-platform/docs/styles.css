@@ -893,9 +893,10 @@
   /* Comic Strip Illustration Figure & Field Dispatches Archive */
   .comic-strip {
     margin-block: 1.25rem 1.5rem;
-    padding: 0.45rem;
-    background-color: #f4efe2;
+    padding: 0.65rem;
+    background-color: #122523;
     border: 1px solid rgba(204, 162, 72, 0.48);
+    box-shadow: inset 0 0 0 1px rgba(204, 162, 72, 0.14);
     border-radius: 4px;
   }
 
@@ -904,11 +905,12 @@
     max-inline-size: 100%;
     block-size: auto;
     margin-inline: auto;
+    border-radius: 2px;
   }
 
   .comic-strip figcaption {
     font-size: 0.84rem;
-    color: var(--text-placeholder-color);
+    color: #d8e5df;
     margin-block-start: 0.55rem;
     text-align: center;
   }
