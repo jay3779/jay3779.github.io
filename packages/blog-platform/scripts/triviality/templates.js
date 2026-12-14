@@ -5,8 +5,51 @@
  * - Zero-CDN Safe Portable Decoder (decoder.html)
  */
 
-const { escapeHtml } = require('./markdown');
+const { escapeHtml, sanitizeUrl } = require('./markdown');
 const { BURTON_SOURCE, SPECIMEN_LENSES } = require('./specimens');
+
+const DISPATCH_STAGES = [
+  {
+    stage: 1,
+    slug: 'triage-desk',
+    label: 'Triage desk',
+    theme: 'Priority Inversion',
+    anchorTitle: 'Lady Bracknell at the Triage Desk',
+    anchorUrl: 'https://b.jaysha.ws/posts/lady-bracknell-at-the-triage-desk/',
+  },
+  {
+    stage: 2,
+    slug: 'review-request',
+    label: 'Review request',
+    theme: 'Gritted-Teeth Deflection',
+    anchorTitle: 'Gritted-Teeth Laughter and the Fruit-Juice Pivot',
+    anchorUrl: 'https://b.jaysha.ws/posts/gritted-teeth-laughter-fruit-juice-pivot/',
+  },
+  {
+    stage: 3,
+    slug: 'review-rejection',
+    label: 'Review rejection',
+    theme: 'Subversion & Ambiguity',
+    anchorTitle: 'The Three Weapons of Institutional Subversion',
+    anchorUrl: 'https://b.jaysha.ws/posts/three-weapons-of-subversion/',
+  },
+  {
+    stage: 4,
+    slug: 'legal-escalation',
+    label: 'Legal escalation',
+    theme: 'Delayed Backlash',
+    anchorTitle: 'The Delayed Sting',
+    anchorUrl: 'https://b.jaysha.ws/posts/delayed-sting-vulnerable-backlash/',
+  },
+  {
+    stage: 5,
+    slug: 'disciplined-response',
+    label: 'Disciplined response',
+    theme: 'Disciplined Insolence',
+    anchorTitle: 'The Art of Disciplined Insolence',
+    anchorUrl: 'https://b.jaysha.ws/posts/art-of-disciplined-insolence/',
+  },
+];
 
 function renderHeader(rootPrefix, activePage) {
   return `<header role="banner" class="site-header">
@@ -27,6 +70,7 @@ function renderHeader(rootPrefix, activePage) {
     </p>
     <nav class="sub-nav" aria-label="Primary">
       <a class="menu-item${activePage === 'index' ? ' is-active' : ''}" href="/"${activePage === 'index' ? ' aria-current="page"' : ''}>Essays</a>
+      <a class="menu-item${activePage === 'dispatches' ? ' is-active' : ''}" href="/dispatches/"${activePage === 'dispatches' ? ' aria-current="page"' : ''}>Field dispatches</a>
       <a class="menu-item${activePage === 'decoder' ? ' is-active' : ''}" href="/decoder.html"${activePage === 'decoder' ? ' aria-current="page"' : ''}>Portable decoder</a>
       <a class="menu-item" href="${BURTON_SOURCE.url}" target="_blank" rel="noopener noreferrer">Burton source essay</a>
       ${activePage === 'index' ? '<button type="button" class="menu-item btn-solid" id="openComposerBtn">Compose portable note</button>' : ''}
@@ -163,7 +207,7 @@ function renderToastScript() {
   `;
 }
 
-function renderIndexPage(posts, siteOrigin) {
+function renderIndexPage(posts, siteOrigin, dispatchesCount = 0) {
   const themes = ['All themes', ...Array.from(new Set(posts.map((p) => p.theme)))];
   const initialLens = SPECIMEN_LENSES[0];
 
@@ -315,6 +359,7 @@ function renderIndexPage(posts, siteOrigin) {
           <div class="hero-actions">
             <a class="btn btn-primary" href="${escapeHtml(posts[0].staticPath)}">Start with Essay 1</a>
             <a class="btn" href="#essays">Browse all ${posts.length} essays</a>
+            <a class="btn" href="/dispatches/">Field dispatches${dispatchesCount > 0 ? ` (${dispatchesCount})` : ''}</a>
           </div>
         </div>
 
@@ -931,8 +976,275 @@ function renderDecoderPage(siteOrigin = 'https://b.jaysha.ws') {
 </html>`;
 }
 
+function renderDispatchPage(dispatch, prevDispatch, nextDispatch, siteOrigin) {
+  const originClean = siteOrigin.replace(/\/$/, '');
+  const portableRel = `/${dispatch.url}`;
+  const portableAbs = `${originClean}/${dispatch.url}`;
+  const canonicalUrl = `${originClean}/${dispatch.staticPath}`;
+  const ogImage = dispatch.comicSrc
+    ? `${originClean}${dispatch.comicSrc.startsWith('/') ? dispatch.comicSrc : `/${dispatch.comicSrc}`}`
+    : `${originClean}/og-images/index.svg`;
+  const safeDesc = String(dispatch.description || '').replace(/'/g, '’');
+  const pageTitle = dispatch.seoTitle || `${dispatch.title} | Field Dispatch | The Triviality Register`;
+
+  const comicHtml = dispatch.comicSrc
+    ? `<figure class="comic-strip">
+        <img src="${sanitizeUrl(dispatch.comicSrc)}" alt="${escapeHtml(dispatch.comicAlt || dispatch.title)}" loading="lazy" decoding="async">
+        ${dispatch.comicCaption ? `<figcaption>${escapeHtml(dispatch.comicCaption)}</figcaption>` : ''}
+      </figure>`
+    : '<!-- comic-strip illustration slot -->';
+
+  const jsonLd = JSON.stringify(
+    {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Article',
+          headline: dispatch.title,
+          description: safeDesc,
+          datePublished: dispatch.date,
+          url: canonicalUrl,
+          mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+          image: ogImage,
+          author: { '@type': 'Organization', name: 'The Triviality Register', url: `${originClean}/` },
+          publisher: { '@type': 'Organization', name: 'The Triviality Register', url: `${originClean}/` },
+          about: BURTON_SOURCE.title,
+          citation: BURTON_SOURCE.url,
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${originClean}/` },
+            { '@type': 'ListItem', position: 2, name: 'Field dispatches', item: `${originClean}/dispatches/` },
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: `Stage ${dispatch.stage}: ${dispatch.stageLabel}`,
+              item: `${originClean}/dispatches/stage-${dispatch.stage}/`,
+            },
+            { '@type': 'ListItem', position: 4, name: dispatch.title, item: canonicalUrl },
+          ],
+        },
+      ],
+    },
+    null,
+    2
+  ).replace(/</g, '\\u003c');
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <title>${escapeHtml(pageTitle)}</title>
+  <link rel="me" href="https://w.jaysha.ws">
+  <meta name="description" content="${escapeHtml(safeDesc)}">
+  <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
+  <meta property="og:title" content="${escapeHtml(pageTitle)}">
+  <meta property="og:description" content="${escapeHtml(safeDesc)}">
+  <meta property="og:url" content="${escapeHtml(canonicalUrl)}">
+  <meta property="og:image" content="${escapeHtml(ogImage)}">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">${jsonLd}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to dispatch</a>
+  ${renderHeader('../../', 'dispatches')}
+
+  <main id="main-content" class="shell">
+    <article class="reading-sheet">
+      <nav aria-label="Breadcrumb" style="font-family:var(--font-sans);font-size:0.84rem;color:var(--ink-muted);margin-block-end:1rem;">
+        <a href="/">Home</a> / <a href="/dispatches/">Field dispatches</a> / <a href="/dispatches/stage-${dispatch.stage}/">Stage ${dispatch.stage}: ${escapeHtml(dispatch.stageLabel)}</a> / <span aria-current="page">${escapeHtml(dispatch.title)}</span>
+      </nav>
+      <header class="article-header">
+        <span class="essay-theme">Stage ${dispatch.stage} · ${escapeHtml(dispatch.stageLabel)} · ${escapeHtml(dispatch.theme)}</span>
+        <h1>${escapeHtml(dispatch.title)}</h1>
+        ${dispatch.subtitle ? `<p class="article-subtitle">${escapeHtml(dispatch.subtitle)}</p>` : ''}
+        <div class="article-meta-bar">
+          <time datetime="${escapeHtml(dispatch.date)}">${escapeHtml(dispatch.date)}</time>
+          <span>Sector: ${escapeHtml(dispatch.sector)}</span>
+          <span>Portable payload: ${dispatch.compressedSize} bytes (${dispatch.compressionRatio}% compressed)</span>
+        </div>
+      </header>
+
+      <aside class="dispatch-anchor-banner" aria-label="Calibrated anchor essay">
+        <strong>Stage ${dispatch.stage} anchor essay:</strong>
+        <a href="${sanitizeUrl(dispatch.anchorEssayUrl)}">${escapeHtml(dispatch.anchorEssayTitle)}</a>
+      </aside>
+
+      ${comicHtml}
+
+      <div class="prose">
+        ${dispatch.html}
+      </div>
+
+      <aside class="portable-box" aria-label="Portable URL edition">
+        <div>
+          <strong>Zero-backend portable edition</strong><br>
+          <span style="color:var(--ink-muted);">This dispatch fits inside a ${dispatch.compressedSize}-byte URL hash fragment.</span>
+        </div>
+        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="${escapeHtml(portableRel)}">Open in portable decoder</a>
+          <button type="button" class="btn copy-portable-btn" data-url="${escapeHtml(portableAbs)}">Copy portable link</button>
+        </div>
+      </aside>
+
+      <nav class="article-pager" aria-label="Dispatch navigation">
+        <div>${prevDispatch ? `<a href="/${escapeHtml(prevDispatch.staticPath)}">Previous: ${escapeHtml(prevDispatch.title)}</a>` : `<a href="/dispatches/">All field dispatches</a>`}</div>
+        <div>${nextDispatch ? `<a href="/${escapeHtml(nextDispatch.staticPath)}">Next: ${escapeHtml(nextDispatch.title)}</a>` : `<a href="/dispatches/stage-${dispatch.stage}/">More Stage ${dispatch.stage} dispatches</a>`}</div>
+      </nav>
+    </article>
+  </main>
+
+  ${renderToastMarkup()}
+  ${renderFooter('../../')}
+
+  <script>
+    ${renderThemeScript()}
+    ${renderToastScript()}
+    document.addEventListener('click', async (ev) => {
+      const btn = ev.target.closest('.copy-portable-btn');
+      if (!btn) return;
+      try {
+        await navigator.clipboard.writeText(btn.dataset.url);
+        showToast('Portable URL copied to clipboard.', btn);
+      } catch {
+        showToast('Clipboard blocked; open the portable decoder to copy from the address bar.', btn);
+      }
+    });
+  </script>
+</body>
+</html>`;
+}
+
+function renderDispatchesIndexPage(
+  dispatches,
+  { siteOrigin, page = 1, totalPages = 1, activeStage = 0, allDispatchesCount = 0, stageCounts = {} }
+) {
+  const originClean = siteOrigin.replace(/\/$/, '');
+  const stageMeta = activeStage ? DISPATCH_STAGES.find((s) => s.stage === activeStage) : null;
+  const heading = stageMeta
+    ? `Stage ${stageMeta.stage}: ${stageMeta.label} Dispatches`
+    : 'Field Dispatches — Triviality vs. Earnestness';
+  const basePath = stageMeta ? `/dispatches/stage-${stageMeta.stage}/` : '/dispatches/';
+  const canonicalUrl =
+    page === 1 ? `${originClean}${basePath}` : `${originClean}${basePath}page/${page}/`;
+
+  const stageNav = [
+    `<a class="filter-chip${activeStage === 0 ? ' is-active' : ''}" href="/dispatches/"${activeStage === 0 ? ' aria-current="page"' : ''}>All stages (${allDispatchesCount})</a>`,
+    ...DISPATCH_STAGES.map(
+      (s) =>
+        `<a class="filter-chip${activeStage === s.stage ? ' is-active' : ''}" href="/dispatches/stage-${s.stage}/"${activeStage === s.stage ? ' aria-current="page"' : ''}>${s.stage}. ${escapeHtml(s.label)} (${stageCounts[s.stage] || 0})</a>`
+    ),
+  ].join('\n          ');
+
+  const cardsHtml = dispatches.length
+    ? dispatches
+        .map((d) => {
+          const portableAbs = `${originClean}/${d.url}`;
+          return `<article class="essay-entry node-card">
+        <div class="node-top">
+          <span class="essay-theme">Stage ${d.stage} · ${escapeHtml(d.stageLabel)}</span>
+          <span class="node-code"><time datetime="${escapeHtml(d.date)}">${escapeHtml(d.date)}</time> · ${escapeHtml(d.sector)} · ${d.compressedSize}B</span>
+        </div>
+        <h3><a href="/${escapeHtml(d.staticPath)}">${escapeHtml(d.title)}</a></h3>
+        <p class="essay-summary">${escapeHtml(d.subtitle || d.description)}</p>
+        <p class="essay-premise"><strong>Anchor essay:</strong> <a href="${sanitizeUrl(d.anchorEssayUrl)}">${escapeHtml(d.anchorEssayTitle)}</a></p>
+        <div class="essay-actions">
+          <a class="menu-item btn-solid" href="/${escapeHtml(d.staticPath)}">Read dispatch</a>
+          <a class="menu-item" href="/${escapeHtml(d.url)}">Portable view</a>
+          <button type="button" class="menu-item copy-portable-btn" data-url="${escapeHtml(portableAbs)}">Copy portable link</button>
+        </div>
+      </article>`;
+        })
+        .join('\n      ')
+    : `<div class="empty-results">
+        <p>No field dispatches are currently published in this stage. Dispatches enter this register only after pseudonymisation, safety-gate clearance, and human review.</p>
+        <p style="margin-block-start:0.65rem;"><a href="/">Read the five anchor essays</a> grounded in Neel Burton's <em>The Psychology of Triviality</em> (2026) and Oscar Wilde's <em>The Importance of Being Earnest</em> (1895).</p>
+      </div>`;
+
+  const prevUrl = page > 1 ? (page === 2 ? basePath : `${basePath}page/${page - 1}/`) : null;
+  const nextUrl = page < totalPages ? `${basePath}page/${page + 1}/` : null;
+  const pagerHtml =
+    totalPages > 1
+      ? `<nav class="pagination-nav" aria-label="Dispatch pages">
+        <div>${prevUrl ? `<a class="btn" href="${prevUrl}">Previous page</a>` : ''}</div>
+        <span>Page ${page} of ${totalPages}</span>
+        <div>${nextUrl ? `<a class="btn" href="${nextUrl}">Next page</a>` : ''}</div>
+      </nav>`
+      : '';
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <title>${escapeHtml(heading)} | The Triviality Register</title>
+  <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
+  <meta name="description" content="Pseudonymised Stage 1–5 field dispatches contrasting institutional triviality against earnestness, calibrated to The Triviality Register essays.">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to dispatches</a>
+  ${renderHeader('/', 'dispatches')}
+
+  <main id="main-content" class="shell" style="padding-block:1.5rem 2.5rem;">
+    <header class="article-header">
+      <span class="essay-theme">Lady Bracknall vs. Jack (Ernest) · Five-Stage Register</span>
+      <h1>${escapeHtml(heading)}</h1>
+      <p class="article-subtitle">Pseudonymised field vignettes calibrated to the five essays of The Triviality Register—grounded in Neel Burton (2026) and Oscar Wilde (1895).</p>
+      ${
+        stageMeta
+          ? `<p style="margin-block-start:0.5rem;font-size:0.9rem;"><strong>Anchor essay:</strong> <a href="${sanitizeUrl(stageMeta.anchorUrl)}">${escapeHtml(stageMeta.anchorTitle)}</a></p>`
+          : ''
+      }
+    </header>
+
+    <nav class="dispatch-stage-nav" aria-label="Filter dispatches by stage">
+      ${stageNav}
+    </nav>
+
+    <div class="essay-ledger">
+      ${cardsHtml}
+    </div>
+
+    ${pagerHtml}
+  </main>
+
+  ${renderToastMarkup()}
+  ${renderFooter('/')}
+
+  <script>
+    ${renderThemeScript()}
+    ${renderToastScript()}
+    document.addEventListener('click', async (ev) => {
+      const btn = ev.target.closest('.copy-portable-btn');
+      if (!btn) return;
+      try {
+        await navigator.clipboard.writeText(btn.dataset.url);
+        showToast('Portable URL copied to clipboard.', btn);
+      } catch {
+        showToast('Clipboard blocked; open the portable view to copy.', btn);
+      }
+    });
+  </script>
+</body>
+</html>`;
+}
+
 module.exports = {
+  DISPATCH_STAGES,
   renderIndexPage,
   renderPostPage,
   renderDecoderPage,
+  renderDispatchPage,
+  renderDispatchesIndexPage,
 };

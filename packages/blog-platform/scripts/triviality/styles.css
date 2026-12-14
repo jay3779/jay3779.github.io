@@ -890,6 +890,55 @@
     color: var(--text-placeholder-color);
   }
 
+  /* Comic Strip Illustration Figure & Field Dispatches Archive */
+  .comic-strip {
+    margin-block: 1.5rem;
+    padding: 0.75rem;
+    background-color: var(--surface-color);
+    border: 1px solid var(--divider-color);
+  }
+
+  .comic-strip img {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+    margin-inline: auto;
+  }
+
+  .comic-strip figcaption {
+    font-size: 0.84rem;
+    color: var(--text-placeholder-color);
+    margin-block-start: 0.55rem;
+    text-align: center;
+  }
+
+  .dispatch-stage-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-block: 1rem 1.5rem;
+  }
+
+  .dispatch-anchor-banner {
+    background-color: var(--surface-color);
+    border-inline-start: 2px solid var(--selected-text-color);
+    padding: 0.75rem 1rem;
+    margin-block-end: 1.25rem;
+    font-size: 0.9rem;
+  }
+
+  .pagination-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-block-start: 1.75rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--divider-color);
+    font-size: 0.88rem;
+  }
+
   @media (max-width: 52rem) {
     .hero-grid {
       grid-template-columns: 1fr;

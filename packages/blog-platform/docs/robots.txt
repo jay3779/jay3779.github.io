@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Allow: /posts/
+Allow: /dispatches/
 Disallow: /decoder.html
 Disallow: /generate-test-url.html
 Disallow: /test-index.html

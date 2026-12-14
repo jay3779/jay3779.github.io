@@ -18,7 +18,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -28,32 +28,25 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: '20'
           cache: 'npm'
 
       - name: Install dependencies
         run: npm install
 
-      - name: Extract post metadata from commits
-        id: extract-posts
-        run: |
-          node scripts/extract-commits.js > posts/index.json
-          cat posts/index.json
+      - name: Run platform tests
+        run: npm test
 
-      - name: Generate OG preview images
-        run: |
-          node scripts/generate-og-images.js
-
-      - name: Build blog index
+      - name: Build static essays & approved field dispatches
         run: npm run build
 
       - name: Copy index to root
         run: cp docs/index.html ./index.html
 
-      - name: Commit and push updated index
+      - name: Commit and push updated static output
         run: |
           git config user.name "Blog Bot"
           git config user.email "bot@blog.local"
-          git add index.html posts/index.json
-          git diff --cached --exit-code || git commit -m "docs: auto-update blog index"
+          git add index.html docs/ posts/index.json posts/dispatches-index.json
+          git diff --cached --exit-code || git commit -m "docs: rebuild essays and approved dispatches"
           git push origin main

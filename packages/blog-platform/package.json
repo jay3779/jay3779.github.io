@@ -6,7 +6,7 @@
   "scripts": {
     "encode": "node scripts/encoder.js",
     "build": "node scripts/build-index.js",
-    "test": "node scripts/test-encoder.js"
+    "test": "node scripts/test-encoder.js && node scripts/test-platform.js"
   },
   "dependencies": {
     "simple-git": "^3.20.0"

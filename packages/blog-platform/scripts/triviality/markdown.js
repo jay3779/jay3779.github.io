@@ -44,6 +44,12 @@ function renderInline(raw) {
   let out = escapeHtml(raw);
   // Inline code first so contents are protected
   out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
+  // Images ![alt](url) BEFORE links so they are never mangled
+  out = out.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;([^&]*)&quot;)?\)/g, (_, alt, url, title) => {
+    const safe = sanitizeUrl(url);
+    const titleAttr = title ? ` title="${title}"` : '';
+    return `<img src="${safe}" alt="${alt}" loading="lazy" decoding="async"${titleAttr}>`;
+  });
   // Links [text](url)
   out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
     const safe = sanitizeUrl(url);
@@ -101,6 +107,19 @@ function renderMarkdown(markdown) {
       continue;
     }
 
+    // Standalone image block -> semantic comic-strip / illustration figure
+    const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$/);
+    if (imgMatch) {
+      const alt = escapeHtml(imgMatch[1].trim());
+      const src = sanitizeUrl(imgMatch[2].trim());
+      const caption = imgMatch[3] ? `<figcaption>${escapeHtml(imgMatch[3].trim())}</figcaption>` : '';
+      html.push(
+        `<figure class="comic-strip"><img src="${src}" alt="${alt}" loading="lazy" decoding="async">${caption}</figure>`
+      );
+      i += 1;
+      continue;
+    }
+
     // Blockquote (supports optional trailing attribution line starting with "> — ")
     if (trimmed.startsWith('>')) {
       const quoteLines = [];
@@ -114,13 +133,17 @@ function renderMarkdown(markdown) {
         }
         i += 1;
       }
-      const citeAttr = ' cite="https://www.psychologytoday.com/us/blog/ataraxia/202611/the-psychology-of-triviality"';
+      const isBurtonCite = !citationLine || /burton|psychology\s+of\s+triviality/i.test(citationLine);
+      const citeAttr = isBurtonCite
+        ? ' cite="https://www.psychologytoday.com/us/blog/ataraxia/202611/the-psychology-of-triviality"'
+        : '';
+      const quoteParagraphs = quoteLines.map((q) => `<p>${renderInline(q)}</p>`).join('');
       if (citationLine) {
         html.push(
-          `<figure class="editorial-quote"><blockquote${citeAttr}><p>${renderInline(quoteLines.join(' '))}</p></blockquote><figcaption>${renderInline(citationLine)}</figcaption></figure>`
+          `<figure class="editorial-quote"><blockquote${citeAttr}>${quoteParagraphs}</blockquote><figcaption>${renderInline(citationLine)}</figcaption></figure>`
         );
       } else {
-        html.push(`<blockquote${citeAttr}><p>${renderInline(quoteLines.join(' '))}</p></blockquote>`);
+        html.push(`<blockquote${citeAttr}>${quoteParagraphs}</blockquote>`);
       }
       continue;
     }

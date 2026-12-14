@@ -16,3 +16,7 @@ Thumbs.db
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Triviality pipeline (kept strictly local; never pushed to public blog repo)
+packages/triviality-pipeline/
+.pytest_cache/
