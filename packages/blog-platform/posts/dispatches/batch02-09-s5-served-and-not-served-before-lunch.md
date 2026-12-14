@@ -1,6 +1,8 @@
 ---
 slug: batch02-09-s5-served-and-not-served-before-lunch
 title: "Served and Not Served Before Lunch"
+seoTitle: "Served and Not Served Before Lunch | Triviality"
+description: "Lady Bracknall announces at 9:15 that papers were served, then leans back through the door with a correction denying service — two-panel comic dispatch."
 subtitle: ""
 date: 2026-12
 stage: 5

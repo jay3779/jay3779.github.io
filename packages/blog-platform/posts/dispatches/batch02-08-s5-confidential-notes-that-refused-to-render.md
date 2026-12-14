@@ -1,6 +1,8 @@
 ---
 slug: batch02-08-s5-confidential-notes-that-refused-to-render
 title: "Confidential Notes That Refused to Render"
+seoTitle: "Confidential Notes That Refused to Render | Triviality"
+description: "Lady Bracknall delivers padlocked, smudged meeting notes marked strictly confidential; Jack returns legible red-ink corrections without heat. With comic."
 subtitle: ""
 date: 2026-12
 stage: 5

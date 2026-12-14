@@ -1,6 +1,8 @@
 ---
 slug: pilot-06-s3-thematic-oversight-without-intervention
 title: "Noted for Thematic Oversight"
+seoTitle: "Noted for Thematic Oversight | Triviality"
+description: "After 110 days of silence, Lady Bracknall drops Jack's statutory notice into a glass urn labelled Thematic Oversight — illustrated Wildean complaint satire."
 subtitle: ""
 date: 2026-12
 stage: 3

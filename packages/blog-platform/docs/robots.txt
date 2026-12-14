@@ -2,6 +2,8 @@ User-agent: *
 Allow: /
 Allow: /posts/
 Allow: /dispatches/
+Allow: /comics/
+Allow: /llms.txt
 Disallow: /decoder.html
 Disallow: /generate-test-url.html
 Disallow: /test-index.html

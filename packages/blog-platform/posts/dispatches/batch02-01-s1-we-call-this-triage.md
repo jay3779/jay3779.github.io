@@ -1,6 +1,8 @@
 ---
 slug: batch02-01-s1-we-call-this-triage
 title: "We Call This Stage 'Triage'"
+seoTitle: "We Call This Stage 'Triage' | Triviality"
+description: "Lady Bracknall defines the word triage in single quotes while leaving Jack's tall stack of safety records unopened — two-panel Peacock Room comic plate."
 subtitle: ""
 date: 2026-12
 stage: 1

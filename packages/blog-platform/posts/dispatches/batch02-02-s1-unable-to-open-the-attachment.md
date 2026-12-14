@@ -1,6 +1,8 @@
 ---
 slug: batch02-02-s1-unable-to-open-the-attachment
 title: "Unable to Open the Attachment"
+seoTitle: "Unable to Open the Attachment | Triviality"
+description: "Lady Bracknall cannot open Jack's formal attachment, yet invites him to subscribe to the website newsletter — illustrated Victorian triage comic dispatch."
 subtitle: ""
 date: 2026-12
 stage: 1

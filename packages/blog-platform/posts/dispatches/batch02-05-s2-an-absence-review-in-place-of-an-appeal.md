@@ -1,6 +1,8 @@
 ---
 slug: batch02-05-s2-an-absence-review-in-place-of-an-appeal
 title: "An Absence Review in Place of an Appeal"
+seoTitle: "An Absence Review in Place of an Appeal | Triviality"
+description: "While Jack's appeal deadline ticks down, Lady Bracknall cheerfully waves an embossed invitation to a routine absence tea — two-panel comic and dialogue."
 subtitle: ""
 date: 2026-12
 stage: 2

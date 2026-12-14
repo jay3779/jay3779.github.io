@@ -1,6 +1,8 @@
 ---
 slug: pilot-02-s1-separate-office-handbag-counter
 title: "The Separate Office Across the Hall"
+seoTitle: "The Separate Office Across the Hall | Triviality"
+description: "Jack asks a triage counter to weigh substance over stationery; Lady Bracknall refuses to forward an envelope three paces across the corridor. With comic plate."
 subtitle: ""
 date: 2026-12
 stage: 1

@@ -1,6 +1,8 @@
 ---
 slug: batch02-04-s2-what-do-you-mean-by-satisfactory
 title: "What Do You Mean by 'Satisfactory'?"
+seoTitle: "What Do You Mean by 'Satisfactory'? | Triviality"
+description: "Lady Bracknall turns a complaint investigation into a seminar on semantics while Jack points to an empty frame labelled Scope of Authority. With comic."
 subtitle: ""
 date: 2026-12
 stage: 2

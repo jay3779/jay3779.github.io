@@ -94,18 +94,56 @@ try {
     assert(fs.existsSync(path.join(docsDir, 'dispatches', `stage-${s}`, 'index.html')));
   }
 
-  // Verify individual dispatch page renders comic figure cleanly, dialogue tile class, and inline SVG data URI in CSS
+  // Verify individual dispatch page renders comic figure cleanly, dialogue tile class, SEO schema, and inline SVG data URI in CSS
   const sampleHtml = fs.readFileSync(path.join(docsDir, 'dispatches', 'pilot-01-stage-1', 'index.html'), 'utf8');
   const builtCss = fs.readFileSync(path.join(docsDir, 'styles.css'), 'utf8');
+  assert(sampleHtml.includes('<html lang="en-GB">'));
+  assert(sampleHtml.includes('max-image-preview:large'));
   assert(sampleHtml.includes('<figure class="comic-strip">'));
+  assert(sampleHtml.includes('fetchpriority="high"'));
+  assert(sampleHtml.includes('width="1200" height="675"'));
   assert(sampleHtml.includes('dispatch-dialogue'));
   assert(sampleHtml.includes('/images/sample-strip.png'));
+  assert(sampleHtml.includes('"ImageObject"'));
+  assert(sampleHtml.includes('"ComicStory"'));
+  assert(sampleHtml.includes('More dispatches'));
+  assert(sampleHtml.includes('og:image:alt'));
   assert(!sampleHtml.includes('sourceHash'));
   assert(builtCss.includes('data:image/svg+xml'));
   assert(builtCss.includes('background-color: #122523;'));
   assert(builtCss.includes('rgba(204, 162, 72, 0.48)'));
 
-  console.log('✅ Platform markdown, XSS, 5-stage archive & pagination tests passed!');
+  // Verify archive & stage pages have CollectionPage + ItemList JSON-LD, OG image, and H2 card headings (no H1->H3 skip)
+  const indexHtml = fs.readFileSync(path.join(docsDir, 'dispatches', 'index.html'), 'utf8');
+  const stage1Html = fs.readFileSync(path.join(docsDir, 'dispatches', 'stage-1', 'index.html'), 'utf8');
+  assert(indexHtml.includes('"CollectionPage"'));
+  assert(indexHtml.includes('"ItemList"'));
+  assert(indexHtml.includes('property="og:image"'));
+  assert(indexHtml.includes('class="dispatch-thumb"'));
+  assert(indexHtml.includes('<h2><a href="/dispatches/'));
+  assert(stage1Html.includes('"CollectionPage"'));
+  assert(stage1Html.includes('property="og:image"'));
+
+  // Verify Google Image Sitemap, llms.txt, llms-full.txt, robots.txt, and IndexNow key file
+  const sitemapXml = fs.readFileSync(path.join(docsDir, 'sitemap.xml'), 'utf8');
+  assert(sitemapXml.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
+  assert(sitemapXml.includes('<image:image>'));
+  assert(sitemapXml.includes('<image:loc>https://b.jaysha.ws/images/sample-strip.png</image:loc>'));
+
+  const llmsTxt = fs.readFileSync(path.join(docsDir, 'llms.txt'), 'utf8');
+  const llmsFullTxt = fs.readFileSync(path.join(docsDir, 'llms-full.txt'), 'utf8');
+  assert(llmsTxt.includes('# The Triviality Register'));
+  assert(llmsTxt.includes('/dispatches/pilot-01-stage-1/'));
+  assert(llmsFullTxt.includes('Comic Plate:'));
+
+  const robotsTxt = fs.readFileSync(path.join(docsDir, 'robots.txt'), 'utf8');
+  assert(robotsTxt.includes('Allow: /comics/'));
+  assert(robotsTxt.includes('Allow: /llms.txt'));
+
+  const indexNowKey = fs.readFileSync(path.join(docsDir, '07f9760a12db3147117f5ce11f69c1d0.txt'), 'utf8').trim();
+  assert.strictEqual(indexNowKey, '07f9760a12db3147117f5ce11f69c1d0');
+
+  console.log('✅ Platform markdown, XSS, 5-stage archive, pagination & SEO artifact tests passed!');
 } finally {
   fs.rmSync(tmpRoot, { recursive: true, force: true });
 }

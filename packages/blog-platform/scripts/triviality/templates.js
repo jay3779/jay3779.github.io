@@ -976,63 +976,112 @@ function renderDecoderPage(siteOrigin = 'https://b.jaysha.ws') {
 </html>`;
 }
 
-function renderDispatchPage(dispatch, prevDispatch, nextDispatch, siteOrigin) {
+function renderDispatchPage(dispatch, prevDispatch, nextDispatch, siteOrigin, allDispatches = []) {
   const originClean = siteOrigin.replace(/\/$/, '');
   const portableRel = `/${dispatch.url}`;
   const portableAbs = `${originClean}/${dispatch.url}`;
   const canonicalUrl = `${originClean}/${dispatch.staticPath}`;
-  const ogImage = dispatch.comicSrc
+  const hasComic = Boolean(dispatch.comicSrc);
+  const ogImage = hasComic
     ? `${originClean}${dispatch.comicSrc.startsWith('/') ? dispatch.comicSrc : `/${dispatch.comicSrc}`}`
     : `${originClean}/og-images/index.svg`;
   const safeDesc = String(dispatch.description || '').replace(/'/g, '’');
-  const pageTitle = dispatch.seoTitle || `${dispatch.title} | Field Dispatch | The Triviality Register`;
+  const safeAlt = String(dispatch.comicAlt || `${dispatch.title} — two-panel Victorian editorial comic`).replace(/'/g, '’');
+  const pageTitle = dispatch.seoTitle || `${dispatch.title} | Triviality`;
 
-  const comicHtml = dispatch.comicSrc
+  const comicHtml = hasComic
     ? `<figure class="comic-strip">
-        <img src="${sanitizeUrl(dispatch.comicSrc)}" alt="${escapeHtml(dispatch.comicAlt || dispatch.title)}" loading="lazy" decoding="async">
+        <img src="${sanitizeUrl(dispatch.comicSrc)}" alt="${escapeHtml(safeAlt)}" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async">
         ${dispatch.comicCaption ? `<figcaption>${escapeHtml(dispatch.comicCaption)}</figcaption>` : ''}
       </figure>`
     : '<!-- comic-strip illustration slot -->';
 
-  const jsonLd = JSON.stringify(
+  const sameStage = (allDispatches || []).filter((d) => d.slug !== dispatch.slug && d.stage === dispatch.stage);
+  const otherStage = (allDispatches || []).filter((d) => d.slug !== dispatch.slug && d.stage !== dispatch.stage);
+  const related = [...sameStage, ...otherStage].slice(0, 3);
+  const relatedHtml = related.length
+    ? `<section class="related-dispatches" aria-labelledby="related-heading" style="margin-block-start:1.75rem;padding-block-start:1.25rem;border-block-start:1px solid var(--divider-color);">
+        <h2 id="related-heading" style="font-size:1.05rem;margin-block-end:0.65rem;">More dispatches</h2>
+        <ul style="padding-inline-start:1.2rem;display:grid;gap:0.45rem;font-size:0.9rem;">
+          ${related
+            .map(
+              (r) =>
+                `<li><a href="/${escapeHtml(r.staticPath)}">${escapeHtml(r.title)}</a> — <span style="color:var(--text-placeholder-color);">${escapeHtml(r.stageLabel)}</span></li>`
+            )
+            .join('\n          ')}
+        </ul>
+      </section>`
+    : '';
+
+  const graph = [
     {
-      '@context': 'https://schema.org',
-      '@graph': [
+      '@type': ['Article', 'ComicStory'],
+      '@id': `${canonicalUrl}#dispatch`,
+      headline: dispatch.title,
+      description: safeDesc,
+      inLanguage: 'en-GB',
+      datePublished: dispatch.date,
+      dateModified: dispatch.dateModified || dispatch.date,
+      url: canonicalUrl,
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+      image: hasComic ? { '@id': `${canonicalUrl}#comic` } : ogImage,
+      character: ['Lady Bracknall', 'Jack (Ernest)'],
+      keywords: [
+        dispatch.stageLabel,
+        dispatch.theme,
+        'Lady Bracknall',
+        'Jack (Ernest)',
+        'The Importance of Being Earnest',
+        'The Psychology of Triviality',
+        'regulatory complaint satire',
+      ],
+      isPartOf: { '@type': 'Blog', '@id': `${originClean}/#blog`, name: 'The Triviality Register' },
+      author: { '@type': 'Organization', name: 'The Triviality Register', url: `${originClean}/` },
+      publisher: { '@type': 'Organization', name: 'The Triviality Register', url: `${originClean}/` },
+      about: [
+        { '@type': 'Thing', name: 'Regulatory complaint handling' },
+        { '@type': 'CreativeWork', name: 'The Importance of Being Earnest', author: 'Oscar Wilde', datePublished: '1895' },
+        { '@type': 'Article', name: BURTON_SOURCE.title, url: BURTON_SOURCE.url },
+      ],
+      citation: BURTON_SOURCE.url,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${originClean}/` },
+        { '@type': 'ListItem', position: 2, name: 'Dispatches', item: `${originClean}/dispatches/` },
         {
-          '@type': 'Article',
-          headline: dispatch.title,
-          description: safeDesc,
-          datePublished: dispatch.date,
-          url: canonicalUrl,
-          mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
-          image: ogImage,
-          author: { '@type': 'Organization', name: 'The Triviality Register', url: `${originClean}/` },
-          publisher: { '@type': 'Organization', name: 'The Triviality Register', url: `${originClean}/` },
-          about: BURTON_SOURCE.title,
-          citation: BURTON_SOURCE.url,
+          '@type': 'ListItem',
+          position: 3,
+          name: dispatch.stageLabel,
+          item: `${originClean}/dispatches/stage-${dispatch.stage}/`,
         },
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: `${originClean}/` },
-            { '@type': 'ListItem', position: 2, name: 'Field dispatches', item: `${originClean}/dispatches/` },
-            {
-              '@type': 'ListItem',
-              position: 3,
-              name: `Stage ${dispatch.stage}: ${dispatch.stageLabel}`,
-              item: `${originClean}/dispatches/stage-${dispatch.stage}/`,
-            },
-            { '@type': 'ListItem', position: 4, name: dispatch.title, item: canonicalUrl },
-          ],
-        },
+        { '@type': 'ListItem', position: 4, name: dispatch.title, item: canonicalUrl },
       ],
     },
-    null,
-    2
-  ).replace(/</g, '\\u003c');
+  ];
+
+  if (hasComic) {
+    graph.push({
+      '@type': 'ImageObject',
+      '@id': `${canonicalUrl}#comic`,
+      url: ogImage,
+      contentUrl: ogImage,
+      width: 1200,
+      height: 675,
+      encodingFormat: 'image/webp',
+      name: `${dispatch.title} — Two-Panel Comic Plate`,
+      caption: safeAlt,
+      representativeOfPage: true,
+      creditText: 'The Triviality Register',
+      creator: { '@type': 'Organization', name: 'The Triviality Register', url: `${originClean}/` },
+    });
+  }
+
+  const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2).replace(/</g, '\\u003c');
 
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1042,13 +1091,22 @@ function renderDispatchPage(dispatch, prevDispatch, nextDispatch, siteOrigin) {
   <title>${escapeHtml(pageTitle)}</title>
   <link rel="me" href="https://w.jaysha.ws">
   <meta name="description" content="${escapeHtml(safeDesc)}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
+  <meta property="og:site_name" content="The Triviality Register">
   <meta property="og:title" content="${escapeHtml(pageTitle)}">
   <meta property="og:description" content="${escapeHtml(safeDesc)}">
   <meta property="og:url" content="${escapeHtml(canonicalUrl)}">
   <meta property="og:image" content="${escapeHtml(ogImage)}">
+  ${hasComic ? `<meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="675">\n  <meta property="og:image:type" content="image/webp">\n  <meta property="og:image:alt" content="${escapeHtml(safeAlt)}">` : ''}
   <meta property="og:type" content="article">
+  <meta property="article:section" content="${escapeHtml(dispatch.stageLabel)}">
+  <meta property="article:published_time" content="${escapeHtml(dispatch.date)}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtml(pageTitle)}">
+  <meta name="twitter:description" content="${escapeHtml(safeDesc)}">
+  <meta name="twitter:image" content="${escapeHtml(ogImage)}">
+  <meta name="twitter:image:alt" content="${escapeHtml(safeAlt)}">
   <link rel="stylesheet" href="/styles.css">
   <script type="application/ld+json">${jsonLd}</script>
 </head>
@@ -1076,6 +1134,8 @@ function renderDispatchPage(dispatch, prevDispatch, nextDispatch, siteOrigin) {
       <div class="prose dispatch-dialogue">
         ${dispatch.html}
       </div>
+
+      ${relatedHtml}
 
       <aside class="portable-box" aria-label="Companion essay and portable edition">
         <div>
@@ -1134,17 +1194,77 @@ function renderDispatchesIndexPage(
     ),
   ].join('\n          ');
 
+  const stageDescriptions = {
+    0: 'Illustrated Victorian two-panel comics and Wildean dialogues featuring Lady Bracknall and Jack (Ernest) at modern regulatory complaint desks.',
+    1: 'Triage desk dispatches: two-panel Victorian comics and Lady Bracknall dialogues where form, prefixes, and brochures outweigh statutory substance.',
+    2: 'Review request dispatches: polite queues, semantic detours, and fruit-juice deflections featuring Lady Bracknall and Jack (Ernest), with comic plates.',
+    3: 'Review rejection dispatches: chalk-line remit splits and thematic oversight urns in illustrated Lady Bracknall and Jack (Ernest) two-panel comics.',
+    4: 'Legal escalation dispatches: yesterday’s separation assurances overturned once escalation bites — illustrated Lady Bracknall and Jack (Ernest) scenes.',
+    5: 'Disciplined response dispatches: Jack answers institutional absurdity with calm, unadorned records — illustrated two-panel Victorian comic vignettes.',
+  };
+  const pageTitle = stageMeta ? `${stageMeta.label} Dispatches | Triviality` : 'Illustrated Dispatches | The Triviality Register';
+  const pageDesc = stageDescriptions[activeStage] || stageDescriptions[0];
+  const heroComic = dispatches.find((d) => d.comicSrc);
+  const ogImage = heroComic
+    ? `${originClean}${heroComic.comicSrc.startsWith('/') ? heroComic.comicSrc : `/${heroComic.comicSrc}`}`
+    : `${originClean}/og-images/index.svg`;
+  const ogAlt = heroComic ? heroComic.comicAlt || heroComic.title : 'The Triviality Register illustrated dispatches';
+
+  const indexJsonLd = JSON.stringify(
+    {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'CollectionPage',
+          '@id': `${canonicalUrl}#collection`,
+          url: canonicalUrl,
+          name: pageTitle,
+          description: pageDesc,
+          inLanguage: 'en-GB',
+          isPartOf: { '@type': 'WebSite', '@id': `${originClean}/#website` },
+          mainEntity: {
+            '@type': 'ItemList',
+            numberOfItems: dispatches.length,
+            itemListElement: dispatches.map((d, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              url: `${originClean}/${d.staticPath}`,
+              name: d.title,
+              image: d.comicSrc ? `${originClean}${d.comicSrc}` : undefined,
+            })),
+          },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${originClean}/` },
+            { '@type': 'ListItem', position: 2, name: 'Dispatches', item: `${originClean}/dispatches/` },
+            ...(stageMeta
+              ? [{ '@type': 'ListItem', position: 3, name: stageMeta.label, item: canonicalUrl }]
+              : []),
+          ],
+        },
+      ],
+    },
+    null,
+    2
+  ).replace(/</g, '\\u003c');
+
   const cardsHtml = dispatches.length
     ? dispatches
         .map((d) => {
           const portableAbs = `${originClean}/${d.url}`;
+          const thumbHtml = d.comicSrc
+            ? `<a class="dispatch-thumb-link" href="/${escapeHtml(d.staticPath)}"><img class="dispatch-thumb" src="${sanitizeUrl(d.comicSrc)}" alt="${escapeHtml(d.comicAlt || d.title)}" width="600" height="338" loading="lazy" decoding="async"></a>`
+            : '';
           return `<article class="essay-entry node-card">
         <div class="node-top">
           <a class="essay-theme" href="${sanitizeUrl(d.anchorEssayUrl)}">${escapeHtml(d.stageLabel)}</a>
           <span class="node-code"><time datetime="${escapeHtml(d.date)}">${escapeHtml(d.date)}</time> · ${d.compressedSize}B</span>
         </div>
-        <h3><a href="/${escapeHtml(d.staticPath)}">${escapeHtml(d.title)}</a></h3>
-        ${d.subtitle ? `<p class="essay-summary">${escapeHtml(d.subtitle)}</p>` : ''}
+        ${thumbHtml}
+        <h2><a href="/${escapeHtml(d.staticPath)}">${escapeHtml(d.title)}</a></h2>
+        ${d.description ? `<p class="essay-summary">${escapeHtml(d.description)}</p>` : ''}
         <div class="essay-actions">
           <a class="menu-item btn-solid" href="/${escapeHtml(d.staticPath)}">Read</a>
           <a class="menu-item" href="/${escapeHtml(d.url)}">Portable</a>
@@ -1169,17 +1289,31 @@ function renderDispatchesIndexPage(
       : '';
 
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
-  <title>${escapeHtml(heading)} | The Triviality Register</title>
+  <title>${escapeHtml(pageTitle)}</title>
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
-  <meta name="description" content="Pseudonymised Stage 1–5 field dispatches contrasting institutional triviality against earnestness, calibrated to The Triviality Register essays.">
+  <meta name="description" content="${escapeHtml(pageDesc)}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:site_name" content="The Triviality Register">
+  <meta property="og:title" content="${escapeHtml(pageTitle)}">
+  <meta property="og:description" content="${escapeHtml(pageDesc)}">
+  <meta property="og:url" content="${escapeHtml(canonicalUrl)}">
+  <meta property="og:image" content="${escapeHtml(ogImage)}">
+  ${heroComic ? `<meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="675">\n  <meta property="og:image:type" content="image/webp">\n  <meta property="og:image:alt" content="${escapeHtml(ogAlt)}">` : ''}
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtml(pageTitle)}">
+  <meta name="twitter:description" content="${escapeHtml(pageDesc)}">
+  <meta name="twitter:image" content="${escapeHtml(ogImage)}">
+  <meta name="twitter:image:alt" content="${escapeHtml(ogAlt)}">
   <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">${indexJsonLd}</script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to dispatches</a>

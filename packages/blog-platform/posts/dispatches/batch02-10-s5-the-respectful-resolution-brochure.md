@@ -1,6 +1,8 @@
 ---
 slug: batch02-10-s5-the-respectful-resolution-brochure
 title: "The Respectful Resolution Brochure"
+seoTitle: "The Respectful Resolution Brochure | Triviality"
+description: "Lady Bracknall unveils an illuminated Respectful Resolution poster; Jack places it calmly opposite his tabbed chronology ledger — illustrated dispatch."
 subtitle: ""
 date: 2026-12
 stage: 5

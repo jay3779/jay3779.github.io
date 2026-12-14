@@ -1,6 +1,8 @@
 ---
 slug: pilot-04-s2-twelve-weeks-without-a-timescale
 title: "Twelve Weeks for an Emergency"
+seoTitle: "Twelve Weeks for an Emergency | Triviality"
+description: "Jack files an urgent workplace-safety notice while Lady Bracknall pours tea over a twelve-week backlog — illustrated two-panel Victorian satire dispatch."
 subtitle: ""
 date: 2026-12
 stage: 2

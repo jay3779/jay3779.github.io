@@ -1,6 +1,8 @@
 ---
 slug: pilot-03-s2-eight-weeks-of-radio-silence
 title: "Eight Weeks Beside the Fruit Juice"
+seoTitle: "Eight Weeks Beside the Fruit Juice | Triviality"
+description: "A polite smile, an eight-week review queue, and a warning that further letters will go unanswered — Lady Bracknall and Jack in a two-panel comic dispatch."
 subtitle: ""
 date: 2026-12
 stage: 2

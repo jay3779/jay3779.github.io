@@ -24,6 +24,26 @@ const DOCS_DIR = path.join(PKG_ROOT, 'docs');
 const COMICS_SRC_DIR = path.join(PKG_ROOT, 'comics');
 const STYLES_SRC = path.join(__dirname, 'triviality', 'styles.css');
 const DISPATCHES_PER_PAGE = 24;
+const INDEXNOW_KEY = '07f9760a12db3147117f5ce11f69c1d0';
+
+function escapeXml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function deriveDispatchDescription(body, title) {
+  const plain = String(body || '')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\*([^*]+)\*/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!plain) return `${title} — Lady Bracknall and Jack (Ernest) illustrated two-panel comic dispatch.`;
+  return plain.length <= 155 ? plain : `${plain.slice(0, 152).replace(/\s+\S*$/, '')}…`;
+}
 
 function getSiteOrigin() {
   return process.env.TRIVIALITY_BLOG_ORIGIN || process.env.ITTY_BLOG_SITE_ORIGIN || 'https://b.jaysha.ws';
@@ -90,10 +110,11 @@ function loadDispatches(dispatchesDir = DISPATCHES_DIR) {
     return {
       slug,
       title,
-      seoTitle: data.seoTitle || `${title} | Field Dispatch | The Triviality Register`,
+      seoTitle: data.seoTitle || `${title} | Triviality`,
       subtitle: data.subtitle || '',
-      description: data.description || data.subtitle || `${stageMeta.label} field dispatch grounded in Burton (2026) and Wilde (1895).`,
+      description: data.description || data.subtitle || deriveDispatchDescription(body, title),
       date: data.date || getTodayIso().slice(0, 7),
+      dateModified: data.dateModified || getTodayIso(),
       stage: stageNum,
       stageSlug: data.stageSlug || stageMeta.slug,
       stageLabel: data.stageLabel || stageMeta.label,
@@ -260,29 +281,87 @@ function buildIndex(options = {}) {
     const nextD = idx < dispatches.length - 1 ? dispatches[idx + 1] : null;
     fs.writeFileSync(
       path.join(dDir, 'index.html'),
-      renderDispatchPage(dispatch, prevD, nextD, siteOrigin),
+      renderDispatchPage(dispatch, prevD, nextD, siteOrigin, dispatches),
       'utf8'
     );
   });
 
-  // Clean canonical URLs in sitemap.xml
-  const urls = [
-    `${siteOrigin}/`,
-    ...posts.map((p) => `${siteOrigin}/${p.staticPath}`),
-    `${siteOrigin}/dispatches/`,
-    ...DISPATCH_STAGES.map((st) => `${siteOrigin}/dispatches/stage-${st.stage}/`),
-    ...dispatches.map((d) => `${siteOrigin}/${d.staticPath}`),
+  // Google Image Sitemap XML (canonical URLs + comic ImageObject entries)
+  const urlEntries = [
+    `  <url><loc>${escapeXml(`${siteOrigin}/`)}</loc><lastmod>${lastMod}</lastmod></url>`,
+    ...posts.map(
+      (p) => `  <url><loc>${escapeXml(`${siteOrigin}/${p.staticPath}`)}</loc><lastmod>${lastMod}</lastmod></url>`
+    ),
+    `  <url><loc>${escapeXml(`${siteOrigin}/dispatches/`)}</loc><lastmod>${lastMod}</lastmod></url>`,
+    ...DISPATCH_STAGES.map(
+      (st) => `  <url><loc>${escapeXml(`${siteOrigin}/dispatches/stage-${st.stage}/`)}</loc><lastmod>${lastMod}</lastmod></url>`
+    ),
+    ...dispatches.map((d) => {
+      const loc = `${siteOrigin}/${d.staticPath}`;
+      const imgBlock = d.comicSrc
+        ? `\n    <image:image>\n      <image:loc>${escapeXml(`${siteOrigin}${d.comicSrc}`)}</image:loc>\n      <image:title>${escapeXml(`${d.title} — Two-Panel Comic Plate`)}</image:title>\n      <image:caption>${escapeXml(d.comicAlt || d.description)}</image:caption>\n    </image:image>\n  `
+        : '';
+      return `  <url><loc>${escapeXml(loc)}</loc><lastmod>${lastMod}</lastmod>${imgBlock}</url>`;
+    }),
   ];
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-    .map((u) => `  <url><loc>${u}</loc><lastmod>${lastMod}</lastmod></url>`)
-    .join('\n')}\n</urlset>\n`;
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urlEntries.join('\n')}\n</urlset>\n`;
   fs.writeFileSync(path.join(docsDir, 'sitemap.xml'), sitemap, 'utf8');
+
+  // GEO / AI Search files: llms.txt & llms-full.txt
+  const llmsLines = [
+    '# The Triviality Register',
+    '',
+    '> Regulatory complaint handling examined through Neel Burton’s *The Psychology of Triviality* (2026) and Oscar Wilde’s *The Importance of Being Earnest* (1895): five pillar essays and illustrated two-panel Victorian comic dispatches featuring Lady Bracknall and Jack (Ernest).',
+    '',
+    '## Pillar Essays',
+    ...posts.map((p) => `- [${p.title}](${siteOrigin}/${p.staticPath}): ${p.description}`),
+    '',
+    '## Stage Archives',
+    `- [All Illustrated Dispatches](${siteOrigin}/dispatches/): Browse all ${dispatches.length} two-panel Victorian comic dispatches.`,
+    ...DISPATCH_STAGES.map(
+      (st) => `- [${st.label}](${siteOrigin}/dispatches/stage-${st.stage}/): Companion dispatches to ${st.anchorTitle}.`
+    ),
+    '',
+    '## Illustrated Dispatches & Comic Plates',
+    ...dispatches.map(
+      (d) =>
+        `- [${d.title}](${siteOrigin}/${d.staticPath}): ${d.description}${d.comicSrc ? ` (Comic plate: ${siteOrigin}${d.comicSrc})` : ''}`
+    ),
+    '',
+    '## Optional',
+    `- [XML Image Sitemap](${siteOrigin}/sitemap.xml): Canonical URLs and 1200x675 WebP comic plate image sitemap.`,
+    `- [Full Text Edition](${siteOrigin}/llms-full.txt): Unabridged Markdown text of all pillar essays and illustrated dispatches.`,
+    '',
+  ];
+  fs.writeFileSync(path.join(docsDir, 'llms.txt'), llmsLines.join('\n'), 'utf8');
+
+  const llmsFullLines = [
+    '# The Triviality Register — Full Text Edition',
+    '',
+    '> Complete text of all pillar essays and illustrated Lady Bracknall / Jack (Ernest) dispatches hosted at https://b.jaysha.ws/.',
+    '',
+    ...posts.flatMap((p) => [`## Essay: ${p.title}`, `URL: ${siteOrigin}/${p.staticPath}`, '', p.markdown, '']),
+    ...dispatches.flatMap((d) => [
+      `## Dispatch: ${d.title} (${d.stageLabel})`,
+      `URL: ${siteOrigin}/${d.staticPath}`,
+      ...(d.comicSrc ? [`Comic Plate: ${siteOrigin}${d.comicSrc}`, `Comic Alt: ${d.comicAlt}`] : []),
+      '',
+      d.markdown,
+      '',
+    ]),
+  ];
+  fs.writeFileSync(path.join(docsDir, 'llms-full.txt'), llmsFullLines.join('\n'), 'utf8');
+
+  // IndexNow verification key file
+  fs.writeFileSync(path.join(docsDir, `${INDEXNOW_KEY}.txt`), `${INDEXNOW_KEY}\n`, 'utf8');
 
   const robots = [
     'User-agent: *',
     'Allow: /',
     'Allow: /posts/',
     'Allow: /dispatches/',
+    'Allow: /comics/',
+    'Allow: /llms.txt',
     'Disallow: /decoder.html',
     'Disallow: /generate-test-url.html',
     'Disallow: /test-index.html',

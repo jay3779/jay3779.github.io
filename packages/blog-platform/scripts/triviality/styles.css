@@ -915,6 +915,29 @@
     text-align: center;
   }
 
+  .dispatch-thumb-link {
+    display: block;
+    margin-block: 0.55rem 0.65rem;
+    padding: 0.35rem;
+    background-color: #122523;
+    border: 1px solid rgba(204, 162, 72, 0.48);
+    border-radius: 4px;
+  }
+
+  .dispatch-thumb {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+
+  .essay-entry h2 {
+    font-size: 1.1rem;
+    margin-block: 0.25rem 0.4rem;
+  }
+
   .dispatch-stage-nav {
     display: flex;
     flex-wrap: wrap;

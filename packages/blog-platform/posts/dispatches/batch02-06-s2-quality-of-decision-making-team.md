@@ -1,6 +1,8 @@
 ---
 slug: batch02-06-s2-quality-of-decision-making-team
 title: "The Quality of Decision Making Team"
+seoTitle: "The Quality of Decision Making Team | Triviality"
+description: "Lady Bracknall bows beneath a brass plaque thanking Jack for pausing outside the courthouse steps while offering no review date — illustrated dispatch."
 subtitle: ""
 date: 2026-12
 stage: 2

@@ -1,6 +1,8 @@
 ---
 slug: pilot-09-s5-holding-email-and-rulebook-link
 title: "The Public Rulebook Card"
+seoTitle: "The Public Rulebook Card | Triviality"
+description: "Jack lays an unanswered statutory checklist flat on the mahogany desk; Lady Bracknall slides across a tiny calling card reading Public Rulebook."
 subtitle: ""
 date: 2026-12
 stage: 5

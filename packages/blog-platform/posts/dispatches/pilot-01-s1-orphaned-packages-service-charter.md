@@ -1,6 +1,8 @@
 ---
 slug: pilot-01-s1-orphaned-packages-service-charter
 title: "Orphaned Packages and the Service Charter"
+seoTitle: "Orphaned Packages and the Service Charter | Triviality"
+description: "Lady Bracknall commends the Service Charter while Jack's evidence bundle vanishes from the reference — a two-panel Victorian comic and triage dialogue."
 subtitle: ""
 date: 2026-12
 stage: 1

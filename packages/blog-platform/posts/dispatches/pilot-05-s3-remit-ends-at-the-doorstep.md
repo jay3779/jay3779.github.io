@@ -1,6 +1,8 @@
 ---
 slug: pilot-05-s3-remit-ends-at-the-doorstep
 title: "Remit Ends at the Doorstep"
+seoTitle: "Remit Ends at the Doorstep | Triviality"
+description: "Lady Bracknall draws a chalk line between employment relations and law the moment a dispute turns serious — Jack and Lady Bracknall comic and dialogue."
 subtitle: ""
 date: 2026-12
 stage: 3

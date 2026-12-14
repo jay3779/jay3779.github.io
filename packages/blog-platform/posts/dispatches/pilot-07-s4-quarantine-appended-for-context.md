@@ -1,6 +1,8 @@
 ---
 slug: pilot-07-s4-quarantine-appended-for-context
 title: "Appended for Context Only"
+seoTitle: "Appended for Context Only | Triviality"
+description: "Despite a framed certificate of strict separation, Lady Bracknall pins two dossiers together for context only — two-panel Victorian comic and dialogue."
 subtitle: ""
 date: 2026-12
 stage: 4

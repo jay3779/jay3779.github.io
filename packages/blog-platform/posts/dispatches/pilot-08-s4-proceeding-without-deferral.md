@@ -1,6 +1,8 @@
 ---
 slug: pilot-08-s4-proceeding-without-deferral
 title: "Proceeding at One O'Clock"
+seoTitle: "Proceeding at One O'Clock | Triviality"
+description: "Lady Bracknall turns Jack's earlier request for separate tracks into grounds to proceed in his absence at 13:00 — illustrated two-panel comic dispatch."
 subtitle: ""
 date: 2026-12
 stage: 4

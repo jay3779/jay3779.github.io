@@ -1,0 +1,395 @@
+# The Triviality Register — Full Text Edition
+
+> Complete text of all pillar essays and illustrated Lady Bracknall / Jack (Ernest) dispatches hosted at https://b.jaysha.ws/.
+
+## Essay: Lady Bracknell at the Triage Desk
+URL: https://b.jaysha.ws/posts/lady-bracknell-at-the-triage-desk/
+
+Neel Burton opens *The Psychology of Triviality* with a warning that any person who has ever filed a regulatory complaint will recognise immediately: *"Few people nowadays can afford to be trivial."*
+
+Yet spend ten minutes reading closure letters from public-sector complaint desks, professional regulators, or ombudsman triage units, and you encounter a curious paradox. Complainants cannot afford to be trivial—one misplaced date or slightly sharp adverb can sink a file—while the institutions adjudicating them elevate triviality into an entire governing philosophy.
+
+> My nephew, you seem to be displaying signs of triviality.
+> — Lady Bracknell in Oscar Wilde's *The Importance of Being Earnest* (1895), cited by Neel Burton (2026)
+
+As Burton notes, Lady Bracknell treats triviality *"as if it were a medical symptom or moral disease, even though her own values could not be shallower (as epitomised by the famous handbag line)."* Wilde built his comic engine on inverting that solemnity: **treating trivial things seriously and serious things trivially**.
+
+## The Bureaucratic Mirror
+
+Regulatory complaint handling performs the exact same inversion, only without Wilde's wit.
+
+1. **Treating trivial things seriously:** Complaint-triage letters routinely devote three careful paragraphs to whether a complainant attached a PDF instead of a Word document, exceeded a house word-count preference, copied an extra inbox, or used phrasing deemed "unhelpful."
+2. **Treating serious things trivially:** In the closing sentence of the very same letter, a documented breach of statutory inquiry duties, an omitted mandatory risk assessment, or an unverified clinical delegation is waved away as "an operational matter," "out of remit," or "noted for service improvement."
+
+In Wilde's drawing room, Lady Bracknell's horror at "signs of triviality" is funny because the audience can see the shallowness of her status rules. At a regulatory triage desk, the same pathology framing is used as a gatekeeping screen: by diagnosing the *manner* of the complaint as defective, the handler never has to touch the *substance* of the breach.
+
+## How to Defuse the Handbag Standard
+
+Burton reminds us why Wilde's inversion stings: it exposes how fragile pompous authority really is when its own yardstick is held up to the light. You do not defeat a Bracknell triage desk by matching its pomposity, nor by mocking it. You defeat it by refusing to argue about the handbag:
+
+- Answer every procedural quibble in one dry sentence and move straight back to the dated statutory obligation.
+- Put the institutional inversion side by side on a single page: the trivial formatting point the handler investigated versus the statutory duty the handler left unanswered.
+- Let the contrast speak in plain verbs. When the record shows that a regulator policed punctuation while ignoring a statutory breach, the absurdity registers without a single sarcastic word from the complainant.
+
+Read Neel Burton's source essay: [The Psychology of Triviality](https://www.psychologytoday.com/us/blog/ataraxia/202611/the-psychology-of-triviality). Continue the series in [The Three Weapons of Institutional Subversion](/posts/three-weapons-of-subversion/) and [The Delayed Sting](/posts/delayed-sting-vulnerable-backlash/).
+
+## Essay: The Three Weapons of Institutional Subversion
+URL: https://b.jaysha.ws/posts/three-weapons-of-subversion/
+
+In *The Psychology of Triviality*, Neel Burton explains why triviality is never mere slapstick. It is structurally subversive for three distinct reasons: **it disrupts expectations, strips away authority, and creates uncertainty.**
+
+> Open hostility gives people a clear target at which to shoot back. Triviality, on the other hand, leaves them wondering whether you are joking, mocking them, or simply being daft. And how do you argue with someone who refuses to take you seriously?
+> — Neel Burton, *The Psychology of Triviality* (Psychology Today, December 2026)
+
+Burton analyses this triad as an instrument used by a nimble outsider against Victorian earnestness. Look closely at modern regulatory complaint handling, however, and you discover that large bureaucracies have inverted all three mechanisms into defensive armour.
+
+## 1. Disrupting Expectations of Gravity
+
+A citizen or whistleblower arrives at a regulator expecting a breach of statutory duty to be met with matching weight. Instead, the response arrives as a light, breezy administrative template: *"Thank you for bringing this to our attention. We have logged your comments and closed this enquiry."* That tonal mismatch breaks the unspoken civic contract just as surely as a flippant drawing-room quip—catching the complainant off balance before a single fact is tested.
+
+## 2. Stripping Away Standing
+
+Burton observes that treating a serious convention trivially exposes its fragility. In complaint handling, the direction reverses: by reframing a statutory disclosure as "personal dissatisfaction" or "customer feedback," the gatekeeper strips the complainant of public-interest standing and shrinks a governance failure into an interpersonal gripe.
+
+## 3. Creating Ambiguity That Denies a Target
+
+This is the sharpest mechanism of all. An explicit refusal citing a statutory clause gives an aggrieved citizen a clean target for internal review, ombudsman escalation, or public-law challenge. By contrast, a vague assurance that *"your feedback will inform future thematic monitoring"* is neither a formal rejection nor an investigation. How do you appeal a decision that insists it is not a refusal?
+
+## Restoring a Clear Target
+
+When a complaint body uses polite ambiguity to evade review, the disciplined response is to strip away the fog without raising your voice:
+
+1. **Name the binary choice:** Ask explicitly whether the letter constitutes a formal decision to decline statutory investigation, and request the date and authority of that decision.
+2. **Separate feedback from statutory jurisdiction:** Place on record that the submission is a formal complaint or regulatory disclosure under the relevant statutory scheme, not optional customer feedback.
+3. **Require reasons or record their absence:** Polite ambiguity survives only when complainants reply in kind. Clear, bounded questions force either a reasoned determination or a documented refusal to decide.
+
+Explore how this boilerplate deflection plays out in practice in [Gritted-Teeth Laughter and the Fruit-Juice Pivot](/posts/gritted-teeth-laughter-fruit-juice-pivot/) and how priority inversion starts at triage in [Lady Bracknell at the Triage Desk](/posts/lady-bracknell-at-the-triage-desk/).
+
+## Essay: Gritted-Teeth Laughter and the Fruit-Juice Pivot
+URL: https://b.jaysha.ws/posts/gritted-teeth-laughter-fruit-juice-pivot/
+
+One of the sharpest vignettes in Neel Burton's *The Psychology of Triviality* takes place not in a Victorian theatre, but in a supermarket aisle. Bumping into an old friend after twenty years and opening with light triviality, Burton watches the social reflex kick in:
+
+> As they laugh, maybe you can see them inching away, or pretending to do something else. Recently, at the supermarket, I bumped into an old friend whom I hadn't seen in twenty years. When I started being trivial, he laughed while turning half away and pretending to look at fruit juice.
+> — Neel Burton, *The Psychology of Triviality* (Psychology Today, December 2026)
+
+Burton calls this *The Uncomfortable Laugh*—in French, *rire jaune*, laughter forced through gritted teeth. People are socially conditioned to smile at a light remark to avoid looking rigid or humourless, even as cognitive dissonance nudges them to edge away from an encounter they cannot neatly classify.
+
+## The Regulatory Fruit-Juice Pivot
+
+Regulatory and corporate complaint handlers perform the exact institutional equivalent of turning half away toward the fruit juice. Watch the sequence across almost any escalated file:
+
+- **The gritted-teeth smile:** *"We value openness and thank you for speaking up. Everyone in this organisation shares your commitment to high standards."*
+- **The half-turn:** *"However, because this matter touches upon local management discretion, it is not something our central team can examine directly."*
+- **Staring at the fruit juice:** *"We have forwarded your email to the general inbox for future reference and consider this matter concluded."*
+
+Notice why this manoeuvre is so effective. Nobody shouted. Nobody issued an openly hostile dismissal. On a superficial glance at a single email, the correspondence looks impeccably courteous. The complainant is left holding a bundle of polite acknowledgements while the underlying statutory failure remains completely untouched.
+
+## Why Single-Email Audits Fail
+
+If you inspect any single "fruit-juice" email in isolation, it looks harmless—just as a single awkward smile in a supermarket aisle proves nothing by itself. The pattern becomes unmistakable only when the full dated sequence is laid out in one chronology:
+
+1. **Date 1:** Primary evidence submitted with a specific statutory question.
+2. **Date 2:** Warm acknowledgement praising "speaking up" while ignoring the exhibit.
+3. **Date 3:** Signposting to a second office that refers the file straight back to the first.
+4. **Date 4:** Closure citing "no new information" despite zero primary findings ever having been made.
+
+Polite evasion relies on fragmentation. Laying the entire sequence side by side—dates, exhibits sent, and questions left unanswered—turns a row of courteous smiles into an objective record of non-inquiry.
+
+See what happens when polite deflection suddenly reverses into punitive labelling in [The Delayed Sting](/posts/delayed-sting-vulnerable-backlash/), or review the boilerplate mechanisms behind it in [The Three Weapons of Institutional Subversion](/posts/three-weapons-of-subversion/).
+
+## Essay: The Delayed Sting
+URL: https://b.jaysha.ws/posts/delayed-sting-vulnerable-backlash/
+
+Halfway through *The Psychology of Triviality*, Neel Burton's essay turns abruptly dark. Polite laughter in the moment rarely means the encounter is over. Later, when the social pressure lifts, pride stings—and the dismissal lingers far longer than an open argument ever could.
+
+> Wilde himself experienced this backlash on such a scale that it killed him. London society had applauded his wit for years, laughing yellow at his jabs. But as soon as he became vulnerable, all that pent-up resentment was turned against him.
+> — Neel Burton, *The Psychology of Triviality* (Psychology Today, December 2026)
+
+This is the single most important empirical warning in Burton's essay for anyone challenging a public authority, employer, or regulator.
+
+## The Pre-Vulnerability Illusion
+
+While a whistleblower or complainant still holds institutional standing—employed, backed by a union representative, insured, or buffered by formal credentials—organisations frequently maintain immaculate surface politeness. Emails are cordial. Appraisals remain satisfactory. Queries are met with courteous assurances that concerns are "being reviewed."
+
+Complainants often misread this pre-threshold politeness as genuine goodwill. They assume that because every earlier record looked cooperative, the institution will remain cooperative once a formal statutory complaint bites.
+
+## The Temporal Cliff
+
+Then the vulnerability threshold arrives: sick leave, medical exhaustion, withdrawal of union representation, an insurer's rate cap leaving the individual self-represented, or departure from employment. Almost overnight, the entire institutional posture inverts:
+
+- Earlier questions that drew polite acknowledgements are retroactively recast as "persistent hostility" or "breakdown in trust."
+- Routine follow-ups trigger an **Unreasonable Complainant Behaviour** restriction or a single-point-of-contact lock.
+- Post-exit correspondence shifts from warm thanks to formal warnings about adverse references or costs.
+
+## Proving the Flip Without Mind-Reading
+
+You never need to speculate about hidden resentment inside a complaint handler's head to expose a vulnerability-triggered backlash. In fact, guessing at private motives weakens your case. The proof sits entirely on the public dated paper trail:
+
+1. **Freeze the pre-threshold baseline:** Preserve every neutral appraisal, courteous acknowledgement, and written confirmation dated *before* the disclosure or vulnerability threshold.
+2. **Pinpoint the exact pivot date:** Place the last polite pre-threshold record immediately beside the first punitive post-threshold letter.
+3. **Highlight the absence of intervening misconduct:** When nothing changed in the complainant's factual conduct except the filing of a protected complaint or the loss of institutional backing, the chronological discontinuity speaks for itself.
+
+Learn how to respond without triggering a separability or conduct trap in [The Art of Disciplined Insolence](/posts/art-of-disciplined-insolence/), and see how pre-threshold politeness operates in [Gritted-Teeth Laughter and the Fruit-Juice Pivot](/posts/gritted-teeth-laughter-fruit-juice-pivot/).
+
+## Essay: The Art of Disciplined Insolence
+URL: https://b.jaysha.ws/posts/art-of-disciplined-insolence/
+
+In his final section, *The Art of Insolence*, Neel Burton refuses to glorify cheap mockery. Provocation without judgement is merely cruelty—and provocation without self-awareness invites the very backlash that destroyed Oscar Wilde.
+
+> It takes judgement to know when a shock might enlighten rather than provoke resentment. What might be serviceable in light social banter can be cruel when someone is genuinely vulnerable or distressed, or not in a position to think better thoughts. The key, I think, is to make sure that they too are enjoying themselves, and that your banter is not beyond their capacity to cope, or do better.
+> — Neel Burton, *The Psychology of Triviality* (Psychology Today, December 2026)
+
+Read alongside Burton's opening sentence—*"Few people nowadays can afford to be trivial"*—his closing section yields three hard rules for navigating regulatory complaint handling.
+
+## 1. Enforce the Vulnerability Stop-Rule Against Institutions
+
+Burton's ethical line is crystal clear: brushing someone off with casual lightness is indefensible when they are genuinely distressed or lack the capacity to cope. In regulatory and tribunal practice, that ethical boundary is backed by statutory equality and fair-hearing duties. When a complainant documents cognitive fatigue or acute distress, rigid automated triage deadlines and last-minute bundle dumps are not neutral administration—they are procedural failure.
+
+## 2. Never Confuse Snark with Leverage
+
+Here is where complainants must read Burton with ruthless honesty. In a social salon, *"an elegant absurdity can provide a kind of shock therapy"* that penetrates self-deception where dry argument fails. Inside a contested complaint or tribunal file, however, **flippant sarcasm from a self-represented complainant is a gift to the other side.**
+
+Every witty jab in an email gives a hostile respondent or weary ombudsman the exact excuse it needs to separate your *manner* from your *substance*—dismissing a serious statutory claim as unreasonable conduct. The only shock therapy that works in a regulatory dossier is **dry, understated documentary juxtaposition**: quoting the regulator's own published standard directly beneath the regulator's own contradictory closure letter, with zero editorial heat.
+
+## 3. Turn Triviality Onto Yourself (Candid Self-Triage)
+
+Burton saves his highest praise for *"the ability to treat yourself trivially."* Translated out of salon banter and into complaint strategy, this means **unsentimental self-triage**:
+
+- Drop weak side-arguments before they dilute your strongest statutory breach.
+- Walk away cleanly from hopeless, out-of-time procedural cul-de-sacs instead of defending every past email as sacred.
+- Keep your correspondence short enough that an independent reader can verify the core failure in five minutes.
+
+When you strip away both bureaucratic solemnity and your own defensive ego, only the dated record remains—and against a clean record, trivial evasion has nowhere left to hide.
+
+Revisit the opening diagnosis in [Lady Bracknell at the Triage Desk](/posts/lady-bracknell-at-the-triage-desk/) or examine why vulnerability triggers punitive shifts in [The Delayed Sting](/posts/delayed-sting-vulnerable-backlash/).
+
+## Dispatch: We Call This Stage 'Triage' (Triage desk)
+URL: https://b.jaysha.ws/dispatches/batch02-01-s1-we-call-this-triage/
+Comic Plate: https://b.jaysha.ws/comics/batch02-01-s1-we-call-this-triage.webp
+Comic Alt: Two-panel Victorian editorial cartoon: Jack delivers a tall stack of safety records; Lady Bracknall points with a silver pointer to a framed dictionary definition reading Triage.
+
+"When a new referral reaches our drawing room," writes **Lady Bracknall**, setting single inverted commas carefully around the noun, "we look at the papers to see whether an inquiry need be opened at all. We call this stage of the proceedings *'triage'*. Pray quote your reference number whenever you address us."
+
+**Jack (Ernest)** glances at the thick dossier he delivered a month earlier. "I am familiar with the word, Lady Bracknall. I had rather hoped to hear what you made of the evidence inside."
+
+"One thing at a time, Jack. First one masters the vocabulary; only in an unusually brisk season does one read the enclosure."
+
+## Dispatch: Unable to Open the Attachment (Triage desk)
+URL: https://b.jaysha.ws/dispatches/batch02-02-s1-unable-to-open-the-attachment/
+Comic Plate: https://b.jaysha.ws/comics/batch02-02-s1-unable-to-open-the-attachment.webp
+Comic Alt: Two-panel Victorian editorial cartoon: Lady Bracknall holds a sealed envelope at arm's length with a lorgnette; behind her desk a banner announces Subscribe to Our Latest News and Updates.
+
+"Thank you for your email, Jack," writes **Lady Bracknall**. "Please be advised that we are unable to open the attachment. To receive our latest news and updates straight to your inbox, do visit our website."
+
+"Which part refused to open, Lady Bracknall?" asks **Jack (Ernest)**, resending the plain document by return.
+
+"That is scarcely a matter for the front desk, Jack. The newsletter, however, opens effortlessly in every modern parlour."
+
+## Dispatch: Case Numbers Beginning With Six (Triage desk)
+URL: https://b.jaysha.ws/dispatches/batch02-03-s1-case-numbers-beginning-with-six/
+Comic Plate: https://b.jaysha.ws/comics/batch02-03-s1-case-numbers-beginning-with-six.webp
+Comic Alt: Two-panel Victorian editorial cartoon: a grand doorway reads 24 Welcome by Post; Lady Bracknall directs Jack toward a tiny locked cellar hatch painted with a 6.
+
+"All emails sent to this address will be dealt with, though we cannot say when," begins **Lady Bracknall** with serene impartiality. "However, where a case number begins with the figure *6*, we can take no action upon emailed correspondence; it must enter by the online portal. Where a case number begins with *24*, email is received in the normal manner."
+
+**Jack (Ernest)** inspects the heading of his own letter. "So the admissibility of my message depends entirely upon its first digit?"
+
+"In good society, Jack, everything depends upon one's opening figure. A *24* may call at the front door; a *6* must use the tradesmen's portal."
+
+## Dispatch: What Do You Mean by 'Satisfactory'? (Review request)
+URL: https://b.jaysha.ws/dispatches/batch02-04-s2-what-do-you-mean-by-satisfactory/
+Comic Plate: https://b.jaysha.ws/comics/batch02-04-s2-what-do-you-mean-by-satisfactory.webp
+Comic Alt: Two-panel Victorian editorial cartoon: Lady Bracknall holds a teacup and notepad titled Semantics; Jack points calmly to an empty gilded frame labelled Scope of Authority.
+
+"I have been assigned to examine your complaint," writes **Lady Bracknall**, resting her fountain pen lightly against her chin. "Before I begin, I observe you wrote that you would escalate unless a *'satisfactory solution'* were found. Might you share with me what you mean by a satisfactory solution?"
+
+**Jack (Ernest)** replies in two dry lines. "Before I define the adjective, Lady Bracknall, I have asked your director to confirm what authority your office actually holds to provide a solution at all."
+
+**Lady Bracknall** smiles faintly and inspects the wallpaper. "A philosophical temperament, Jack, is always so much easier to discuss than jurisdiction."
+
+## Dispatch: An Absence Review in Place of an Appeal (Review request)
+URL: https://b.jaysha.ws/dispatches/batch02-05-s2-an-absence-review-in-place-of-an-appeal/
+Comic Plate: https://b.jaysha.ws/comics/batch02-05-s2-an-absence-review-in-place-of-an-appeal.webp
+Comic Alt: Two-panel Victorian editorial cartoon: Jack holds a pocket-watch labelled Appeal Deadline; Lady Bracknall waves an embossed card reading Routine Absence Tea.
+
+"I have a pressing, time-sensitive appeal deadline before the disciplinary track opens," writes **Jack (Ernest)**, enclosing the papers. "Could you kindly advise before the window closes?"
+
+"Your employer has been in touch regarding another long-term absence review meeting," replies **Lady Bracknall** with effortless courtesy. "Do confirm whether you would like someone to sit beside you for that."
+
+"That is not the fire currently burning, Lady Bracknall."
+
+"Perhaps not, Jack, yet it is the fire for which we have a printed booking slip."
+
+## Dispatch: The Quality of Decision Making Team (Review request)
+URL: https://b.jaysha.ws/dispatches/batch02-06-s2-quality-of-decision-making-team/
+Comic Plate: https://b.jaysha.ws/comics/batch02-06-s2-quality-of-decision-making-team.webp
+Comic Alt: Two-panel Victorian editorial cartoon: Jack looks up at a brass plaque reading Quality of Decision Making Team; Lady Bracknall bows from a balcony holding a velvet rope across courthouse steps.
+
+"The *Quality of Decision Making Team* has received your request for review and will correspond with you in due course," writes **Lady Bracknall**. "Our General Counsel Team notes your indication that you will await the conclusion of that review before considering judicial review. We are most grateful for your indication."
+
+**Jack (Ernest)** folds the letter beside his calendar. "I am touched by the gratitude, Lady Bracknall. Might the Quality of Decision Making Team also mention a date?"
+
+"Gratitude travels immediately, Jack; dates belong to a much slower department."
+
+## Dispatch: Mandatory Modules During a Crisis (Disciplined response)
+URL: https://b.jaysha.ws/dispatches/batch02-07-s5-mandatory-modules-during-a-crisis/
+Comic Plate: https://b.jaysha.ws/comics/batch02-07-s5-mandatory-modules-during-a-crisis.webp
+Comic Alt: Two-panel Victorian editorial cartoon: Lady Bracknall hands Jack an e-learning checklist beneath gathering storm clouds; Jack calmly places it beside an unopened safety log.
+
+"I have been asked to identify tasks for you to complete," writes **Lady Bracknall** into the middle of an unresolved safeguarding dispute. "Pray ensure your mandatory e-learning modules are up to date, and do book yourself onto the awareness workshops at your earliest convenience."
+
+**Jack (Ernest)** neither scoffs nor argues over the syllabus. He records the date of the unanswered safety concerns directly above the e-learning checklist and leaves the two paragraphs to keep one another company.
+
+## Dispatch: Confidential Notes That Refused to Render (Disciplined response)
+URL: https://b.jaysha.ws/dispatches/batch02-08-s5-confidential-notes-that-refused-to-render/
+Comic Plate: https://b.jaysha.ws/comics/batch02-08-s5-confidential-notes-that-refused-to-render.webp
+Comic Alt: Two-panel Victorian editorial cartoon: Lady Bracknall presents a padlocked smudged parchment; Jack hands back a crisp legible page annotated neatly in red ink.
+
+"Please find attached the meeting notes," writes **Lady Bracknall**. "The document is locked with the usual password, strictly confidential to yourself, and must never be shown to any other party."
+
+**Jack (Ernest)** returns the file without a word of drama. "Please find the corrected notes with additions marked in red. Your file did not render properly when opened, so I trust the saved copy now reads legibly on your desk."
+
+Even **Lady Bracknall** finds very little to quarrel with in a red-ink amendment delivered without heat.
+
+## Dispatch: Served and Not Served Before Lunch (Disciplined response)
+URL: https://b.jaysha.ws/dispatches/batch02-09-s5-served-and-not-served-before-lunch/
+Comic Plate: https://b.jaysha.ws/comics/batch02-09-s5-served-and-not-served-before-lunch.webp
+Comic Alt: Two-panel Victorian editorial cartoon: Lady Bracknall announces We HAVE Been Served; moments later she leans back through the doorway holding a card reading Correction: We Have NOT Been Served.
+
+"We confirm we shall not attend the remote hearing, as the application does not concern us," declares **Lady Bracknall** in her morning dispatch. "We also reiterate that we have been served with the papers in both claims."
+
+Before the ink has properly dried, a second note arrives from the very same mahogany desk. "Please note a small correction, for the avoidance of doubt: we have *NOT* been served with the papers in either claim, and request them urgently."
+
+**Jack (Ernest)** sets the morning note beside the noon correction and closes his pen. No epigram of his own could improve upon the pair.
+
+## Dispatch: The Respectful Resolution Brochure (Disciplined response)
+URL: https://b.jaysha.ws/dispatches/batch02-10-s5-the-respectful-resolution-brochure/
+Comic Plate: https://b.jaysha.ws/comics/batch02-10-s5-the-respectful-resolution-brochure.webp
+Comic Alt: Two-panel Victorian editorial cartoon: Lady Bracknall unveils a poster reading Respectful Resolution Pathway; Jack quietly places it beside a tabbed ledger labelled Chronology.
+
+"We all deserve a workplace where positive behaviours are encouraged, modelled, and appreciated," reads **Lady Bracknall's** freshly minted *Respectful Resolution* pamphlet, "and where poor conduct is addressed rather than tolerated. Enclosed is a suite of resources and a pathway."
+
+**Jack (Ernest)** reads the pamphlet from cover to cover with immaculate composure, clips it cleanly opposite the dated chronology of unanswered complaints, and says nothing at all.
+
+## Dispatch: Orphaned Packages and the Service Charter (Triage desk)
+URL: https://b.jaysha.ws/dispatches/pilot-01-s1-orphaned-packages-service-charter/
+Comic Plate: https://b.jaysha.ws/comics/pilot-01-s1-orphaned-packages-service-charter.webp
+Comic Alt: Two-panel Victorian editorial cartoon: Jack presents a ribbon-tied archive parcel across a mahogany counter; Lady Bracknall ignores it beside her elbow while sliding over a gilded pamphlet titled Our Service Charter.
+
+"My dear Jack," writes **Lady Bracknall** in the opening paragraph of her attached letter, "we have received your complaint, though we find ourselves in want of further particulars. Should you wish to know what manner of service you may expect from us, our Service Charter is displayed at the foot of the page alongside our privacy notice."
+
+**Jack (Ernest)** looks down at the empty reference slip. "This is extraordinary, Lady Bracknall. The substantive evidence bundles were delivered weeks ago — they appear to have been orphaned from the reference number altogether."
+
+"To mislay one bundle, Jack, may be regarded as a misfortune," replies **Lady Bracknall**, smoothing the Service Charter flat upon the desk. "To expect us to look for it before you have admired the brochure looks like carelessness."
+
+## Dispatch: The Separate Office Across the Hall (Triage desk)
+URL: https://b.jaysha.ws/dispatches/pilot-02-s1-separate-office-handbag-counter/
+Comic Plate: https://b.jaysha.ws/comics/pilot-02-s1-separate-office-handbag-counter.webp
+Comic Alt: Two-panel Victorian editorial cartoon: Jack hands a stamped appeal envelope to Window A; Lady Bracknall points stiffly through a glass pane at an empty desk three feet away labelled Separate Office.
+
+"I enclose the appeal notice and all required statutory schedules," writes **Jack (Ernest)**. "My direct, unadorned manner owes everything to strain and nothing to disrespect; I ask only that the desk weigh the substance rather than the stationery."
+
+**Lady Bracknall** adjusts her spectacles without touching the envelope. "The appellate office is an entirely separate establishment, Jack. Your papers must be dispatched directly to their own counter. We could not possibly forward a document across the hall."
+
+"It is three paces to the left, Lady Bracknall."
+
+"Three paces on the unfashionable side of the corridor, Jack. One must preserve the architecture of the building."
+
+## Dispatch: Eight Weeks Beside the Fruit Juice (Review request)
+URL: https://b.jaysha.ws/dispatches/pilot-03-s2-eight-weeks-of-radio-silence/
+Comic Plate: https://b.jaysha.ws/comics/pilot-03-s2-eight-weeks-of-radio-silence.webp
+Comic Alt: Two-panel Victorian editorial cartoon: Jack offers a neat review request in a bright corridor; Lady Bracknall smiles through gritted teeth while turning half away to inspect jars labelled 8-Week Queue.
+
+"I have lodged a formal review request," says **Jack (Ernest)**, "setting out the points omitted from your closure. Kindly confirm receipt."
+
+**Lady Bracknall** produces a thin, immaculate smile and turns half away toward a shelf of bottled refreshments. "I am truly sorry you feel concerns about our decision, Jack. As is customary, the caseworker who closed it and an appropriate manager have glanced over it together. It now joins a queue of up to eight weeks. You will receive no updates during that interval, and any further letters will be placed on the file without reply."
+
+"And while eight weeks pass, Lady Bracknall?"
+
+"We shall both cultivate a quiet interest in the fruit juice, Jack."
+
+## Dispatch: Twelve Weeks for an Emergency (Review request)
+URL: https://b.jaysha.ws/dispatches/pilot-04-s2-twelve-weeks-without-a-timescale/
+Comic Plate: https://b.jaysha.ws/comics/pilot-04-s2-twelve-weeks-without-a-timescale.webp
+Comic Alt: Two-panel Victorian editorial cartoon: Jack places an envelope stamped Urgent Safety Application on a brass tray; Lady Bracknall sets a porcelain teacup over a calendar showing twelve blank weeks.
+
+"I am filing an urgent statutory safety protection application," writes **Jack (Ernest)**. "Attendance and capability sanctions have already been set in motion."
+
+**Lady Bracknall** nods warmly and sets the folder down beside the teapot. "Your correspondence will be referred for directions as soon as circumstances permit, Jack. Owing to the volume already in the parlour, it is quite impossible to offer a timescale; we are presently enjoying a courteous delay of up to twelve weeks."
+
+"By twelve weeks, Lady Bracknall, the sanctions will have concluded."
+
+"How wonderfully tidy," says **Lady Bracknall**, pouring carefully. "Nothing unsettles a timetable quite like an active emergency."
+
+## Dispatch: Remit Ends at the Doorstep (Review rejection)
+URL: https://b.jaysha.ws/dispatches/pilot-05-s3-remit-ends-at-the-doorstep/
+Comic Plate: https://b.jaysha.ws/comics/pilot-05-s3-remit-ends-at-the-doorstep.webp
+Comic Alt: Two-panel Victorian editorial cartoon: Jack stands at a doorway holding an open grievance dossier; Lady Bracknall draws a chalk line across the doormat labelled Employment Relations Only.
+
+"The grievance appeal and disciplinary file remain unfinished," says **Jack (Ernest)**. "I need continued representation now that the dispute has come to a head."
+
+**Lady Bracknall** closes her parasol with brisk finality. "You have resigned, Jack, which brings internal relations to a neat close. My remit extends solely to employment relations, never to a legal element. There is consequently no further action I can take."
+
+"So representation ends at the exact moment a claim begins?"
+
+"Certainly, Jack. One cannot be expected to keep one's gloves clean once a matter crosses the threshold into law."
+
+## Dispatch: Noted for Thematic Oversight (Review rejection)
+URL: https://b.jaysha.ws/dispatches/pilot-06-s3-thematic-oversight-without-intervention/
+Comic Plate: https://b.jaysha.ws/comics/pilot-06-s3-thematic-oversight-without-intervention.webp
+Comic Alt: Two-panel Victorian editorial cartoon: Jack points to a wall clock reading Day 110 beside a formal statutory notice; Lady Bracknall drops the notice into a decorative glass urn labelled Thematic Oversight Do Not Open.
+
+"We have reached Day 110 without a triage decision or a reply to a formal pre-action notice," writes **Jack (Ernest)**. "I am lodging a statutory oversight notice."
+
+**Lady Bracknall** receives the submission with effortless grace. "Thank you for bringing these delays and communication lapses to our attention, Jack. Your observations have been warmly noted for future thematic oversight, though we do not intervene in individual cases."
+
+"Then you are refusing to act?" asks **Jack (Ernest)**.
+
+"Refusing? What a harsh Victorian word, Jack. We are *noting* it. Surely no gentleman would appeal a compliment."
+
+## Dispatch: Appended for Context Only (Legal escalation)
+URL: https://b.jaysha.ws/dispatches/pilot-07-s4-quarantine-appended-for-context/
+Comic Plate: https://b.jaysha.ws/comics/pilot-07-s4-quarantine-appended-for-context.webp
+Comic Alt: Two-panel Victorian editorial cartoon: Jack gestures calmly toward a wall certificate reading Strict Separation Certified; Lady Bracknall pins two thick folders together beneath a ribbon reading For Context Only.
+
+"Thank you for returning your amendments," writes **Lady Bracknall**, her tone noticeably cooler than a fortnight ago. "Your resolution outcome letter will now be appended to the disciplinary investigation report — purely for context, of course."
+
+**Jack (Ernest)** places an earlier letter on the table. "The chair certified in writing that a strict quarantine would separate the two processes."
+
+"That was before the matter escalated, Jack," says **Lady Bracknall**, fastening the two folders with a heavy brass pin. "Context is such a hospitable word; it accommodates almost anything once the drawing room turns chilly."
+
+## Dispatch: Proceeding at One O'Clock (Legal escalation)
+URL: https://b.jaysha.ws/dispatches/pilot-08-s4-proceeding-without-deferral/
+Comic Plate: https://b.jaysha.ws/comics/pilot-08-s4-proceeding-without-deferral.webp
+Comic Alt: Two-panel Victorian editorial cartoon: Jack holds a written deferral request beside an open folder; Lady Bracknall snaps open a silver pocket-watch beside an empty mahogany chair and a card reading Proceeding at 13:00.
+
+"I enclose a written request to defer the disciplinary meeting until the parallel resolution process concludes," writes **Jack (Ernest)**.
+
+**Lady Bracknall** snaps open her silver pocket-watch. "As it was agreed at your own request that the two processes remain separate, the disciplinary meeting will not be deferred. We shall convene at one o'clock. Should you choose not to attend, your letter will be read alongside the investigation file."
+
+"You are using the separation I asked for as a safeguard to proceed in my absence."
+
+"Consistency, Jack, is the finest ornament of a firm chair — especially once one is no longer inclined to be amused."
+
+## Dispatch: The Public Rulebook Card (Disciplined response)
+URL: https://b.jaysha.ws/dispatches/pilot-09-s5-holding-email-and-rulebook-link/
+Comic Plate: https://b.jaysha.ws/comics/pilot-09-s5-holding-email-and-rulebook-link.webp
+Comic Alt: Two-panel Victorian editorial cartoon: Jack calmly lays a dated formal checklist flat on the mahogany desk; Lady Bracknall slides across a tiny embossed calling card printed Public Rulebook.
+
+**Jack (Ernest)** writes without a single flourish: "My formal notices remain unanswered beyond a brief holding note; the core representational omissions on the record have not been addressed."
+
+"I do apologise for the missed reply, Jack," answers **Lady Bracknall**, sliding a crisp calling card across the mahogany. "You will find all of our Governance documents at our public rulebook link. Until further notice, I have no other update to offer."
+
+**Jack (Ernest)** offers neither wit nor irritation. He clips the calling card neatly beneath the dated notice, folds the sheet once, and keeps the ledger open.
+
+## Dispatch: An Address Under Freedom of Information (Disciplined response)
+URL: https://b.jaysha.ws/dispatches/pilot-10-s5-address-for-service-via-foia/
+Comic Plate: https://b.jaysha.ws/comics/pilot-10-s5-address-for-service-via-foia.webp
+Comic Alt: Two-panel Victorian editorial cartoon: Jack politely asks at the mahogany desk for a mailing address; Lady Bracknall feeds the slip into a gleaming brass pneumatic tube beneath an engraved plaque reading Freedom of Information.
+
+"Please confirm the name and postal address for service of legal proceedings," writes **Jack (Ernest)**.
+
+**Lady Bracknall** rings a small brass bell. "Your inquiry for our address for service has been transferred to the Information Access Team to be considered under the Freedom of Information Act, though our Legal Service has subsequently written separately."
+
+**Jack (Ernest)** pauses, pen poised above the paper, and decides not to add a single adjective. Some sentences require no assistance from the complainant.

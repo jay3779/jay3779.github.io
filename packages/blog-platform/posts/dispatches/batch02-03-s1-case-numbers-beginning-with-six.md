@@ -1,6 +1,8 @@
 ---
 slug: batch02-03-s1-case-numbers-beginning-with-six
 title: "Case Numbers Beginning With Six"
+seoTitle: "Case Numbers Beginning With Six | Triviality"
+description: "Case numbers starting with 24 enter by email; case numbers starting with 6 must use the locked cellar portal — Lady Bracknall and Jack comic dispatch."
 subtitle: ""
 date: 2026-12
 stage: 1
