@@ -21,6 +21,7 @@ const PKG_ROOT = path.join(__dirname, '..');
 const POSTS_DIR = path.join(PKG_ROOT, 'posts');
 const DISPATCHES_DIR = path.join(POSTS_DIR, 'dispatches');
 const DOCS_DIR = path.join(PKG_ROOT, 'docs');
+const COMICS_SRC_DIR = path.join(PKG_ROOT, 'comics');
 const STYLES_SRC = path.join(__dirname, 'triviality', 'styles.css');
 const DISPATCHES_PER_PAGE = 24;
 
@@ -133,6 +134,17 @@ function buildIndex(options = {}) {
   fs.mkdirSync(path.join(docsDir, 'dispatches'), { recursive: true });
 
   fs.copyFileSync(STYLES_SRC, path.join(docsDir, 'styles.css'));
+  const comicsSrc = options.comicsDir || COMICS_SRC_DIR;
+  if (fs.existsSync(comicsSrc)) {
+    const docsComicsDir = path.join(docsDir, 'comics');
+    fs.mkdirSync(docsComicsDir, { recursive: true });
+    for (const f of fs.readdirSync(comicsSrc)) {
+      const srcPath = path.join(comicsSrc, f);
+      if (fs.statSync(srcPath).isFile()) {
+        fs.copyFileSync(srcPath, path.join(docsComicsDir, f));
+      }
+    }
+  }
 
   const manifest = posts.map((p) => ({
     slug: p.slug,

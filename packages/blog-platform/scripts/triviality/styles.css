@@ -892,10 +892,11 @@
 
   /* Comic Strip Illustration Figure & Field Dispatches Archive */
   .comic-strip {
-    margin-block: 1.5rem;
-    padding: 0.75rem;
-    background-color: var(--surface-color);
-    border: 1px solid var(--divider-color);
+    margin-block: 1.25rem 1.5rem;
+    padding: 0.45rem;
+    background-color: #f4efe2;
+    border: 1px solid rgba(204, 162, 72, 0.48);
+    border-radius: 4px;
   }
 
   .comic-strip img {
