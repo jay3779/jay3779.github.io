@@ -1073,7 +1073,7 @@ function renderDispatchPage(dispatch, prevDispatch, nextDispatch, siteOrigin) {
 
       ${comicHtml}
 
-      <div class="prose">
+      <div class="prose dispatch-dialogue">
         ${dispatch.html}
       </div>
 

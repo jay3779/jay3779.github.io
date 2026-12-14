@@ -919,6 +919,38 @@
     margin-block: 1rem 1.5rem;
   }
 
+  .dispatch-dialogue {
+    background-color: #122523;
+    background-image:
+      linear-gradient(rgba(18, 37, 35, 0.68), rgba(18, 37, 35, 0.74)),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='45' height='45' viewBox='0 0 45 45'%3E%3Cdefs%3E%3Crect id='bg' width='45' height='45' fill='%23122523'/%3E%3Cg id='motif'%3E%3Cpath d='M 0 14 Q -1.2 2, 0 -10' fill='none' stroke='%23cca248' stroke-width='0.8' stroke-linecap='round'/%3E%3Cpath d='M 0 14 Q -0.8 2, 0 -10' fill='none' stroke='%23527d66' stroke-width='0.4' stroke-linecap='round'/%3E%3Cpath d='M 0 -10 C -4 -11, -5.5 -15, -3.5 -18 C -2 -21, 0 -22, 0 -22 C 0 -22, 2 -21, 3.5 -18 C 5.5 -15, 4 -11, 0 -10 Z' fill='%231e463d' stroke='%23cca248' stroke-width='0.75' stroke-linejoin='round'/%3E%3Cpath d='M 0 -11.5 C -2.2 -12.5, -3.2 -15.5, -1.8 -18 C -0.8 -19.8, 0 -20.2, 0 -20.2 C 0 -20.2, 0.8 -19.8, 1.8 -18 C 3.2 -15.5, 2.2 -12.5, 0 -11.5 Z' fill='%23cca248'/%3E%3Cellipse cx='0' cy='-15.5' rx='1.3' ry='2.1' fill='%23183b37' stroke='%236cd6cc' stroke-width='0.5'/%3E%3Ccircle cx='0' cy='-15.5' r='0.6' fill='%230c1d1a'/%3E%3Cpath d='M -0.5 -1 C -4.5 -1.5, -7 -4.5, -6.5 -7.5 C -6 -10.5, -3.5 -11, -1.5 -8.5' fill='none' stroke='%23527d66' stroke-width='0.65' stroke-linecap='round'/%3E%3Cpath d='M -0.5 -1 C -3.8 -2, -5.8 -4.5, -5.3 -7' fill='none' stroke='%23cca248' stroke-width='0.4' stroke-linecap='round'/%3E%3Cpath d='M 0.5 -1 C 4.5 -1.5, 7 -4.5, 6.5 -7.5 C 6 -10.5, 3.5 -11, 1.5 -8.5' fill='none' stroke='%23527d66' stroke-width='0.65' stroke-linecap='round'/%3E%3Cpath d='M 0.5 -1 C 3.8 -2, 5.8 -4.5, 5.3 -7' fill='none' stroke='%23cca248' stroke-width='0.4' stroke-linecap='round'/%3E%3Cpath d='M -0.8 5 C -5 4.5, -7.5 2, -7 -0.5 C -6.5 -3, -4 -3, -2 0' fill='none' stroke='%23527d66' stroke-width='0.65' stroke-linecap='round'/%3E%3Cpath d='M 0.8 5 C 5 4.5, 7.5 2, 7 -0.5 C 6.5 -3, 4 -3, 2 0' fill='none' stroke='%23527d66' stroke-width='0.65' stroke-linecap='round'/%3E%3Cpath d='M 0 11 C -2 10.5, -3 8, -2 6 C -1 4, 1 4, 2 6 C 3 8, 2 10.5, 0 11 Z' fill='%23a84d36' stroke='%23cca248' stroke-width='0.55'/%3E%3Cpath d='M 0 11 C -3.8 11.5, -5 9.5, -4 7.5 C -3 5.5, -1 7, -0.5 8' fill='none' stroke='%23cca248' stroke-width='0.4'/%3E%3Cpath d='M 0 11 C 3.8 11.5, 5 9.5, 4 7.5 C 3 5.5, 1 7, 0.5 8' fill='none' stroke='%23cca248' stroke-width='0.4'/%3E%3C/g%3E%3Cg id='corner_leaf'%3E%3Cpath d='M 0 0 C 3 3, 5 6, 4 10 C 3 13, 0 14, -2 12' fill='none' stroke='%23527d66' stroke-width='0.65'/%3E%3Cpath d='M 0 0 C -3 3, -5 6, -4 10 C -3 13, 0 14, 2 12' fill='none' stroke='%23527d66' stroke-width='0.65'/%3E%3Cpath d='M 0 3 C 2 5, 3 8, 2 11' fill='none' stroke='%23cca248' stroke-width='0.4'/%3E%3Cpath d='M 0 3 C -2 5, -3 8, -2 11' fill='none' stroke='%23cca248' stroke-width='0.4'/%3E%3Ccircle cx='0' cy='13' r='0.75' fill='%23cca248'/%3E%3C/g%3E%3Cg id='connector'%3E%3Cpath d='M -5 0 C -2 -2.5, 2 -2.5, 5 0 C 7.5 2.5, 5 5, 2 4.5 C -1 4, 0 1, 2 1' fill='none' stroke='%23cca248' stroke-width='0.5'/%3E%3Ccircle cx='2' cy='1' r='0.6' fill='%23a84d36'/%3E%3C/g%3E%3C/defs%3E%3Crect width='45' height='45' fill='%23122523'/%3E%3Cpath d='M 0 22.5 L 22.5 0 L 45 22.5 L 22.5 45 Z' fill='none' stroke='%231b3935' stroke-width='0.5'/%3E%3Cpath d='M 0 0 L 45 45 M 45 0 L 0 45' fill='none' stroke='%23162e2b' stroke-width='0.35'/%3E%3Ccircle cx='22.5' cy='11.25' r='0.5' fill='%23cca248' opacity='0.55'/%3E%3Ccircle cx='22.5' cy='33.75' r='0.5' fill='%23cca248' opacity='0.55'/%3E%3Ccircle cx='11.25' cy='22.5' r='0.5' fill='%23cca248' opacity='0.55'/%3E%3Ccircle cx='33.75' cy='22.5' r='0.5' fill='%23cca248' opacity='0.55'/%3E%3Cuse href='%23motif' x='22.5' y='22.5'/%3E%3Cuse href='%23corner_leaf' x='0' y='0'/%3E%3Cuse href='%23corner_leaf' x='45' y='0'/%3E%3Cuse href='%23corner_leaf' x='0' y='45'/%3E%3Cuse href='%23corner_leaf' x='45' y='45'/%3E%3Cuse href='%23connector' x='22.5' y='0'/%3E%3Cuse href='%23connector' x='22.5' y='45'/%3E%3Cuse href='%23connector' x='0' y='22.5' transform='rotate(90 0 22.5)'/%3E%3Cuse href='%23connector' x='45' y='22.5' transform='rotate(90 45 22.5)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: auto, 45px 45px;
+    color: #f4efe2;
+    border: 1px solid rgba(204, 162, 72, 0.48);
+    box-shadow: inset 0 0 0 1px rgba(204, 162, 72, 0.14);
+    border-radius: 4px;
+    padding: clamp(1.25rem, 3.5vw, 2rem);
+    margin-block-end: 1.5rem;
+  }
+
+  .dispatch-dialogue p {
+    color: #f4efe2;
+  }
+
+  .dispatch-dialogue strong {
+    color: #e8cc84;
+    font-weight: 600;
+  }
+
+  .dispatch-dialogue em {
+    color: #d8e5df;
+  }
+
+  .dispatch-dialogue a {
+    color: #e8cc84;
+  }
+
   .dispatch-anchor-banner {
     background-color: var(--surface-color);
     border-inline-start: 2px solid var(--selected-text-color);

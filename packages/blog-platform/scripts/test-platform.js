@@ -94,11 +94,14 @@ try {
     assert(fs.existsSync(path.join(docsDir, 'dispatches', `stage-${s}`, 'index.html')));
   }
 
-  // Verify individual dispatch page renders comic figure cleanly and exposes zero sourceHash
+  // Verify individual dispatch page renders comic figure cleanly, dialogue tile class, and inline SVG data URI in CSS
   const sampleHtml = fs.readFileSync(path.join(docsDir, 'dispatches', 'pilot-01-stage-1', 'index.html'), 'utf8');
+  const builtCss = fs.readFileSync(path.join(docsDir, 'styles.css'), 'utf8');
   assert(sampleHtml.includes('<figure class="comic-strip">'));
+  assert(sampleHtml.includes('dispatch-dialogue'));
   assert(sampleHtml.includes('/images/sample-strip.png'));
   assert(!sampleHtml.includes('sourceHash'));
+  assert(builtCss.includes('data:image/svg+xml'));
 
   console.log('✅ Platform markdown, XSS, 5-stage archive & pagination tests passed!');
 } finally {
