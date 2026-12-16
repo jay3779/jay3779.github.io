@@ -4,7 +4,7 @@ title: "Appended for Context Only"
 seoTitle: "Appended for Context Only | Triviality"
 description: "Despite a framed certificate of strict separation, Lady Bracknall pins two dossiers together for context only — two-panel Victorian comic and dialogue."
 subtitle: ""
-date: 2026-12
+date: 2026-12-14
 stage: 4
 stageSlug: "legal-escalation"
 stageLabel: "Legal escalation"

@@ -1,0 +1,14 @@
+# Root GitHub Pages Jekyll configuration for jay3779/jay3779.github.io
+# Prevents Jekyll from attempting to parse source Markdown dispatches, tests, or node_modules.
+exclude:
+  - node_modules
+  - packages/blog-platform/posts
+  - packages/blog-platform/scripts
+  - packages/blog-platform/node_modules
+  - packages/aah-cli
+  - packages/vscode-extension
+  - packages/triviality-pipeline
+  - temp
+  - PLAN-union-publisher.md
+  - itty-bitty-site-log-deployment.md
+  - Google-Search_give-me-a-snark-take-on-the-word-gatekeeper_20261205-1020.md

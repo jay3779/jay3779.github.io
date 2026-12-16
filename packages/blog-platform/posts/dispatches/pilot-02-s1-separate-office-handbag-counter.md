@@ -4,7 +4,7 @@ title: "The Separate Office Across the Hall"
 seoTitle: "The Separate Office Across the Hall | Triviality"
 description: "Jack asks a triage counter to weigh substance over stationery; Lady Bracknall refuses to forward an envelope three paces across the corridor. With comic plate."
 subtitle: ""
-date: 2026-12
+date: 2026-12-14
 stage: 1
 stageSlug: "triage-desk"
 stageLabel: "Triage desk"

@@ -4,7 +4,7 @@ title: "Noted for Thematic Oversight"
 seoTitle: "Noted for Thematic Oversight | Triviality"
 description: "After 110 days of silence, Lady Bracknall drops Jack's statutory notice into a glass urn labelled Thematic Oversight — illustrated Wildean complaint satire."
 subtitle: ""
-date: 2026-12
+date: 2026-12-14
 stage: 3
 stageSlug: "review-rejection"
 stageLabel: "Review rejection"

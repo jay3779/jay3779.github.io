@@ -4,7 +4,7 @@ title: "Unable to Open the Attachment"
 seoTitle: "Unable to Open the Attachment | Triviality"
 description: "Lady Bracknall cannot open Jack's formal attachment, yet invites him to subscribe to the website newsletter — illustrated Victorian triage comic dispatch."
 subtitle: ""
-date: 2026-12
+date: 2026-12-14
 stage: 1
 stageSlug: "triage-desk"
 stageLabel: "Triage desk"

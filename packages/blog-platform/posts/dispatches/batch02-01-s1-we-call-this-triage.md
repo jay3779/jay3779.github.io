@@ -4,7 +4,7 @@ title: "We Call This Stage 'Triage'"
 seoTitle: "We Call This Stage 'Triage' | Triviality"
 description: "Lady Bracknall defines the word triage in single quotes while leaving Jack's tall stack of safety records unopened — two-panel Peacock Room comic plate."
 subtitle: ""
-date: 2026-12
+date: 2026-12-14
 stage: 1
 stageSlug: "triage-desk"
 stageLabel: "Triage desk"

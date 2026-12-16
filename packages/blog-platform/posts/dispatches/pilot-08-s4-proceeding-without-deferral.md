@@ -4,7 +4,7 @@ title: "Proceeding at One O'Clock"
 seoTitle: "Proceeding at One O'Clock | Triviality"
 description: "Lady Bracknall turns Jack's earlier request for separate tracks into grounds to proceed in his absence at 13:00 — illustrated two-panel comic dispatch."
 subtitle: ""
-date: 2026-12
+date: 2026-12-14
 stage: 4
 stageSlug: "legal-escalation"
 stageLabel: "Legal escalation"

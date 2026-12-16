@@ -4,7 +4,7 @@ title: "Confidential Notes That Refused to Render"
 seoTitle: "Confidential Notes That Refused to Render | Triviality"
 description: "Lady Bracknall delivers padlocked, smudged meeting notes marked strictly confidential; Jack returns legible red-ink corrections without heat. With comic."
 subtitle: ""
-date: 2026-12
+date: 2026-12-14
 stage: 5
 stageSlug: "disciplined-response"
 stageLabel: "Disciplined response"

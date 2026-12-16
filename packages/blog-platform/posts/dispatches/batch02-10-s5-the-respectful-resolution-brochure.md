@@ -4,7 +4,7 @@ title: "The Respectful Resolution Brochure"
 seoTitle: "The Respectful Resolution Brochure | Triviality"
 description: "Lady Bracknall unveils an illuminated Respectful Resolution poster; Jack places it calmly opposite his tabbed chronology ledger — illustrated dispatch."
 subtitle: ""
-date: 2026-12
+date: 2026-12-14
 stage: 5
 stageSlug: "disciplined-response"
 stageLabel: "Disciplined response"

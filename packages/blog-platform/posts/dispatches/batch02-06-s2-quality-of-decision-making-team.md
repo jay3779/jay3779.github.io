@@ -4,7 +4,7 @@ title: "The Quality of Decision Making Team"
 seoTitle: "The Quality of Decision Making Team | Triviality"
 description: "Lady Bracknall bows beneath a brass plaque thanking Jack for pausing outside the courthouse steps while offering no review date — illustrated dispatch."
 subtitle: ""
-date: 2026-12
+date: 2026-12-14
 stage: 2
 stageSlug: "review-request"
 stageLabel: "Review request"

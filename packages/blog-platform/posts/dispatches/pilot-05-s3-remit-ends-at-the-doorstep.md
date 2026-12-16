@@ -4,7 +4,7 @@ title: "Remit Ends at the Doorstep"
 seoTitle: "Remit Ends at the Doorstep | Triviality"
 description: "Lady Bracknall draws a chalk line between employment relations and law the moment a dispute turns serious — Jack and Lady Bracknall comic and dialogue."
 subtitle: ""
-date: 2026-12
+date: 2026-12-14
 stage: 3
 stageSlug: "review-rejection"
 stageLabel: "Review rejection"

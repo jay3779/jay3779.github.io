@@ -4,7 +4,7 @@ title: "Orphaned Packages and the Service Charter"
 seoTitle: "Orphaned Packages and the Service Charter | Triviality"
 description: "Lady Bracknall commends the Service Charter while Jack's evidence bundle vanishes from the reference — a two-panel Victorian comic and triage dialogue."
 subtitle: ""
-date: 2026-12
+date: 2026-12-14
 stage: 1
 stageSlug: "triage-desk"
 stageLabel: "Triage desk"

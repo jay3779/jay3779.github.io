@@ -4,7 +4,7 @@ title: "What Do You Mean by 'Satisfactory'?"
 seoTitle: "What Do You Mean by 'Satisfactory'? | Triviality"
 description: "Lady Bracknall turns a complaint investigation into a seminar on semantics while Jack points to an empty frame labelled Scope of Authority. With comic."
 subtitle: ""
-date: 2026-12
+date: 2026-12-14
 stage: 2
 stageSlug: "review-request"
 stageLabel: "Review request"

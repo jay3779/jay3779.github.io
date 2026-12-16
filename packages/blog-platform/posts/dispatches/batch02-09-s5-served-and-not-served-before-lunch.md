@@ -4,7 +4,7 @@ title: "Served and Not Served Before Lunch"
 seoTitle: "Served and Not Served Before Lunch | Triviality"
 description: "Lady Bracknall announces at 9:15 that papers were served, then leans back through the door with a correction denying service — two-panel comic dispatch."
 subtitle: ""
-date: 2026-12
+date: 2026-12-14
 stage: 5
 stageSlug: "disciplined-response"
 stageLabel: "Disciplined response"

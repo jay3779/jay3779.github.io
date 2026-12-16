@@ -4,7 +4,7 @@ title: "Mandatory Modules During a Crisis"
 seoTitle: "Mandatory Modules During a Crisis | Triviality"
 description: "Amid an unresolved safeguarding breakdown, Lady Bracknall hands Jack an e-learning checklist; Jack sets it beside the safety log in silence. With comic."
 subtitle: ""
-date: 2026-12
+date: 2026-12-14
 stage: 5
 stageSlug: "disciplined-response"
 stageLabel: "Disciplined response"

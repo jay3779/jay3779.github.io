@@ -4,7 +4,7 @@ title: "Case Numbers Beginning With Six"
 seoTitle: "Case Numbers Beginning With Six | Triviality"
 description: "Case numbers starting with 24 enter by email; case numbers starting with 6 must use the locked cellar portal — Lady Bracknall and Jack comic dispatch."
 subtitle: ""
-date: 2026-12
+date: 2026-12-14
 stage: 1
 stageSlug: "triage-desk"
 stageLabel: "Triage desk"

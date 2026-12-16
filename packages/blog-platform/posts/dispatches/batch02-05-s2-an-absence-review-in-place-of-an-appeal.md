@@ -4,7 +4,7 @@ title: "An Absence Review in Place of an Appeal"
 seoTitle: "An Absence Review in Place of an Appeal | Triviality"
 description: "While Jack's appeal deadline ticks down, Lady Bracknall cheerfully waves an embossed invitation to a routine absence tea — two-panel comic and dialogue."
 subtitle: ""
-date: 2026-12
+date: 2026-12-14
 stage: 2
 stageSlug: "review-request"
 stageLabel: "Review request"

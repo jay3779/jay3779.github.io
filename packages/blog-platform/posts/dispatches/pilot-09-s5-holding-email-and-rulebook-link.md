@@ -4,7 +4,7 @@ title: "The Public Rulebook Card"
 seoTitle: "The Public Rulebook Card | Triviality"
 description: "Jack lays an unanswered statutory checklist flat on the mahogany desk; Lady Bracknall slides across a tiny calling card reading Public Rulebook."
 subtitle: ""
-date: 2026-12
+date: 2026-12-14
 stage: 5
 stageSlug: "disciplined-response"
 stageLabel: "Disciplined response"

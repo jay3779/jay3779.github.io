@@ -113,7 +113,7 @@ function loadDispatches(dispatchesDir = DISPATCHES_DIR) {
       seoTitle: data.seoTitle || `${title} | Triviality`,
       subtitle: data.subtitle || '',
       description: data.description || data.subtitle || deriveDispatchDescription(body, title),
-      date: data.date || getTodayIso().slice(0, 7),
+      date: data.date || getTodayIso(),
       dateModified: data.dateModified || getTodayIso(),
       stage: stageNum,
       stageSlug: data.stageSlug || stageMeta.slug,
